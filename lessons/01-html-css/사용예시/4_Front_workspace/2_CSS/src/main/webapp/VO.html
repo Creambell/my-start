@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link href= "css/bozo.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<h2>Vo는 그야말로 출발의 기본점!!</h2>
+	<fieldset>
+	<legend>VO의 형식</legend>
+		<form>
+			<ol>
+				<li>
+					<label>VO는 주고받는 데이터 객체의 구조를 결정해줘요.</label><br/>
+				</li>
+				<li>
+					<label>구조를 결정해주면 모르는 데이터가 들어올 일이 없어요.</label><br/>
+				</li>
+				<li>
+					<label>구조를 결정하는게 전부라면 구조를 짓는법을 알아야겠죠?</label><br/>
+				</li>
+			</ol>
+		</form>
+	</fieldset>
+
+<p id= "incoding">
+public class Board {
+
+	private int bNo;
+	private String title;
+	private String content;
+	private Date createDate;
+	private String writer;
+	
+	public Board() {}
+	public Board(int bNo,String title,String content,
+			Date createDate,String writer){
+				this.bNo = bNo;
+				this.title = title;
+				this.content=content;
+				this.createDate=createDate;
+				this.writer = writer;
+				};
+			
+	public int getbNo() {
+		return bNo;
+	}
+	public void setbNo(int bNo) {
+		this.bNo = bNo;
+	}
+	public String getTitle() {
+		return title;
+	}
+	public void setTitle(String title) {
+		this.title = title;
+	}
+	public String getContent() {
+		return content;
+	}
+	public void setContent(String content) {
+		this.content = content;
+	}
+	public Date getCreateDate() {
+		return createDate;
+	}
+	public void setCreateDate(Date createDate) {
+		this.createDate = createDate;
+	}
+	public String getWriter() {
+		return writer;
+	}
+	public void setWriter(String writer) {
+		this.writer = writer;
+	}
+	
+	@Override
+	public String toString() {
+		return bNo+title+content+createDate+writer;
+	}
+}
+======================멤버 VO============================
+public class Member {
+	private String memberId;
+	private String memberPwd;
+	private String memberName;
+	private char gender;
+	private String email;
+	private String phone;
+	private int age;
+	private String address;
+	private Date enrollDate;
+	
+	public Member() {} // 생성자에는 void하고 ;쓰지말기;;
+	public Member(String memberId,String memberPwd,String memberName,
+			char gender,String email
+			,String phone,int age,String address,
+			Date enrollDate) {
+		this.memberId = memberId;
+[REDACTED: local credential or account setting]
+		this.memberName = memberName;
+		this.gender = gender;
+		this.email = email;
+		this.phone = phone;
+		this.age = age;
+		this.address = address;
+		this.enrollDate = enrollDate;
+	}
+	public String getMemberId() {
+		return memberId;
+	}
+	public void setMemberId(String memberId) {
+		this.memberId = memberId;
+	}
+	public String getMemberPwd() {
+		return memberPwd;
+	}
+	public void setMemberPwd(String memberPwd) {
+[REDACTED: local credential or account setting]
+	}
+	public String getMemberName() {
+		return memberName;
+	}
+	public void setMemberName(String memberName) {
+		this.memberName = memberName;
+	}
+	public char getGender() {
+		return gender;
+	}
+	public void setGender(char gender) {
+		this.gender = gender;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getPhone() {
+		return phone;
+	}
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+	public int getAge() {
+		return age;
+	}
+	public void setAge(int age) {
+		this.age = age;
+	}
+	public String getAddress() {
+		return address;
+	}
+	public void setAddress(String address) {
+		this.address = address;
+	}
+	public Date getEnrollDate() {
+		return enrollDate;
+	}
+	public void setEnrollDate(Date enrollDate) {
+		this.enrollDate = enrollDate;
+	};
+	
+	@Override
+	public String toString() {
+		return memberId+memberPwd+memberName+gender+
+				email+phone+address+age+enrollDate;
+	}
+}
+
+</p>
+</body>
+</html>

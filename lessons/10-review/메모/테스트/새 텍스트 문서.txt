@@ -1,0 +1,23 @@
+ 24 행 return super.toString은 틀리다. 정상 동작시결과화면을 구현해야하기때문에
+ 24 행 return name + "학생의 점수 : " + score + "점" 이 맞는 표현이다.
+
+7행 이후에 기본생성자밖에 없어서 매개변수 생성자가 없어서 name과 score의 값이 초기화가 x
+public Student(String name,int score){
+this.name = name;
+this.score = score;} 가 필요하다.
+
+
+
+
+super는 오버라이딩을 해주는 코드인데 toString을 오버라이딩을 할 필요가 없다.
+
+test
+8행 ArrayList<Student> list = new ArrayList<Student>(); 로 변경해야함 객체 생성이 없음
+이유 : Student의 toString을 오버라이딩 받아야 add한 값을 결과화면처럼 출력가능해서
+
+14행 랭스를 사이즈로
+
+
+강건강 학생의 점수 : 84점
+
+list.length();

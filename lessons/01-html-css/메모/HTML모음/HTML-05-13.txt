@@ -1,0 +1,340 @@
+HTML -웹에서 정보를 표현할 목적으로 만든 마크업 언어(Hyper Text Markup Language)
+웹 페이지를 작성하기 위해 사용되는 언어로 웹 브라우저에게 보일 문자열과
+이를 감싸는 일종의 해석 기호인 태그들로 이루어짐
+
+https://www.w3schools.com/
+
+반응형 웹 - 버전,기기에 따라 크기가 맞춰짐
+
+반응형 웹 스트립트 - 부트 스트랩
+
+HTML5 구성요소
+EX) - <p align = 'center'> html/css </p>
+시작 태그에 속성과 속성값 후 종료태그는 / 붙여야합니다.
+
+태그(Tag) ‘< ‘와 ‘>’로 묶인 명령어 / 시작과 종료를 한번에 묶을 수도 있다.
+시작태그(<태그>)와 종료태그(</태그>)를 한쌍으로 이용
+
+요소(Element) 시작태그와 종료태그로 이루어진 모든 명령어
+하나의 HTML문서는 요소들의 집합
+
+속성
+(Attribute)
+요소의 시작태그에만 사용 / 명령어 구체화 역할
+여러 개의 속성을 사용할 수 있으며 속성의 구분은 공백
+
+변수/속성값
+(Argument) 속성이 가지는 값, 값 입력 시 “ ” 혹은 ‘ ’를 이용
+
+화면단코드는 webapp안에 넣기
+
+윈도우-프로페티셜-인코딩에서 utf-8변경, spell에서 css,html,java utf-8로 변경 디폴트도
+워크스페이스 팔때마다 변경해주기
+
+&nbsp; 띄어쓰기
+<br> \n하고 똑같음 리엑트에서는 <br/>로 닫아줘야해요.
+<h1~~~...> 처음태그부터 점점 작게 출력됩니다. 그리고 알아서 \n이 됩니다.
+ㄴ 사실은 태그가 끝까지 자리를 차지하기때문에 옆에 낄 자리가 없어서 밑으로 출력됩니다.
+이를 블럭요소라고 합니다. - 페이지의 한 줄을 다 차지하는 요소-
+
+&lt;br&gt; 는 br 앞에 <>를 태그가 아니라 꺽쇠로 출력해줍니다.
+구분줄을 이용하고 싶으면 &lt;hr&gt;태그 이용하기
+	줄을 바꾸고 싶으면 &lt;br&gt; 이용하기
+
+F12 개발자옵션에서 강조된 부분을 한번씩 찾아보세요.
+
+권장하지 않는 문구입니다.
+Element (s) is obsolete. Its use is discouraged in HTML5 documents
+
+rowspan행병합 colspan 열병합
+
+html 코드 ---
+<!-- 제목 태그 <hn> : 블럭요소 -->
+	<h1>h1태그입니다</h1>
+	<h2>h2태그입니다</h2>
+	<h3>h3태그입니다</h3>
+	<h4>h4태그입니다</h4>
+	<h5>h5태그입니다</h5>
+	<h6>h6태그입니다</h6>
+	
+	<hr>
+	
+	<h3>줄바꿈과 구분줄</h3>
+	구분줄을 이용하고 싶으면 &lt;hr&gt;태그 이용하기 <br>
+	줄을 바꾸고 싶으면 &lt;br&gt; 이용하기
+	
+	<hr>
+	
+	<h4>굵게 만들기</h4>
+	<!-- 스트롱과 b는 블록요소가 아니여서 옆으로 출력됩니다
+			그렇기에 F12로 영역을 확인해보면 알수있습니다.
+			이러한 작성한 내용만큼의 영역을 차지하는 요소는
+					인라인 요소라고합니다. -->
+	<strong>strong을 이용해서 굵게 만들기</strong><br>
+	<b>b를 이용해서 굵게 만들기</b><br>
+	이건 일반 글자
+	<h4>마커 칠하기</h4>
+	<mark>mark는 형광펜 효과를 내는 태그</mark>
+	
+	<hr/>
+	
+	<h3>밑줄과 취소선</h3>
+	<u>u는글자에 밑줄을 긋는 태그</u><br>
+	<s>s는 글자에 취소선을 넣는 태그</s><br>
+	
+	<hr>
+	
+	<h3>기울임과 작은 글씨</h3>
+	<h4>기울임</h4>
+	<!-- em은 강조 i는 그냥 기울이기 -->
+	<em>em을 이용하여 글자 기울이기</em><br>
+	<i>i를 이용하여 글자 기울이기</i>
+	<h4>작을 글씨</h4>
+	<small>small을 이용하여 작게 나타낸 글씨</small>
+	
+	<hr/>
+	
+	<h3>인용</h3>
+	<!-- F12로 확인해보면 블록은 블록요소의 영역을
+		q는 인라인요소의 영역을 구별할수있어요. -->
+	<blockquote>blockquote를 이용하여 이용문구 나타내기</blockquote>
+	<q>q를 이용하여 인용문구 나타내기</q>
+	
+	<hr/>
+	
+	<h3>첨자</h3>
+	기본 글자에<sub>아래 첨자</sub>를 나타내는 sub태그와
+	<sup>윗 첨자</sup>를 나타내는 sup태그가 있음
+	<br/>
+	log<sub>2</sub>X<sup>5</sup>
+	
+	<hr>
+	
+	<h3>부가 설명</h3>
+	<!-- 출력화면에 Iot에 마우스올려보면 알수있습니다. -->
+	<abbr title ="Internet of Things">Iot</abbr>란, 
+	각종 사물에 센서와 통신 기능을 내장해 인터넷에 연결하는 기술이다.
+목록관련 html------
+	<h2>ul : 순서가 없는 목록 태그</h2>
+	<ul>
+		<li>
+			HTML5
+			<ul>
+				<li>
+					글자관련
+					<ul>
+						<li>제목태그</li>
+						<li>
+							굵게만들기
+								
+						</li>
+						<li>기울이기</li>
+						</ul>
+					</li>
+				<li>목록관련</li>
+			</ul>
+		</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ul>
+	<h2>ol : 순서가 있는 목록 태그</h2>
+	<ol>
+		<li>HTML5
+			<ol>
+				<li>글자관련</li>
+				<li>목록관련</li>
+			</ol>
+		</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ol>
+	
+	<ol>
+	
+	<h3>속성 변경 연습</h3>
+	<h4>영문 소문자로 표기</h4>
+	<ol type = "a">
+		<li>HTML5</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ol>
+	</ol>
+	
+	<h4>영문 대문자로 표기</h4>
+	<ol type = "A">
+		<li>HTML5</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ol>
+	
+	<h4>로마 대문자로 표기</h4>
+	<ol type = "I">
+		<li>HTML5</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ol>
+	
+	<h4>시작 값 변경하기</h4>
+	<ol start = "3">
+		<li>HTML5</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ol>
+	
+	<!-- 조건은 띄어쓰기로 추가할수있습니다. -->
+	<h4>e로부터 시작해서 , e,f,g로 표시하기</h4>
+	<ol type = "a" start = "5">
+		<li>HTML5</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ol>
+	
+	<h4>역순으로 항목 표시하기</h4>
+	<ol start ="8" reversed>
+		<li>HTML5</li>
+		<li>CSS3</li>
+		<li>JavaScript</li>
+	</ol>
+	
+	<h2>설명 목록 태그</h2>
+	<dl>
+		<dt>이곳은 목록의 제목을 적는 곳입니다.</dt>
+		<dd>이곳은 목록의 대한 설명</dd>
+		<dd>여러 줄을 작성할 수 있습니다.</dd>
+		<dt>또 다른 목록의 제목을 적어 새로운 목록 제작 가능</dt>
+		<dd>새로운 목록에 대한 설명도 추가로 달 수 있으며</dd>
+		<dd>여기 역시도 여러 줄을 작성할 수 있습니다.</dd>
+		<dd>목록 별로 설명이 들어가는 행 개수를 다르게 적을 수 있습니다.</dd>
+		
+	</dl>
+목표관련 -----------
+<style>
+	tbody{background-color: white;}
+	thead{color : blue;}
+	tfoot{background-color: black; color: white;}
+	</style>
+
+</head>
+<body>
+	<h1>기본적인 표 만들기</h1>
+	
+	<table border = "1">
+	<caption><strong>웹 브라우저의 종류</strong></caption>
+	
+		<tr>
+			<th>브라우저명</th>
+			<th>제조사</th>
+			<th>홈페이지</th>
+		</tr>
+		<tr>
+			<td>익스플로러</td>
+			<td>MS</td>
+			<td>http://www.microsoft.com</td>
+		</tr>
+		<tr>
+			<td>크롬</td>
+			<td>google</td>
+			<td>http://www.google.com</td>
+		</tr>
+		<tr>
+			<td>사파리</td>
+			<td>애플</td>
+			<td>http://www.apple.com</td>
+		</tr>
+		<tr>
+			<td>파이어폭스</td>
+			<td>Mozila</td>
+			<td>http://www.mozilla.org</td>
+		</tr>
+	
+	</table>
+	<br><br><br><br><br>
+	<table border ="1">
+	<tr>
+		<td colspan = "2" rowspan ="2" width = "130px" height = "150px">사진</td>
+		<td width = "80px">이름</td>
+		<td width ="200px"></td>
+	</tr>
+	<tr>
+		<td>연락처</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td width = "70px" height = "50px">주소</td>
+		<td colspan = "3"></td>
+	</tr>
+	<tr>
+		<td height = "100px">자기소개</td>
+		<td colspan = "3"></td>
+	</tr>
+	
+	</table>
+
+	<h1>테이블 태그의 구조 설정</h1>
+	<table border ="1">
+	<thead>
+			<tr>
+				<th>이름</th>
+				<th>나이</th>
+				<th>주소</th>
+			</tr>
+	</thead>
+		<tbody>
+			<tr>
+				<td>강건강</td>
+				<td>20</td>
+				<td>서울시 강남구 역삼동</td>
+			</tr>
+			<tr>
+				<td>남나눔</td>
+				<td>17</td>
+				<td>서울시 노원구 하계동</td>
+			</tr>
+			<tr>
+				<td>도대담</td>
+				<td>34</td>
+				<td>서울시 중구 남대문로</td>
+			</tr>
+		</tbody>
+		<tfoot>
+			<tr>
+				<td colspan = "2">총인원</td>
+				<td>3명</td>
+			</tr>
+		</tfoot>
+	</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

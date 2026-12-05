@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+   <div th:replace="~{common/navbar :: navbar}"></div>
+   <div th:replace="~{common/adminSymbol :: symbol}"></div>
+
+   <div class="container-fluid">
+      <div class="row">
+         <div th:replace="~{common/adminbar :: sidebar}"></div>
+
+         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div
+               class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+               <h1 class="h2">Admin DashBoard</h1>
+            </div>
+
+            <h4>최근 일주일 로그인 수</h4>
+            <canvas class="my-4 w-100" id="sevenDays" width="900" height="250"></canvas>
+            
+            <br> 
+            
+            <h4>모든 날짜 로그인 수</h4>
+            <canvas class="my-4 w-100" id="allDays" width="900" height="250"></canvas>
+            
+            <br><br>
+            
+            <div class="row align-items-md-stretch">
+               <div class="col-md-6">
+                  <div class="h-100 p-5 text-bg-dark rounded-3">
+                     <h2>The Newest Board</h2>
+                     <table style="text-align: center; width: 100%;">
+                        <tr>
+                           <th>No.</th>
+                           <th>Title</th>
+                           <th>Writer</th>
+                           <th>Date</th>
+                           <th>Views</th>
+                        </tr>
+                        <tr th:each="b : ${list}" th:if="${b.boardType == 1}"> 
+                           <th>[[${b.boardId}]]</th>
+                           <th>[[${b.boardTitle}]]</th>
+                           <th>[[${b.nickName}]]</th>
+                           <th>[[${b.boardModifyDate}]]</th>
+                           <th>[[${b.boardCount}]]</th>
+                        </tr>
+                     </table>
+                  </div>
+               </div>
+               <div class="col-md-6">
+                  <div class="h-100 p-5 bg-light border rounded-3">
+                     <h2>The Newest Photo Board</h2>
+                     <table style="text-align: center; width: 100%;">
+                        <tr>
+                           <th>No.</th>
+                           <th>Title</th>
+                           <th>Writer</th>
+                           <th>Date</th>
+                           <th>Views</th>
+                        </tr>
+                        <tr th:each="b : ${list}" th:if="${b.boardType == 2}"> 
+                           <th>[[${b.boardId}]]</th>
+                           <th>[[${b.boardTitle}]]</th>
+                           <th>[[${b.nickName}]]</th>
+                           <th>[[${b.boardModifyDate}]]</th>
+                           <th>[[${b.boardCount}]]</th>
+                        </tr>
+                     </table>
+                  </div>
+               </div>
+            </div>
+         </main>
+      </div>
+   </div>
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js" integrity="sha384-gdQErvCNWvHQZj6XZM0dNsAoY4v+j5P1XDpNkcM3HJG1Yx04ecqIHk7+4VBOCHOG" crossorigin="anonymous"></script>
+    <script th:inline="javascript">
+      /* globals Chart:false */
+      
+      /* <![CDATA[ */
+      const data = /*[[${dateData}]]*/null;
+      /* ]]> */
+      
+//       console.log(data); 
+      
+      // 오늘 날짜
+      const today = new Date();
+//       console.log(today); // 출력 형식을 바꿔주기 위해 아래 처럼 형식을 지정해줌
+
+                     // 인자로는 date
+      const getDateFormat = date => {
+         const year = (date.getFullYear() + "").slice(-2); // 2024면 끝의 2개인 24만 뽑게(그리고 string으로 바꿔주기 위해 + "")
+         const month = ('0' + (date.getMonth() + 1)).slice(-2); // 01,02 이런식으로 뽑을건데 010,011 처럼 2자리수도 있기 때문에 뒤에 2자리만 뽑기
+         const day = ('0' + date.getDate()).slice(-2);
+         
+         return year + '-' + month + '-' + day;
+      }
+      
+      const getDate = (date, days) => {
+         return new Date(new Date().setDate(today.getDate() - days));
+      }
+      
+      console.log(data);
+      console.log(data[getDateFormat(today)]);
+      
+      
+//       console.log(getDateFormat(today)); // 오늘 날짜
+//       // 어제 날짜 구하는 것
+//       console.log(getDateFormat(new Date(new Date().setDate(today.getDate() - 1)))); // 한번도 감쌈,date로 감싸고(밀리세컨드 값(날짜 자체를 엄청 쪼개서 보여줌))
+      
+      
+      /* 최근 일주일 로그인 수 */
+      const sevenDays = () => {
+         
+         // Graphs
+         const ctx = document.getElementById('sevenDays')
+         // eslint-disable-next-line no-unused-vars
+         const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+               labels: [
+                  getDateFormat(getDate(today, 6)),
+                  getDateFormat(getDate(today, 5)),
+                  getDateFormat(getDate(today, 4)),
+                  getDateFormat(getDate(today, 3)),
+                  getDateFormat(getDate(today, 2)),
+                  getDateFormat(getDate(today, 1)), // days에 뺄 날짜를 넣어서
+                  getDateFormat(today)
+               ],
+               datasets: [{
+                  data: [
+                     data[getDateFormat(getDate(today, 6))] == undefined ? 0 : data[getDateFormat(today, 6)],
+                     data[getDateFormat(getDate(today, 5))] == undefined ? 0 : data[getDateFormat(today, 5)],
+                     data[getDateFormat(getDate(today, 4))] == undefined ? 0 : data[getDateFormat(today, 4)],
+                     data[getDateFormat(getDate(today, 3))] == undefined ? 0 : data[getDateFormat(today, 3)],
+                     data[getDateFormat(getDate(today, 2))] == undefined ? 0 : data[getDateFormat(today, 2)],
+                     data[getDateFormat(getDate(today, 1))] == undefined ? 0 : data[getDateFormat(today, 1)],
+                     data[getDateFormat(today)] == undefined ? 0 : data[getDateFormat(today)]
+                  ],
+                  lineTension: 0,
+                  backgroundColor: 'transparent',
+                  borderColor: '#007bff',
+                  borderWidth: 4,
+                  pointBackgroundColor: '#007bff'
+               }]
+            },
+            options: {
+               plugins: {
+                  legend: {
+                     display: false
+                  },
+                  tooltip: {
+                     boxPadding: 3
+                  }
+               }
+            }
+         })   
+      }
+      
+      
+      /* 모든 날짜 로그인 수 */ 
+      const allDays = () => {
+         // Graphs
+         const ctx = document.getElementById('allDays')
+         
+         const dates = [];
+         const counts = [];
+         
+         for(const key in data){ // key에는 해ㅐ당 data에 대한 key가 들어감
+            dates.push(key);
+            counts.push(data[key]);
+         } 
+         
+         // eslint-disable-next-line no-unused-vars
+         const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+               labels: dates, // dates에 담아서 
+               datasets: [{ // 객체 안의 객체 안의 배열이 담겨 있음
+                  data: counts, // counts 에 넣어서
+                  lineTension: 0,
+                  backgroundColor: 'transparent',
+                  borderColor: '#007bff',
+                  borderWidth: 4,
+                  pointBackgroundColor: '#007bff'
+               }]
+            },
+            options: {
+               plugins: {
+                  legend: {
+                     display: false
+                  },
+                  tooltip: {
+                     boxPadding: 3
+                  }
+               }
+            }
+         })   
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      (() => {
+         sevenDays();
+         allDays();
+      })();
+   </script>
+</body>
+</html>

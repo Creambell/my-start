@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>객체</h1>
+	<h2>객체 선언 및 호출</h2>
+	<p>
+		중괄호{}를 사용하여 객체를 생성하고,속성에는 모든 자료형이 올 수 있음(br&gt;)
+		객체를 키 값을 사용해야 속성 식별
+	</p>
+	<button onclick="basic();">실행확인 map(k,v)</button>
+	<script>
+		const basic = () =>{
+			const product = {
+					pName: "m&m s",
+					type:"snack",
+					ingredient : ['choloate','peaunt'],
+					origin : 'America'
+			};
+			console.log(product); // produt만 아닌 내부를 바꿔줄수있습니다.
+			product.origin = 'United states'
+			console.log(product);
+			console.log(product.pName);
+			console.log(product.type);
+			console.log(product['ingredient']);
+			console.log(product['origin']);
+		}
+	</script>
+	
+	<h3>객체의 키 식별자 테스트</h3>
+	<button onclick="keyTest();">실행확인</button>
+	<script>
+		const keyTest = () =>{
+			const objTest = {
+				'lets_go':'금요일',
+				'lets&go':'5일',
+				'lets go':'2024년',
+			};
+			console.log(objTest['lets_go']);
+			console.log(objTest['lets&go']);
+			console.log(objTest['lets go']);
+			// 접근가능한 요소가 있을때만 접근이 가능합니다. ???.값 ???[값] 으로 해주면되요.
+			// 지금은 key를 만들때부터 문자로만 만들었기때문에 식별자로 사용이 불가능하기때문에 
+			// []를 사용하지않으면 실행 자체가 안됩니다. / 밑에 구문
+			
+			/* console.log(objTest.lets_go);
+			console.log(objTest.lets&go);
+			console.log(objTest.lets go); */
+		}
+	</script>
+	
+	<h3>객체의 메소드 속성</h3>
+	<button onclick="objMethod()">실행확인</button>
+	<script>
+		const objMethod = () =>{
+			const date = {
+					month: '5월',
+					day:'금요일',
+					say: (year) =>{ //메소드 const없이 찍으면 못찾아요.
+						const month = '6월';
+						const day = '월요일';
+						// 혹은 this.month 나 this.day로 하면됩니다.
+						// this로 하면 해당 객체 안에있는걸로 가져옵니다.
+						// 하지만 화살표함수안에서의 this는 window함수를 가르킵니다.
+						// say: function(year)로 해주면 window가 아니게되기때문에 정상작동합니다.
+						console.log(year + "년의 " + month + " 중 " + day);
+					}
+			};
+			date.say(2024);
+		}
+	</script>
+	
+	<h3>객체와 반복문</h3>
+	<button onclick="objFor();">실행확인</button>
+	<script>
+		const objFor = () =>{
+			const movie = {
+					title: '범죄도시4',
+					releasDate: '2024-04-24',
+					director: '허명행',
+					mainActor: ['마동석','김무열','박지환','이동휘'],
+					screening: true
+			}
+			for(const key in movie){
+				console.log(key + " : " + movie[key]);
+			}
+			
+		}
+	</script>
+	
+	<h2>객체 속성 추가 및 제거</h2>
+	<button onclick="addobjArg()">실행확인</button>
+	<script>
+		const addobjArg = () =>{
+			const student = {};
+			console.log(student);
+			
+			student.name = '강건강';
+			student.hobby = '포동';
+			student['strength'] = '무게치기';
+			student['dream'] = '나의 꿈';
+			student.toString = function(){ // 화살표함수에서 func을 써주면 this가 student를 가르키게됌
+				let str = "";
+				for(const key in this){ // fun을 안해주면 this는 window안에서 찾을려고함.
+					if(key != 'toString'){
+						str += key +":"+this[key] + "//";
+					}
+				}
+				
+				return str;
+			}
+			console.log(student);
+			console.log(student.toString());
+			delete(student.dream);
+			console.log(student);
+		}
+	</script>
+	
+	<h2>객체 배열</h2>
+	<button onclick = "objArr();">실행확인</button>	
+	<script>
+		const objArr = () =>{
+			const student0 = {name:'차청춘',java:90, oracle: 56, html5: 56, css3:52, javascript:10};
+			const student1 = {name:'남나눔',java:12, oracle: 24, html5: 12, css3:44, javascript:72};
+			const student2 = {name:'문미미',java:72, oracle: 63, html5: 65, css3:66, javascript:74};
+			const student3 = {name:'윤예의',java:78, oracle: 75, html5: 75, css3:44, javascript:46};
+			const student4 = {name:'강건강',java:37, oracle: 94, html5: 45, css3:77, javascript:65};
+			const student5 = {name:'박보배',java:45, oracle: 36, html5: 34, css3:22, javascript:41};
+			const student6 = {name:'도대담',java:82, oracle: 86, html5: 87, css3:88, javascript:18};
+			const student7 = {name:'정재주',java:53, oracle: 36, html5: 44, css3:19, javascript:33};
+			const student8 = {name:'류라라',java:63, oracle: 54, html5: 77, css3:99, javascript:45};
+			const student9 = {name:'송성실',java:85, oracle: 29, html5: 33, css3:11, javascript:10};
+			
+			const students = [];
+			students.push(student0);
+			students.push(student1);
+			students.push(student2);
+			students.push(student3);
+			students.push(student4);
+			students.push(student5);
+			students.push(student6);
+			students.push(student7);
+			students.push(student8);
+			students.push(student9);
+			console.log(students);		
+			
+			for(const obj of students){
+				obj.getSum = function(){
+					let sum =0;
+					for(const key in this){
+						if(key != 'name' && key !='getSum' && key != 'getAvg'){
+							sum += this[key];
+						}
+					}
+					return sum;
+				}
+				
+				obj.getAvg = function(){
+					return this.getSum()/5;
+				}
+			}
+			
+			console.log(students);
+			for(const obj of students){
+				console.log('이름' + obj.name + 
+						', 총점 : '+obj.getSum()+
+						",평균 : "+obj.getAvg());
+				
+				
+			}
+		}
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+</body>
+</html>

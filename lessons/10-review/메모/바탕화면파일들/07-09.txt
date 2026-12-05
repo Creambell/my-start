@@ -1,0 +1,261 @@
+메뉴 결제에서 포인트 사용 결제는 선택할수있기때문에 extedns를 해줍니다 이거.
+
+반드시 카테고리를 선택해야 그 카테고리에 맞는 현재 판매 중인 메뉴들이 목록 조회에 노출되는데 그럼 카테고리 선택이 고객과 이어지고 메뉴 목록조회가 뒤로 가야한다.
+
+
+public abstract class Coffee{
+priavte int price;
+public abstract int addShot();
+
+public class Americano extends Coffe{
+private String type;
+public int addWater(){
+return 0;}
+
+public
+pri st ty
+pu in add 
+pu in adds
+
+public class cafemoca extends Coffee 이거
+pu in addC
+pu in addM
+pu in addS
+
+public class Client extends Americano{ 이거
+private Americano americano;
+
+public int addWater(){ return 0;};
+
+
+
+
+
+유스케이스 다이어그램
+->
+반드시 카테고리를 선택해야 그 카테고리에 맞는 현재 판매 중인 메뉴들이 목록 조회에 노출된다...
+인데 이 흐름을 굳이 만들필요가 없다. 고객과 카테고리선택 / 메뉴 목록 조회를 이어주고
+카테고리선택 -> include 메뉴 목록 조회로 이어주면 된다.
+->
+메뉴 결제시 포인트 사용 또는 적립을 선택할 수 있다.
+인데 extends가 아닌 연관관계선을 써서 틀렸고 방향도 틀렸다
+
+클래스 다이어그램
+->
+public class CafeMoca는
+CafeLatte에 자식인데 상속받는 코드가 없다.
+->
+public class Client는
+Americano만 상속받는 자식인데 코드가 없다.
+
+
+유스케이스 다이어그램
+-> 메뉴 목록 조회와 카테고리 선택을 고객과 이어주고 카테고리 선택-> include 메뉴 목록 조회 이어주기
+-> 포인트사용/적립이 ​메뉴 결제한테 ​향하는 extends 선으로 변경
+
+클래스 다이어그램
+->
+public class CafeMoca extends Coffe{
+public int addChocolate(){ return 0;}
+@Override
+public int addMilk(){ return 0;}
+@Override
+public int addShot(){ return 0;}
+}
+->
+public class Client extends Americano(){
+private Americano americano;
+@Override
+public int addWater(){ return 0;}
+}
+
+
+
+유스케이스 다이어그램
+->
+
+반드시 카테고리를 선택해야 그 카테고리에 맞는 현재 판매 중인 메뉴들이 목록 조회에 노출된다...
+
+인데 이 흐름을 굳이 만들필요가 없다. 고객과 카테고리선택 / 메뉴 목록 조회를 이어주고
+
+카테고리선택 -> include 메뉴 목록 조회로 이어주면 된다.
+
+->
+
+메뉴 결제시 포인트 사용 또는 적립을 선택할 수 있다.
+
+인데 extends가 아닌 연관관계선을 써서 틀렸고 방향도 틀렸다
+
+
+
+클래스 다이어그램
+
+->
+
+public class CafeMoca는
+
+CafeLatte에 자식인데 상속받는 코드가 없다.
+
+->
+
+public class Client는
+
+Americano만 상속받는 자식인데 코드가 없다.
+
+답안첨삭	유스케이스 다이어그램
+->
+
+반드시 카테고리를 선택해야 그 카테고리에 맞는 현재 판매 중인 메뉴들이 목록 조회에 노출된다...
+
+인데 이 흐름을 굳이 만들필요가 없다. 고객과 카테고리선택 / 메뉴 목록 조회를 이어주고
+
+카테고리선택 -> include 메뉴 목록 조회로 이어주면 된다.
+
+->
+
+메뉴 결제시 포인트 사용 또는 적립을 선택할 수 있다.
+
+인데 extends가 아닌 연관관계선을 써서 틀렸고 방향도 틀렸다
+
+
+
+- “반드시 카테고리 선택을 해야 메뉴 목록 조회가 가능하다”라는 문장이 있으므로 메뉴 목록 조회에서 카테고리 선택 쪽으로 화살표 방향이어야 하는데 반대로 그어짐
+
+
+​
+
+클래스 다이어그램
+
+->
+
+public class CafeMoca는
+
+CafeLatte에 자식인데 상속받는 코드가 없다.
+
+->
+
+public class Client는
+
+Americano만 상속받는 자식인데 코드가 없다.
+
+- Coffee클래스에서 addShot()에 추상 예약어 누락
+
+
+​
+
+모범답안	
+1. 유스케이스다이어그램에서 포함관계의 방향이 잘못됨
+
+2. 유스케이스다이어그램에서 유스케이스와 유스케이스 간의 연결이 연관관계로 연결됨
+
+3. Coffee클래스에서 addShot()가 추상 메소드인데 예약어 누락
+
+4. CafeMoca클래스에서 CafeLatte를 상속받는걸로 클래스다이어그램이 그려져있는데 상속 누락
+
+수강생 답
+(조치내용)	유스케이스 다이어그램
+-> 메뉴 목록 조회와 카테고리 선택을 고객과 이어주고 카테고리 선택-> include 메뉴 목록 조회 이어주기
+
+-> 포인트사용/적립이 ​메뉴 결제한테 ​향하는 extends 선으로 변경
+
+
+
+클래스 다이어그램
+
+->
+
+public class CafeMoca extends Coffe{
+
+public int addChocolate(){ return 0;}
+
+@Override
+
+public int addMilk(){ return 0;}
+
+@Override
+
+public int addShot(){ return 0;}
+
+}
+
+->
+
+public class Client extends Americano(){
+
+private Americano americano;
+
+@Override
+
+public int addWater(){ return 0;}
+
+}
+
+
+
+답안첨삭	유스케이스 다이어그램
+-> 메뉴 목록 조회와 카테고리 선택을 고객과 이어주고 카테고리 선택-> include 메뉴 목록 조회 이어주기
+
+- 메뉴 목록 조회에서 카테고리 선택 쪽으로 include 화살표를 그음
+
+
+​
+
+-> 포인트사용/적립이 ​메뉴 결제한테 ​향하는 extends 선으로 변경
+
+
+
+클래스 다이어그램
+
+->
+
+public class CafeMoca extends CafeLatte{​
+
+public int addChocolate(){ return 0;}
+
+@Override
+
+public int addMilk(){ return 0;}
+
+@Override
+
+public int addShot(){ return 0;}
+
+}​​일반 메소드는 오버라이딩이 필수가 아닙니다
+
+->
+
+public class Client extends Americano(){
+
+private Americano americano;
+
+@Override
+
+public int addWater(){ return 0;}
+
+}
+
+- Coffee클래스의 addShot() 선언부에 abstract 예약어 추가
+
+public abstract int addShot();
+
+
+
+상관없는 답변 -5
+
+모범답안	
+1. 메뉴목록조회에서 카테고리선택으로 include가 그어져야 함
+
+2. 메뉴 결제에서 포인트 사용 및 포인트 결제 쪽으로 일반화 관계가 그려져야 함
+
+3. Coffee클래스의 addShot()에 abstract 예약어 추가
+
+public abstract int addShot();
+
+4. CafeMoca클래스의 선언문에 CafeLatte클래스 상속 예약어 추가
+
+public class CafeMoca extends CafeLatte{
+
+
+
+
+

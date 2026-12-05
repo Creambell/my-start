@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>폼태그 관련</h1>
+	<p>
+		form태그는 form태그 내의 input태그들을 통해 사용자가 입력한 정보를
+		서버로 넘기는 역할을 함<br/>
+		* action속성 : <br/>
+		* method속성 : 
+	</p>
+	<!-- 안적으면 기본 GET방식입니다.
+	input타입의 name은 데이터를 전달할 파라미터명을 작성합니다.
+	 -->
+	<form action ="3_표관련.html">
+		<label>검색할 내용 : </label>
+		<input type = "text" name = "search"/>
+		<input type = "submit" value = "검색"/>
+	</form>
+	
+	<form>
+		<fieldset>
+			<legend>필수 입력 항목</legend>
+			<label>이름 		: </label><input type="text"><br/>
+			<label>아이디 	: </label><input type="text"><br/>
+			<label>비밀번호	: </label><input type="text"><br/>
+		</fieldset>
+		<fieldset>
+			<legend>선택 입력 항목</legend>
+			<label>취미 		: </label><input type="text"><br/>
+			<label>혈액형 	: </label><input type="text"><br/>
+			<label>별자리 	: </label><input type="text">
+		</fieldset>
+	</form>
+	
+	<h2>text와 관련된 input태그 속성</h2>
+	<form>
+		<h3>type = "hidden"</h3>
+		<input type = "hidden" value="rose" name="hiddenValue">
+		<h3>type="text"</h3>
+		<label>아이디 : </label>
+		<input type = "text" size="30" placeholder = "아이디를 입력하세요" maxLength = "6" value = "id" required name="userId" readonly>
+		
+		<h3>type = "password"</h3>
+		<label>비밀번호 : </label>
+		<input type="password" name="userPwd">
+		
+		<br/>
+		<!-- 인풋타입 버튼이나 / 버튼타입버튼 -->
+		<h3>type = "button",type="submit",type="reset"</h3>
+		<input type = "button" value = "버튼">
+		<input type = "submit" value = "전송">
+		<input type = "reset" value = "쮜소">
+		
+		<!-- 일반버튼인데 form태그 안에 들어오면 기본적으로 submit의 역할을 가지게 됩니다.
+			 데이터 조져질수도 있으니 form안에 있는지 확인해야겠죠??
+			 근데 type="button"넣으면 일반 버튼이 됩니다. -->
+		<p>button태그를 이용해서도 버튼을 만들수있음</p>
+		<button>버튼이용</button>
+		<button type = "reset">전송이나 취소는 타입으로 아시죠?</button>
+	</form>
+	
+	<h2>라디오버튼과 체크박스</h2>
+	<form>
+	<!-- 라디오 체크박스는 한개만 체크가능하게 해줘야해서 젠더로 묶어줬어요
+			밑에 많은 태그들을 확인해보세요!
+			checked를 넣어두면 넣어둔게 선택된 상태로 열려요 -->
+		<h3>type="radio"</h3>
+		<label>성별 : </label>
+		<input type="radio" name = "gender" value = "M" id = "male"><label for="male">남자</label>
+		<input type="radio" name = "gender" value= "F" checked id = "female"><label for="female">여자</label>
+		
+		<br>
+		<label>통신사 : </label>
+		<input type="radio" name = "sa" value = "skt"><label>SKT</label>
+		<input type="radio" name = "sa" value = "lg" ><label>LG</label>
+		<input type="radio" name = "sa" value = "t+"><label>T+</label>
+		
+		<br>
+	
+		<h3>type = "checkbox"</h3>
+		<!-- 애내는 네모난 박스와 여러개를 체크할수있게 해줘요
+			사실 그룹으로 안묶어도 되지만 파라미터를 넣어줘야하기때문에
+			굳이굳이 해주는편이예요 배열로 묶으면 되서 일단 이상하게 전송해요
+			value가 없어서 보내줘봤자 주소값에 on으로 뜨기 때문에
+			value를 해줘야해요.-->
+		<label>취미 : </label>
+		<input type = "checkbox" name = "hobby" value = "baseball" checked><label>야구</label>
+		<input type = "checkbox" name = "hobby" value = "basket"><label>농구</label>
+		<input type = "checkbox" name = "hobby" value = "foot"><label>축구</label>
+		
+		<br>
+		
+		<input type= "submit" value = "전송"/>
+		
+	</form>
+	
+	<h2>file과 color , image</h2>
+	<form>
+	<!--  accept는 아무거나 못넣게하기위해 씁니다.
+		  multiple은 여러개를 선택할수있게 해줘요.
+		  -->
+		<h3>type="file"</h3>
+		<label>파일 선택 : </label>
+		<input type = "file" name = "uploadFile" accept = ".txt,.png" multiple>
+		
+		<h3>type = "color"</h3>
+		<label>색상 선택 : </label>
+		<input type = "color" name = "color">
+		
+		<h3>type="image"</h3>
+		<input type = "image" src = "sample/image/city1.png">
+		
+	</form>
+	
+	<h2>HTML5 태그</h2>
+	<!-- url입력칸은 https://을 넣어줘야지 인식합니다.
+		 그래서 value넣고 https넣어줬어요.
+		 데이터를 보낼때는 파라미터의 이름을 정해주지않으면 의미가 없어요.
+		 input태그는 form태그 안에 있을 필요가 없습니다.
+		 -->
+	<form>
+		<h3>type ="search", type="url",type="email",type="tel"</h3>
+		<label>검색 : </label><input type="search" name="search">
+		<br>
+		<label>홈페이지 : </label><input type="url" name="homepage" value="http://">
+		<br>
+		<label>이메일 : </label><input type="email" name="email">
+		<br>
+		<label>전화번호 : </label><input type="tel" name="phone">
+		
+		<br><br>
+		<input type = "submit" value="전송">
+		
+	</form>
+	
+	<h2>숫자와 관련된 input태그 속성</h2>
+	<form>
+	<!--  step은 설정해준 숫자만큼 올라가용 -->
+		<h3>type = "number"</h3>
+		<label>수량 : </label><input type = "number" name = "amount" value="0" min="0"max="100" step="10">
+		
+		<h3>type = "range"</h3>
+		<label>수량 : </label><input type =  "range" name="score" min="0" max="1000">
+		
+		<br><br>
+		<input type =  "submit" value="전송">
+		
+	</form>
+	
+	<!--  전송을 위한 태그들  -->
+	<h2>날짜/시간과 관련된 input태그 속성들</h2>	
+	<form>
+		<label>date : </label><input type="date" name="date"><br>
+		<label>month : </label><input type="month" name="month"><br>
+		<label>week : </label><input type="week" name="week"><br>
+		<label>time : </label><input type="time" name="time"><br>
+		<label>datetime-local : </label><input type="datetime-local" name="datetime-local"><br>
+		<br>
+		<input type="submit" value="전송">
+	</form>
+	
+	<hr/>
+	
+	<!-- selected를 써주면 설정해준 태그가 처음부터 옵션박스에 선택되어 나옵니다.
+		또한 select 파라미터에 이름을 정해주어야 전송을 했을때 값이 전송됩니다.
+		이 태그는 옵션안의 값이 밸류값으로 넘어갑니다 주소를 확인!!
+		한글로 보내면 깨질위험이 있기때문에 옵션에 밸류를 넣어 영어로 보내줍니다.
+		multiple태그를 써주면 다중선택이 가능해져요. -->
+	<h2>select태그와 option태그</h2>
+	<form>
+		<label>국적 : </label>
+		<select name = "nation" multiple size = "6">
+			<option value = "ko">한국</option>
+			<option value = "ch">중국</option>
+			<option value = "jp">일본</option>
+			<option value = "th">태국</option>
+			<option value = "us">미국</option>
+			<option value = "uk">영국</option>
+			<option selected value = "etc">기타</option>
+		</select>
+		
+		<input type = "submit" value = "전송"/>
+	</form>
+	
+	<!-- datalist에 id를 넣어주고 인풋에 list에 id값을 넣어주면 input과 
+		데이터리스트를 이어줍니다.value값을 옵션에 넣어주니 검색옵션이 더 들어갔네요
+		value값과 안의 내용이 같으면 하나만 출력됩니다. -->
+	<h2>datalist</h2>
+	<form>
+		<label>과목 : </label>
+		<input type="text" name = "subject" list="sublist">
+		<datalist id="sublist">
+			<option value = "java">자바</option>
+			<option value = "db">디비</option>
+			<option value = "dbMdeling">디비모델링</option>
+			<option value = "jdbc">자제이디비씨</option>
+			<option value = "html">에이치티엠엘</option>
+		</datalist>
+	</form>
+	
+	<!-- 여러줄을 입력받고싶을때 사용합니다.
+		타입값은 그냥 사이즈크기를 늘려준거예요. -->
+	<h2>textarea</h2>
+	<form>
+		<textarea rows="5" cols="30" style="resize: none;" name = "textarea"></textarea>
+		<br/><br/>
+		<input type = "submit" value="전송"/>
+	</form>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>정규표현식</h1>
+	<h2>정규표현식의 객체 생성</h2>
+	<button onclick = "test1();">확인하기</button>
+	<script>
+		const test1 = () =>{
+			//정규식 변수 선언 방법
+			// 1. new
+			//const regExp = new RegExp('script');
+			//const regExp = new RegExp(/script/);
+			// 2. 스크립트 작성
+			//const regExp = 'script';
+			const regExp = /script/;
+			
+			const str = 'javascript jquery ajax';
+			// test() : 해당 글자가 있으면 true, 없으면 false
+			console.log(regExp.test(str));
+			//console.log(str.search(regExp)); 여기선 script가 str에서 몇번째부터 있는지 표시해준다.
+			
+			// exec() : 해당 문자가 없으면 null, 있으면 input/index/group 등을 포함한 배열 리턴
+			console.log(regExp.exec(str));
+			console.log(str.match(regExp));	
+		}
+	</script>
+	
+	<h2>$&, $`, $'</h2>
+	<button onclick="test2();">실행확인</button>
+	<script>
+		const test2 = () =>{
+			const regExp = /as/; // '' / / 아무거나 감싸도 가능하고 감싼것 안에 문자를 찾아주는 식들입니다.
+			const str = "javascript jquery ajax sass";
+			// 애내는 한번 더 볼 필요있음 5-27일 정규표현식 20:20초
+			console.log(str.replace(regExp,'($&)'));
+			console.log(str.replace(regExp,'($`)'));
+			console.log(str.replace(regExp,"($')"));
+		}	
+	</script>
+	
+	<h2>()와 |</h2>
+	<button onclick="test3();">실행확인</button>
+	<script>
+		const test3 = () =>{
+			const src
+		}
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

@@ -1,0 +1,133 @@
+스프링 부트 설정
+
+=== 참고 사항 ===
+https://spring.io/projects/spring-boot#learn
+
+
+
+spring.io에 프로젝트-> 밑에서 두번쨰란 클릭 -> 툴4 이클립스버전 다운
+
+https://start.spring.io로 브라우저에서 작업가능 / 인터넷 연결이 되어있어야함.
+
+실행해서 스프링스타터 프로젝트
+-Type에 Gradle - Groovy
+Group에 경로
+Version은 배포할떄 뒤에 붙는 것
+Description은 프로젝트 설명
+-> next
+이후 프로젝트에 기본적인 설정을 가지고 갈 수 있음
+=
+lombok / JDBC api / mybatis framework / Oracle Driver / Spring Security(비크립트) / Thymeleaf /springweb
+= 후 finish로 마무리
+
+===== 실행은 Boot Dashboard에서 실행 =====
+환경변수에 path에 17버전있으면 문제 x
+SrpingToolSutie4.in에 vm에 17버전으로 변경
+ -> C:\Program Files\Amazon Corretto\jdk17.0.10_7\bin
+
+스프링 내부에
+=====src/main/resources에
+templates - 동적 웹 리소스를 가지고있습니다. (동적은 jsp지만 여기서는 thymeleaf사용) (정적은 html/css)
+ -> thymeleaf 넣기 / thymeleaf가 html에 thymeleaf를 쓴다는 속성하나 넣으면 thymeleaf가 됩니다.
+static - 정적 웹 리소스를 가지고있습니다.
+ -> 작은 resources(이미지,css,자바스크립트,jsp파일등)
+
+=== 한글 인코딩 설정법 ===
+help -> 밑에서 두번째 클릭 -> java and web 검색후 최상단 인스톨 -> 이후 건드리는것없이 진행 설치
+
+=== 로그인 화면 패스워드 확인 ===
+[REDACTED: local credential or account setting]
+
+=== 롬복설정이 안되면 mvn열어서 경로찾아서 따로 설정해줘야함 ===
+
+
+application.properties - 프로젝트에 들어가는 전체적인 설정 정보 web.xml과 같은 역할
+properties 는 키와 밸류가 다 String타입이기때문에 여기서도 key와 value로 구성되어있어야하고
+spring.application.name(key)=1_SpringBoot(value)
+ -> DB 설정 구간을 여기서 해야합니다.
+ -> #이 주석이고 한글저장에 뜨는창은 save UTF-8로 해야합니다.
+
+-오라클 데이터베이스 연결부분
+spring.datasource.driver-class-name=oracle.jdbc.driver.OracleDriver
+spring.datasource.url=jdbc:oracle:thin:@localhost:1521:orcl
+spring.datasource.username=SPRING
+[REDACTED: local credential or account setting]
+---
+
+
+
+=====
+
+bulid.gradle - 프로젝트 제작떄 설정이 들어가 있음.
+ -> porm.xml과 같은 역할 26행에 설정한것을 확인할수있으니 여기에다가 추가하면 됩니다.
+
+==== .java파일에서 ====
+톰캣 서버는 안에 내장되어있어서 굳이 제작필요가 없습니다.
+@SpringBootApplication // 이 클래스가 부트에서의 메인클래스 즉 실행해주는 전원버튼 클래스
+
+Gradle은 Refresh Gradle Project가 반드시 필요합니다.
+
+=== 내부 추가 요소들 ===  --application.prorerties에서 확인가능
+contextPath 설정법
+ -> application.properties에서 server.serlvet.context-path=/springboot
+이후 사용할려면 application.java에서 System.setProperty("server.servlet.context-path", "sb");를 사용해야합니다.
+
+#VeiwResolver의 prefix
+spring.thymeleaf.prefix=classpath:template/
+spring.thymeleaf.suffix=.html
+
+#타입리프 내용에 수정이 발생해도 서버를 껏다키지 않고싶을떄
+spring.thymeleaf.cache=false
+
+<html xmlns:th="http://www.thymeLeaf.org"> html파일에 타임리프 설정
+
+include를 대체할수있는 Thymeleaf문법은 insert나 replace가 존재합니다.
+html태그에다가 속성을 집어넣어서 표현
+타임리프를 쓰는 코드는 <html xmlns:th="http://www.thymeLeaf.org">로 설정해주고
+<div th:insert=""></div> div안에 삽입하는것이고
+<div th:replace="~{common/navbar :: navbar}"></div>는 div에 있는것을 대체하는것이다.
+
+if의 예시는 <span th:if=""> 식으로 th:if로 해주면 됩니다.
+th:unless은 최후수단
+
+=== DAO가 없고 mapper가 있는 이유 ===
+ServiceImpl에서 DAO로 갈때 스프링과 다르게 SqlSesstion을 넘겨주지않고 맵퍼로 바로갑니다.
+DAO를 없애고 DAO역할을 하는 mapper가 제작됩니다.
+지금 파일은 일단 연결하니까 DAO안에 뒀는데 맵퍼에 분류해야합니다.
+Mapper 파일에는 @Mapper로 역할구분합니다.
+ -> 윈도우- preferences - xml catalog - user ...에 add -
+ -> 로케이션에 http://mybatis.org/dtd/mybatis-3-mapper.dtd
+ -> key에 -//mybatis.org//DTD Mapper 3.0//EN
+ -> 이후 큰 resources에 mappers 생성 후 들어가는것들 이름 정해주고 DTD or XML선택해줘야합니다
+ -> next 후 카탈로그엔트리에서 설정했던 User안에 mybatis 설정해면 됩니다.
+
+=== dao를 대신하는 mapper에서 mapper로 연결 방법 ===
+현 MemberMapper안 메소드 \ Member login(Member m); \
+
+===== 타입엘리어스 설정 / 카멜케이스설정 / 맵퍼등록하기 =====
+#mybatis 설정
+# 1. 제작한 맵퍼 등록하기
+mybatis.mapper-locations=classpath:mappers/member-mapper.xml
+# 2. 카멜 케이스 등록
+mybatis.configuration.map-underscore-to-camel-case=true
+# 3. 타입 엘리어스 등록
+mybatis.type-aliases-package=com.kh.spring.member.model.vo
+=============================================
+
+맵퍼 이어주기
+->namespace를 <mapper namespace="com.kh.spring.member.model.dao.MemberMapper"> 경로 찍어줍니다.
+쿼리문 이어주기
+-> 메소드명이 아이디가 됩니다. <select id="login">
+
+
+
+
+
+
+
+
+
+
+
+
+

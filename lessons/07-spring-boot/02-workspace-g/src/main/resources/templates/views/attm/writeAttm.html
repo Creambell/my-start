@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+</head>
+<body class="bg-light">
+   <div th:replace="~{common/navbar :: navbar}"></div>
+   <div class="container">
+      <main>
+         <div class="py-5 text-center">
+            <a href="home.do"><img class="d-block mx-auto mb-4" src="image/springboot.png" width="130"></a>
+            <h2>WRITE ATTACHMENT BOARD</h2>
+         </div>
+
+         <div style="margin-left: 350px; margin-right: 350px;">
+            <form class="needs-validation" action="insertAttm.at" method="POST" id="attmForm" enctype="multipart/form-data"> <!-- enctype="multipart/form-data" 를 써줘야 multi어쩌고를 읽을 수 있음 -->
+               <div class="row g-3">
+                  <div class="col-12">
+                     <label for="boardTitle" class="form-label">TITLE</label>
+                     <input type="text" class="form-control" id="boardTitle" name="boardTitle">
+                  </div>
+
+                  <div class="col-12">
+                     <div class="input-group">
+                         <span class="input-group-text">CONTENT</span>
+                         <textarea class="form-control" rows="10" name="boardContent" style="resize: none;"></textarea>
+                       </div>
+                  </div>
+                  
+                  
+                  <button type="button" class="w-25 btn btn-outline-success" id="addFile">+ 파일추가</button>
+                  <div id="fileArea">
+                     <div class="mb-3">
+                        <input type="file" class="form-control form-control-lg" name="file">
+                     </div>
+                  </div>
+                  
+                  <br><br><br><br><br>
+                  
+                  <button class="w-100 btn btn-success btn-lg" type="button" id="submitAttm">SUBMIT</button>
+                  <button class="w-100 btn btn-dark btn-lg" type="button" onclick="javascript:history.back();">BACK</button>
+               </div>
+            </form>
+         </div>
+      </main>
+      
+      <div class="modal fade" tabindex="-1" role="dialog" id="modalChoice">
+         <div class="modal-dialog" role="document">
+             <div class="modal-content rounded-3 shadow">
+                  <div class="modal-body p-4 text-center">
+                    <h3 class="mb-0">첨부파일이 삽입되지 않았습니다.</h3>
+                    <p class="mb-0">작성된 글은 일반 게시판으로 옮겨집니다.</p>
+                  </div>
+                  <div class="modal-footer flex-nowrap p-0">
+                    <button type="button" class="btn btn-lg btn-link fs-6 text-decoration-none col-6 m-0 rounded-0 border-end" id="moveBoard">
+                       <strong>네</strong>
+                    </button>
+                    <button type="button" class="btn btn-lg btn-link fs-6 text-decoration-none col-6 m-0 rounded-0" data-bs-dismiss="modal">아니오</button>
+                  </div>
+             </div>
+           </div>
+      </div>
+
+      <footer class="my-5 pt-5 text-muted text-center text-small"></footer>
+   </div>
+   
+   <script>
+      window.onload = () =>{ // 파일 추가를 누를떄 마다, id=fileArea 안의 div가 계속 추가되게(input 아님)
+         const fileArea = document.querySelector('#fileArea');
+         document.getElementById('addFile').addEventListener('click', () =>{
+            const newDiv = document.createElement('div');
+            newDiv.classList.add('mb-3'); // div에 mn-3이라는 class를 집어넣음
+            newDiv.innerHTML = '<input type="file" class="form-control form-control-lg" name="file">'; // div안에 input tag를 넣음
+            
+            fileArea.append(newDiv); // fileArea 에게 newDiv를 붙여넣음
+         });
+         
+         // submit 버튼을 눌렀을 때 파일이 안에 있나 없나 검사, 있으면 사진게시판 , 없으면 일반게시판으로 이동
+         const form = document.getElementById('attmForm');
+         document.getElementById('submitAttm').addEventListener('click', () =>{
+            const files = document.getElementsByName('file'); // input type file에 접근
+            let isEmpty = true;
+            for(const f of files){ // files 안에 있는걸 돌려보겠다
+               if(f.value != ''){ // files안에 뭐가 있다면(비어있지 않다면) / console에 찍어보면 파일이 있을땐 value에 값이 있고, 없을땐 '' 아무것도 안들어있음
+                  isEmpty = false; 
+               }
+            }
+            if(isEmpty) {
+               $('#modalChoice').modal('show');
+            } else {
+               form.submit();
+            }
+         });
+         
+         document.getElementById('moveBoard').addEventListener('click', () =>{
+            form.submit();
+         })
+      }
+   
+   
+   </script>
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+</body>
+</html>

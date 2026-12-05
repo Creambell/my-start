@@ -1,0 +1,250 @@
+Server-client Model
+
+Web통신 구조
+Front-End		Back-End
+Client<=>Web Server<=>WAS<=>Database
+사용자	   HTML	   JSP/Servlet     데이터 관리 시작
+ 	 정적 서버       동적서버
+
+Web Server - 변하지 않는 화면
+WAS - 사용자가 요청한 서비스의 결과를 동적으로 제공
+-tomcat으로 JSP와 Servlet을 씁니다.
+
+서블릿는 view에서 오는 요청을 받아서 요청을 역할에 맞는 컨트롤러에게 전달해줍니다.
+처리를 끝내고 다시 view로 넘어갈때 어떤 view로 넘어갈지도 서블릿이 결정합니다.
+
+JSP- HTML처럼 생겼지만 자바코드이고 동적을 만들어줘야합니다,
+컨트롤러와 view가 분리되어있는 MVC2 패턴
+Servlet은 HttpSerlvet을 상속받아야지만 사용가능.
+
+배포 서술자---
+HTML에 대한 전체 설정 정보를 가지고있습니다.
+서블릿 매핑----
+보낸거 받아 오는거 -> web.xml
+Contextn Path---
+애플리케이션에 대한 경로
+
+서블릿 라이프 사이클---
+2. 번 기억 추출에 대하여
+
+서블릿 구동
+
+자바파일이 변경되거나 설정이 바뀌면 서버 껏다가 켜주기
+
+요청은 ReQuest 받기는 Response
+
+Context root - 애플리케이션 이름을 의미함
+tomcat.org 10.1버전
+
+프로젝트 우클릭- run as - server
+대문 설정하기 --> wellcome-file에 실행했을때 web.xml의 indew.html부터 차례로 먼저 보여줄것을 설정할수있다.
+프로젝트를 실행시켜서 인덱스를 잡아준건 wellcom~으로 표현할수있고
+그냥 하나만 보고싶으면 찾아가면된다.
+
+web.xml 주석은 html하고 같음 한번보기
+
+404에러 - page not found / 이미지나 멀티미디어 못찾을때도 뜸.
+
+form태그에 액션이 없으면 현재 페이지로 돌아옵니다.
+form태그에는 액션/메소드가 있습니다.
+메소드는 데이터를 전송할 방식을 결정. 메소드에는 get- post가 들어감
+
+액션은 어디에 보낼지 적는것
+
+상속해줄때 위치를 명확하게 해줘야해요 어디인지 위치가 몰라서 import해줘야해요.
+
+이번단원에는 서로 이어줄때 url을 제작해서 그 url로 요청합니다.
+html에서 url을 전송해서 클래스파일에서 처리해줍니다.
+url에 / 를 붙여주면 content root 보다 앞경로로 가기때문에 content를 유지할 수 없습니다.
+
+url = /test1.od -> test1.od앞에 제거
+url = ../test1do -> 한번 나가고 제거
+url = /content root/test1.do -> 콘텐트와 url사이를 제거
+
+java와 html의 servlet / url을 연결해주기 위해서는 url맵핑 , servlet맵핑이 필요합니다.
+연결을 위해서 web.xml과 @annotation을 이용.
+get은 doGet() post는 doPost()로 받아줘야함.
+
+1.서버실행
+2. WEB-INF폴더를 먼저 확인 / 2-1.web.xml은 서버의 기본설정이기에 WEB-INF에 넣어준다
+3. web.xml에 쓰여진 것들을 다 읽습니다.
+4. web.xml안에 servletMapping에서 url-pattern을 읽고 class에 servlet경로를 읽어옵니다.
+5. url안에 name이 같은 servlet-name을 찾고 그 안에 class 경로를 찾아갑니다.
+5-1. class 경로안에는 package도 적어줘야합니다.
+5-2. servlet-class에는 extends HttpServlet로 이어져있어야합니다.
+
+-----06-03 일 다른 방식-----
+view->요청 Servlet이 받고 처리합니다. 이후 PrintWriter out = response.writer로 화면을 그려서 응답했습니다.
+이제는 view -> Servlet이 받고 화면의 응답은 따로 만들어서 분리합니다.
+view / Servlet / 화면문서(view) 
+Servlet에서---> view로 넘어갈때~ 1. data와 함께 2. data는 빼고
+1. 화면한테 넘어갈 데이터가 있으면 request를 사용하고
+2. 요청없고 화면만 출력해줘야하면 response를 사용합니다.
+
+extends HttpServlet --> request.~~로 데이터를 포함해 가져올수있게해줍니다.
+시작이 view면 parameter 시작이 Back단이면 attribute입니다.******
+1. Servlet->view 는 Parameter(name) getParameter
+2. view->Servlet 은 속성(attribute) setAttribute()/getAttribute
+2-1. 어떤 변수에 어떤 데이터를 담아서 넘길지 설정해줘야합니다.
+request.setAttribute(변수명(String타입) , 담을 데이터 );
+RequestDispatcher 가 view로 경로 설정 / 
+view.forward(request, response); view 로 보냅니다.
+
+jsp = 자바 서버 페이지 서버 중요
+페이지를 자바언어로 구성 / html파일이 실행될때 클래스로 실행됩니다.
+그래서 jsp에서는 자바에서 사용가능한 if~for 같은것도 사용가능합니다-->동적 사용
+jsp에서 자바문을 쓸려면 <% %>안에 넣어야합니다.
+가져오는 데이터들도<% String name = (String)request.getAttribute("name"); %> 식으로 사용
+
+<% if(foods != null){ %>
+	<%	} else { %>
+		 (없음)
+	<%	} 	%>
+일때 <% %>은 자바고 (없음)은 묶여져있지않아서 html로 표현 가능하다.
+
+========06-04=======
+JSP ppt 3
+Attribute - requset에 담아서 p에 person값을 넣어서 보냄
+request.setAttribute("p", person); // 변수이름,넣을 값
+
+// session scope
+HttpSession session = request.getSession();
+session.setAttribute("book", book);
+
+
+
+
+
+
+
+
+
+
+
+=======JSP ppt 확인==========
+
+▶ JSP 내장 객체 종류
+내장 객체 명 설명
+request HttpServletRequest 객체 참조 변수
+response HttpServletResponse 객체 참조 변수
+out JspWriter 객체 참조 변수
+session HttpSession 객체 참조 변수
+application ServletContext 객체 참조 변수
+page 현재 JSP페이지에 대한 참조 변수
+exception 발생하는 Throwable객체에 대한 참조 변수
+
+▶ JSP 내장 객체 영역
+영역 설명
+page 하나의 JSP페이지를 처리할 때 사용되는 영역
+request 하나의 요청을 처리할 때 사용되는 영역
+session 하나의 브라우저와 관련된 영역
+application 하나의 웹 애플리케이션과 관련된 영역
+
+public보단 static처럼 만듭니다.
+
+import -- 여러 패키지 import 시 ' , ' 로 구분
+
+isErrorPage --- 넘겨받은 에러가 굳이 true일 필요가 없습니다.
+Exception객체를 쓰고 싶을때 사용
+exception은 IsErrorPage=true일때 사용 가능
+현재 페이지가 JSP오류 처리용 페이지인지 정의
+값은 true/false(default), true인 경우 exception 내장 객체 사용 가능
+<%@ page isErrorPage=“true” %>
+
+errorPage --- 그 페이지에서 보여주는게 아니라 error를 띄어놓은 url 페이지로 이동시킵니
+해당 JSP페이지가 발생시키는 모든 runtime exception을 처리할
+다른 JSP페이지 지정, 값은 상대적인 URL
+<%@ page errorPage=“/error/errorForm.jsp” %>
+
+폴더 복사해서 context.xml jsp에 넣고 context workDir = 주소 넣기
+
+include 조각코드 JDBC 템플릿처럼 공통적으로 쓰이는 header와 footer를 가져와서 쓴다.
+
+JSP Action Tag
+ppt 4번
+▶ EL
+Expression Language의 약자로 JSP 2.0버전에서 추가 됨
+<%= %>, out.print()와 같이 JSP에 쓰이는 Java코드를 간결하게 사용하는
+방법으로 화면에 표현하고자 하는 코드를 ${ value } 형식으로 표현하여 작성
+ 사용 문법과 예시
+- 문법 -- 중가로를 쓰지만 jQuery가 아님
+${ value }
+- 예시
+<%= request.getParameter(“name”) %>
+${ param.name }
+
+-------contextpath를 가져오는방법-------------
+<%= request.getContextPath() %>
+
+----web.xml -----
+<servlet>
+  	<servlet-name>testServlet1</servlet-name> 
+   <servlet-class>com.kh.servlet.TestServlet1</servlet-class>
+  </servlet>
+  <servlet-mapping>
+  	<servlet-name>testServlet1</servlet-name>
+  <url-pattern>/test1.do</url-pattern> <!-- url패턴은 기본적으로 ip주소:포트번호/ContextPath까지가 기본입니다. -->
+  </servlet-mapping>
+
+-----Servlet-----
+protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+Get으로 가져옵니다
+request는 요청받기 / response은 응답해주기입니다.
+String name = request.getParameter("name"); // name안의 파라미터의 value를 받아오겠다는 뜻
+System.out.println(name);
+
+여러개의 체크박스 형식같은경우는
+String foodArr[] = request.getParameterValues("food");
+System.out.println(Arrays.toString(foodArr));
+
+따라서 
+@Override // 					요청받기 				응답해주기
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		request.setCharacterEncoding("UTF-8"); --> post형식에서는 한글이 깨지지않게 미리 인코딩
+		String name = request.getParameter("name"); // name안의 파라미터의 value를 받아오겠다는 뜻
+		String gender = request.getParameter("gender");
+		String age = request.getParameter("age");
+		String foodArr[] = request.getParameterValues("food");
+		String city = request.getParameter("city");
+		String height = request.getParameter("height");
+		
+		System.out.println(name);
+		System.out.println(gender);
+		System.out.println(age);
+		System.out.println(Arrays.toString(foodArr));
+		System.out.println(city);
+		System.out.println(height);
+		
+	}
+}
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

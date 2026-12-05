@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="../js/jquery-3.7.1.min.js"></script>
+<style>
+	.wrap *{
+		border: 1px solid lightgray; display: block;
+		padding: 5px; margin : 15px;
+	}
+	.type{width:500px;}
+</style>
+</head>
+<body>
+	<h1>객체 탐색</h1>
+	<h2>탐색 메소드</h2>
+	<h3>Descendants메소드</h3>
+	<div class = "wrap">
+		<div class="type">div(great-grandparent)
+			<ul>ul(grandparent)
+				<li>li(direct parent)
+					<span>span1</span>
+				</li>
+			</ul>
+			<ul>ul(grandparent)
+				<li>li(direct parent)
+					<span>span2</span>
+				</li>
+			</ul>
+		</div>
+		<div class = "type">div(grandparent)
+			<p>p(direct parent)
+				<span>span</span>
+			</p>
+		</div>
+	</div>
+	
+	<script> // 내가 바로 상위요소 즉 패런츠로 가고싶으면 이런 부분에 써주면됩니다.
+		$(()=>{
+			const style1 = {'color':'red','border':'2px solid red'};
+			const style2 = {'color':'blue','border':'2px solid blue'};
+			const style3 = {'color':'green','border':'2px solid green'};
+			const style4 = {'color':'pink','border':'2px solid pink'};
+			const style5 = {'color':'ornage','border':'2px solid orange'};
+			
+			const chil = document.getElementsByClassName('wrap')[0];
+			const wrap = chil.children;
+			console.log(wrap);
+			for(const child of wrap){
+				child.style.border = '2px solid red';
+				child.style.color = 'red';
+			
+			
+			const wrapChChildren = child.children;
+			console.log(wrapChChildren);
+			wrapChChildren[0].style.border = '2px solid green';
+			wrapChChildren[0].style.color = 'green';;
+
+			}
+			//선택된 요소에 대한 바로 아래 자손을 뜻합니다.
+			/* $('.wrap').children().css(style1); */
+			/* $('.wrap').children().children().css(style2);
+			$('.wrap').children().children('ul').css(style3);
+			//$('.wrap').children().children().children('span').css(style4);
+			//$('.wrap').children().children().children().children().css(style4);
+			
+			// 여러번 쓰지말고 find로 원하는 내 아래 모든 태그까지 순서상관없이 찾을수있다.
+			//현 구문은 동시적용을 위해 작성함
+			$('.wrap').find('span').css(style4);*/
+			const spans = chil.querySelectorAll('span');
+			// --> find와 같은 자바문
+			console.log(spans);
+			for(const span1 of spans){
+				span1.style.border = '2px solid blue';
+				span1.style.color = 'blue';
+			}
+			const span = chil.querySelector('span');
+			console.log(span);
+			for(const span2 of spans){
+				span2.style.border = '2px solid pink';
+				span2.style.color = 'pink';
+			}
+			
+			
+			/*$('.wrap').children().children().children().children().css(style5);
+				$('.wrap').find('li').css(style5);
+				$('li').children(style5); */
+				
+				
+			
+			
+			
+			
+			
+			
+			
+		})	
+	
+	
+	
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</body>
+</html>

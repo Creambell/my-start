@@ -1,0 +1,113 @@
+오라클 DB에서 사용하는 동적 SQL문들
+insert는 foreach로 못돌림 문장이하나가됌 마지막 세미콜론에 의해서 
+--> 한번에 담아서 insert하고싶으면 insertAll을 사용하면 foreach를 사용 가능
+
+if문
+<if test ="title != null>
+if문 안좋은 예시
+경우 1 : if 어느 조건도 만족하지 못 했을 경우 --> SELECT * FROM BOARD WHERE ...
+경우 2 : 모든 if 조건을 만족시켰을 경우 --셀렉문처럼 and 나 or이 안생기게 됌 
+둘 중 하나를 선택해야하는데 둘 다 오케이라서
+--> SELECT * FROM BOARD WHERE WHERE WRITER = ‘OOO’  TITLE = ‘OOO’ 
+
+		이걸 방지하기 위해서 <where> 구문
+SELECT * FROM BOARD <where> 만일 태그 안의 내용이 and 나 or로 시작하면 제거하고 where도 마찬가지다
+
+<trim>은 ppt 확인 - > 06-14 동적SQL.ppt
+처음 시작할 단어(prefix)와 시작 시 제거
+해야 할 단어(prefixOverrides)를 명시해 where와 같은 내용으로 구현
+
+<set>
+불필요한 콤마 제거 
+
+=========06-17==============
+Apache Maver 설정
+프레임워크 특징 적어도 - DI, IoC는 찾아보기
+
+프레임워크
+이미 틀이 만들어진곳에서 일하는 것.
+스프링 구성 모듈
+---Core Container---   06-17 설명 듣기 ***********
+Ioc : 제어반전->
+	컨트롤의 제어권을 개발자가 아닌 프레임워크에 있다. <-단점
+	객체의 생성부터 생명주기의 관리까지 프레임워크가 주도
+DI : 의존성 주입 & IoC가 있어서 DI가 존재할 수 있다. 하나로 엮을 수도 있음->
+	프레임워크가 만든걸로 어노테이션을 통해 
+	설정파일이나 의존관계를 설정해 개발자가 직접 의존객체를 생성할 필요가 없음.
+HandelrMapping ->컨트롤러 안에서도 어떤 메소드를 처리할지 결정
+->1_Spring에서는 @RequsetMapping이 이 역할을 함
+ViewResolver - > 어떤 뷰로 넘어갈지 확정지어줍니다. 호출 view경로, 확장자 가공
+-> DispatcherServlet이 컨트롤러로 값을 반환시키면 그걸 가져옵니다.
+---> 타입넘버를 넘기면 뷰리졸브가 완성
+스프링 웹 *** 밑문구들은 06017 학습동영상 참고 ****************
+Request -> (DispatcherServelt---web.xml) 서블릿을 직접 만들필요가 없다. / 들어온 요청받기 / 요청을 처리할 컨트롤러 찾기 -> (DispatcherServelt 와 HandelrMapping)이 같이 컨트롤러를 찾습니다. 호출을 받으면 처리할려함
+-> ModelAndView -> ViewResolver -> DispatcherServelt(/라는 url 처리) 재도착 후 Response로 응답
+결국 web.xml에 전부 써져있다. 현 프로젝트에서는 컨트롤러의 model이 리퀘스트쪽 // init param확인
+
+
+
+	
+스프링은 서버안의 web.xml을 먼저 실행 후 프로젝트내의 web.xml로 들어갑니다.
+		1차 설정				2차 설정
+2차 설정의 web.xml이 오류(웰컴파일리스트 누락)나 디폴트로 넘어가지면 서버의 web.xml이 실행됩니다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

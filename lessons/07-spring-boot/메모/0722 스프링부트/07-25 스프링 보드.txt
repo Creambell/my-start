@@ -1,0 +1,46 @@
+45:14 중
+
+컨트롤러에서 edit을 넣었을때 템플레이트에서 찾아보지미ㅏㄴ
+setPrefix에서 templates/views/에서 찾아가면서 내려가는데 member쪽이 겹쳐서
+이것을 해결하기 위해 컨트롤러에 반환값에 board/edit으로 설정해주면 좋다.
+updateForm에 반환값을 변경
+
+보드컨트롤러의 140행 확인
+
+
+
+
+
+
+-- 간막 상식 --
+edit.html에서 확인가능
+"~{common/navbar :: navbar}는 해당 경로안에서 프래그멘트가 navbar로 들어가있는것 
+
+<input type="hidden" th:value="${ b.boardId }" name="boardId"/>
+<input type="hidden" th:value="${ page }" name="page"/>
+th:value="${ b.boardTitle }"
+등 th:로 value를 지정해줄수있다. --> 안해주니 그냥 ${boardTitle}이라고 적나라하게 출력함.
+
+근데 바깥에 있는건 [[ ]] 안에 넣어줘야 나오는걸 확인할수있었다.
+
+-- 페이지 네이션 --
+th:onclick="|location.href='list.bo?page=${page}|'">
+인데 보드게시글쪽 한번 봐야할듯 | | 로 감싸는것까지는 이해 가능 허나 +가 빠지는건 아직 ??임.
+
+--- 에러 페이지용 ---
+templates 파일에다가 error 폴더안 404 나 500 을 만들기만해도 이 오류가나면 이 화면으로 가집니다.
++ 설정을해줘야하는데 application.properties에서 밑 코드를 써주면 됩니다.
+#error
+server.error.include-exception=true
+server.error.include-stacktrace=always
+server.error.include-message=always
+ 이 중에서 html을 4xx.html로 하면 설정한 에러페이지외에 4로 시작하는것들은 전부 이곳으로 향한다.
+<p th:text="${status}"></p>를 해주면 400인지 500인지 아무튼 다 알려준다. 지정한 에러가
+아니면 이걸 쓰는게 베스트
+
+
+
+
+
+
+

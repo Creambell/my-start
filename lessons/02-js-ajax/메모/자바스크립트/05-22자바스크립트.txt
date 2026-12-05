@@ -1,0 +1,109 @@
+▶ JavaScript
+자바스트립트(JavaScript)는 웹 브라우저에서 많이 사용하는
+인터프리트 방식의 객체지향 프로그래밍 언어로
+ECMA(European Computer Manufacturers Association) 스크립트 표준을
+따르는 대표적인 웹 기술
+인터프리트 방식 - 한줄씩 실행, 한줄씩 컴파일하는 방식
+
+자바스크립트는 개발자도구에서 확인할수있습니다. (F12)
+화면단의 에러는 개발자 도구의 console패널에서 볼 수 있어요.
+
+<script></script>
+스크립트는 head/body 상관없지만 HTML태그 안에는 있어야합니다.
+head에 쓰면 당연히 먼저 읽힙니다. 순서에 유의합시다.
+
+작성 방식
+- inline 방식 : 태그안에 작성합니다
+<태그명 on = >
+
+- internal 방식 : 직접적으로 html파일 안에
+<head>나 <body>안에 자바스크립트 소스 작성
+<script>작성</script>
+
+- external 방식 : 외부에서 작성한걸 읽어오는 방식입니다. - 원래 이걸 많이씀.
+<script src=“경로”>태그를 이용해 내용 삽입 후 사용
+<noscript> 지원치않는 출력문구 </noscript>
+
+<h2>HTML태그에 접근하기</h2>
+<h3>아이디로 접근</h3>
+<div id="area1" class="area"></div><br/>
+<button onclick="accessId();">아이디로 접근</button>
+버튼을 누르면 accessId를 가져옵니다.
+function accessId(){
+	var area = document.getElementById('area1');
+	-Id로 요소에 접근-
+다큐멘트에서 By Id를 얻겠습니다 / area1을
+	area.style.backgroundColor = 'beige';
+	area변수를 스타일의 백컬러 beige를 넣었습니다.
+}
+<h2>HTML태그에 접근하기</h2>
+	<h3>아이디로 접근</h3>
+	<div id="area1" class="area"></div><br/>
+	<button onclick="accessId();">아이디로 접근</button>
+	<script>
+		function accessId(){
+			var area = document.getElementById('area1');
+			area.style.backgroundColor = 'beige';
+			area.innerHTML += '<b>아이디로 접근 성공!</b><br/>';
+		}
+	</script>
+innerHTML은 출력해주는값에다 태그를 써주면 적용됩니다.
+-는 태그를 썻는데 HTML안에 있으면 HTML태그로 바꿔줍니다.
+innerText도 같은 기능(값을 읽어오고 변경)을 합니다. 하지만 html태그를 읽지 못합니다.
+
+window.open - 팝업창
+
+----이벤트---
+<input type = "submit">입력양식에서 많이 사용
+replace(regExp, #&)); = regExp를 #&로 집어넣겠다./ 바꾸겠다는 뜻
+#&는 가장 처음에 일치하는 문자열을 의미합니다.
+console.log(str.replace(regExp, '($&)'));
+		 // replace = 대체하는것 #&는 가장 처음에 일치하는 문자열을 의미합니다.
+			console.log(str.replace(regExp, '($`)'));
+		 // 가장 처음에 일치하는 문자열에 앞에있는 문자를 의미합니다.
+		 	console.log(str.replace(regExp,"($')"));
+		 // 가장 처음에 일치하는 문자열에 뒤에있는 문자를 의미합니다.
+
+// 정규식 변수 선언 방법
+			// 1.new
+			// const regExp = new RegExp('script');
+			// const regExp = new RegExp(/script/);
+			// 2. 스크립트 작성 윗글과 똑같은 효과를 가집니다.
+			const regExp = /script/;
+			
+			const str = 'javascript jquery ajax';
+			//test() : 해당 글자가 있으면 true, 없으면 false
+			console.log(regExp.test(str));
+			//console.log(str.search(regExp));
+				
+// exec() : 해당 문자가 없으면 null,잇으면 input/index/group 등을 포함한 배열이 넘어온다.
+console.log(regExp.exec(str));
+console.log(str.match(regExp)); // 애도 같은 뜻
+		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="../js/jquery-3.7.1.min.js"></script>
+<style>
+	.wrap *{
+		border: 1px solid lightgray; display: block;
+		padding: 5px; margin : 15px;
+	}
+	.type{width:500px;}
+</style>
+</head>
+<body>
+	<h1>객체 탐색</h1>
+	<h2>탐색 메소드</h2>
+	<h3>Ancestors메소드</h3>
+	<div class = "wrap">
+		<div class="type">div(great-grandparent)
+			<ul>ul(grandparent)
+				<li>li(direct parent)
+					<span>span</span>
+				</li>
+			</ul>
+		</div>
+		<div class = "type">div(grandparent)
+			<p>p(direct parent)
+				<span>span</span>
+			</p>
+		</div>
+	</div>
+	
+	<script> // 내가 바로 상위요소 즉 패런츠로 가고싶으면 이런 부분에 써주면됩니다.
+		$(() =>{
+		//$('span').parent().css({'color':'red','border':'2px solid red'});
+		
+		//$('span').parents().css({'color':'blue','border':'2px solid blue'});
+		// praents중에서 인자인 ul만 일치하는것만 찾아줍니다.
+		//$('span').parents('ul').css({'color':'blue','border':'2px solid blue'});
+		// span부터 div까지 하지만 div는 미포함 페런츠언틸은 지정요소 전까지 의미.
+		//$('span').parentsUntil('div').css('background','beige');
+		//jQuery버전으로 제작함.
+		
+			const spans = document.getElementsByTagName('span');
+			console.log(spans);
+			for(const span of spans){
+				console.log(span.parentElement); // 각 스팬의 상위요소 등장
+				span.parentElement.style.border = '2px solid green';
+				span.parentElement.style.color = 'green';
+			}
+			
+			
+			
+			
+		})
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</body>
+</html>

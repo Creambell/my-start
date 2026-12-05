@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>정규표현식</h1>
+	<h2>정규표현식의 객체 생성</h2>
+	<button onclick = "test1();">확인하기</button>
+	<script>
+		const test1 = () =>{
+			// 정규식 변수 선언 방법
+			// 1.new
+			// const regExp = new RegExp('script');
+			// const regExp = new RegExp(/script/);
+			// 2. 스크립트 작성 윗글과 똑같은 효과를 가집니다.
+			const regExp = /script/;
+			
+			const str = 'javascript jquery ajax';
+			//test() : 해당 글자가 있으면 true, 없으면 false
+			console.log(regExp.test(str));
+			//console.log(str.search(regExp));
+				
+			// exec() : 해당 문자가 없으면 null,잇으면 input/index/group 등을 포함한 배열이 넘어온다.
+			console.log(regExp.exec(str));
+			console.log(str.match(regExp)); // 애도 같은 뜻
+		}
+	</script>
+	
+	<h2>$&, $`,$'</h2>
+	<button onclick = "test2();">실행확인</button>
+	<script>
+		const test2 = () =>{
+			const regExp = /as/;
+			const str = "javascript jquery ajax sass";
+			
+			console.log(str.replace(regExp, '($&)'));
+		 // replace = 대체하는것 #&는 가장 처음에 일치하는 문자열을 의미합니다.
+			console.log(str.replace(regExp, '($`)'));
+		 // 가장 처음에 일치하는 문자열에 앞에있는 문자를 의미합니다.
+		 	console.log(str.replace(regExp,"($')"));
+		 // 가장 처음에 일치하는 문자열에 뒤에있는 문자를 의미합니다.
+		 	
+		}
+	</script>
+	
+	<h2>() 와 |</h2>
+	<button onclick ="test3();">실행확인</button>
+	<script>
+		const test3 = () =>{
+			const src = ['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
+			
+			// const regExp=/(금요일|토요일|일요일)/; 간략화하면
+			const regExp = /(금|토|일)요일/;
+			for(const i of src){
+				console.log(i + ":" + regExp.test(i));
+			//test는 일치하는지 확인합니다
+
+			// of는 안에 있는값을 바로 가져옵니다.
+		/* 	let result = false; // let은 변동될수있는 변수값입니다.
+			for(const i of src){
+				if(i == '금요일'|| i=='토요일' || i=='일요일'){
+					result = true;
+				}
+				console.log(i + ":" + result);
+			}*/
+			}
+		}
+	</script>
+	
+	<h2>플래그 문자</h2>
+	<button onclick="test4();">실행확인</button>
+	<script>
+		const test4 = () =>{
+			const str = "JAvaScript JQuery Ajax\nJAvaScript JQuery Ajax";
+			
+			const regExp0 = /a/;
+			console.log(str.replace(regExp0,'($&)'));
+			
+			const regExp1 = /a/g; // g를 붙이면 a를 전부 찾아요. / g는 전역비교를 수행하게해줍니다.
+			console.log(str.replace(regExp1,'($&)'));
+			
+			const regExp2 = /a/i; // i는 대소문자를 가리지않고 체크합니다. 
+			console.log(str.replace(regExp2,'($&)'));
+			
+			const regExp3 = /a/ig; // 그냥 붙이면 두개다 사용가능해요.
+			console.log(str.replace(regExp3,'($&)'));
+			
+		}
+	</script>
+	
+	<h2>앵커문자</h2>
+	<button onclick = "test5();">실행확인</button>
+	<script>
+		const test5 = () =>{
+			const str1 = "JavaScript\nJQuery\nAjax";
+			const regExp1 = /^j/igm; //^ 는 앵커문자로 문자열의 앞에만 확인합니다.
+									// g 는 앵커문자가 들어가면 사용이 안됩니다.
+									// m 은 각라인마다 반복해줍니다 지금 \n으로 줄바꿈이 되어서 줄마다 봅니다.
+			console.log(str1.replace(regExp1,'($&)'));
+			
+			const str2 = "JavaScript\nDescription\nShellScript\nAjax";
+			const regExp2 = /ipt$/gm; // 뒤 $는 뒤에만 봅니다. 
+			console.log(str2.replace(regExp2,'($&)'));
+		}
+	</script>
+	
+	<h2>수량문자</h2>
+	<button onclick = "test6();">실행확인</button>
+	<script>
+		const test6 = () =>{
+			const src = "aabc abc bc";
+			
+			const regExp1 = /a*b/g; // a가 0개 이상일때 
+			const regExp2 = /a+b/g; // a가 1개 이상일때 
+			const regExp3 = /a?b/g; // a가 1개이거나 없을때 
+			
+			console.log(src.replace(regExp1,'($&)'));
+			console.log(src.replace(regExp2,'($&)'));
+			console.log(src.replace(regExp3,'($&)'));
+		}
+	</script>
+	
+	<h3>{}를 이용해서 수량표현</h3>
+	<button onclick="test7();">실행확인</button>
+	<script>
+		const test7 = () =>{
+			const src = "AA ABA ABBA ABBBA";
+			
+			const regExp1 = /AB{0,}A/g; // 0개 이상
+			console.log(src.replace(regExp1,'($&)'));
+			
+			const regExp2 = /AB{1,}A/g; // 1개 이상
+			console.log(src.replace(regExp2,'($&)'));
+			
+			const regExp3 = /AB{0,1}A/g; // 0개 이상이거나 1개일때
+			console.log(src.replace(regExp3,'($&)'));
+			
+			//AB*A A로 감싸져있으면서 가운데 B가 0개 이상일때
+			//AB+A A로 감싸져있으면서 가운데 B가 1개 이상일때
+			//AB?A A로 감싸져있으면서 가운데 B가 0개이거나 1개일때
+			
+			// 앞뒤로 A가 있고 그 사이에 B가 2개 이하
+			const regExp4 = /AB{2}A/g;
+			console.log(src.replace(regExp4,'($&)'));
+		}
+	</script>
+	
+	<h2>메타문자와 []</h2>
+	<button onclick="test8();">실행확인</button>
+	<script>
+		const test8 = () =>{
+			const str1 = "JavaScript JQuery Ajax";
+			const regExp1 = /[aj]/gi; //(a|j) a도 찾고 j도 찾고싶을때 사용해요.
+			console.log(str1.replace(regExp1,'($&)'));
+			
+			const regExp2 = /[^aj]/gi; //[]안에서 ^는 제외를 말합니다.
+			console.log(str1.replace(regExp2,'($&)'));
+			
+			const regExp3 = /[a-z]/g; // a~z까지 다 찾습니다.
+			console.log(str1.replace(regExp3,'($&)'));
+			
+			const regExp4 = /[A-Z]/g; // A~Z까지 다 찾습니다.
+			console.log(str1.replace(regExp4,'($&)'));
+			
+			const str2 = "123JavaScript";
+			const regExp5 = /[0-9]/g;
+			console.log(str2.replace(regExp5,'($&)'));
+			
+			const regExp6 = /[a-z0-9]/g;
+			console.log(str2.replace(regExp6,'($&)'));
+			
+		}
+	</script>
+	
+	<h3>추가 메타문자</h3>
+	<button onclick = "test9();">실행화면</button>
+	<script>
+		const test9 = () =>{
+			const src = "A1 B2 c3 d_4 e:5` ffGG77--__--	가\n나\n다";
+			
+			const regExp1 = /\d/g; // 숫자만 [0-9]
+			console.log(src.replace(regExp1, '($&)'));
+			
+			const regExp2 = /\w/g; // 영어나 숫자나 언더바 [a-zA-Z0-9_]
+			console.log(src.replace(regExp2, '($&)'));
+			
+			const regExp3 = /\s/g; // 공백과 줄바꿈 [ \t\n]
+			console.log(src.replace(regExp3, '($&)'));
+			
+			const regExp4 = /\D/g; // 숫자를 제외하고 전부 [^0-9]
+			console.log(src.replace(regExp4, '($&)'));
+			
+			const regExp5 = /\W/g; // 영어나 숫자나 언더바를 제외하고 전부 [^a-zA-Z0-9_]
+			console.log(src.replace(regExp5, '($&)'));
+			
+			const regExp6 = /\S/g; // 공백과 줄바꿈 제외하고 전부 [^ \t\n]
+			console.log(src.replace(regExp6, '($&)'));
+			
+			const regExp7 = /[\s,\d,\w]/g; // 를 [0-9a-zA-Z_]
+			console.log(src.replace(regExp7, '($&)'));
+		}
+	</script>
+	
+	<h2>Escaping</h2>
+	<button onclick = "test10()">실행확인</button>
+	<script>
+		const test10 = () =>{
+			const src = "$12$ \\-\\ $25$";
+			const regExp1 = /$/; // \\ 는 \을 뜻합니다. $문자의 가장 뒤를 체크합니다.
+			console.log(src.replace(regExp1,'($&)'));
+			const regExp2 = /\$/; // 역슬래시를 붙이면 앵커문자가 아니라 그 문자 그대로 받습니다.  
+			console.log(src.replace(regExp2,'($&)'));
+			const regExp3 = /\$$/g; 
+			console.log(src.replace(regExp3,'($&)'));
+			const regExp4 = /\\/g; 
+			console.log(src.replace(regExp4,'($&)'));
+		}
+	</script>
+	
+	<h2>포인트 .</h2>
+	<button onclick = "test11()">실행확인</button>
+	<script>
+		const test11 = () =>{ // .위치에 한글자만 있으면 true가 됩니다.
+			const regExp1 = /a.b/;
+			console.log(regExp1.test('ab'));
+			console.log(regExp1.test('a아b'));
+			console.log(regExp1.test('a아싸b'));
+			
+			const regExp2 = /xy./;
+			console.log(regExp2.test('xyz'));
+			console.log(regExp2.test('wxy'));
+			console.log(regExp2.test('xy야호'));
+			
+			const regExp3 = /in.$/;
+			console.log(regExp3.test('going'));
+			console.log(regExp3.test('inner'));
+			
+			
+			
+		}
+	</script>
+	
+	<h2>예제</h2>
+	<input type="text" id="ssn">
+	<button onclick = "validate();">실행확인</button>
+	<script>
+		const validate = () =>{
+			// 사용자에게 주민등록번호를 입력받는다( - 포함)
+			// 입력한 주민등록번호의 형식이 유효한지 검사하기
+			
+			const regExp = /^\d{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-[1-4]\d{6}$/;
+			
+			// 생년 ^\d{2}
+			// 생월 (0[1-9]|1[0-2]) 일의자리 1~9 10의 자리 0~2
+			// 생일 (0[1-9]|[12][0-9]|3[01]) 12를 같이씀 12가 아님 3안에도 0~1임 01이 아니라
+			
+			// 성별 [1-4]
+			// 숫자6 \d{6}$
+			const pno = document.getElementById('ssn').value;
+			if(regExp.test(pno)){
+				alert('정사 입력');
+			}else{
+				alert('잘못 입력');
+			}
+		}
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

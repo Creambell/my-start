@@ -1,0 +1,102 @@
+/* styles.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f2f2f2;
+    padding: 10px 20px;
+}
+
+header .logo img {
+    width: 50px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header .auth-buttons button {
+    margin-left: 10px;
+}
+
+nav {
+    background-color: #cce5ff;
+    padding: 10px;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav li {
+    cursor: pointer;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.topic {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin: 10px;
+    width: 200px;
+    text-align: center;
+}
+
+.topic img {
+    width: 100px;
+    height: auto;
+}
+
+.topic h2 {
+    background-color: yellow;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+.topic h2.error {
+    background-color: red;
+    color: white;
+}
+
+.topic h2.visitor {
+    background-color: orange;
+    color: white;
+}
+
+.topic h2.image {
+    background-color: purple;
+    color: white;
+}
+
+footer {
+    background-color: #f2f2f2;
+    text-align: center;
+    padding: 20px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+footer .contact-info {
+    margin: 10px 0;
+}
+
+footer .notice {
+    font-weight: bold;
+}

@@ -1,0 +1,98 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+#centerbenar{
+	text-align: center;
+}
+.image-table {
+    border-collapse: collapse; /* 테이블 테두리를 겹치도록 설정 */
+    width: 100px; /* 테이블의 너비를 100px로 설정 */
+    height: 100px; /* 테이블의 높이를 100px로 설정 */
+}
+
+.image-table td {
+    padding: 0; /* 셀 안의 여백 제거 */
+    text-align: center; /* 셀 안의 내용 가운데 정렬 */
+}
+
+#id-center {
+    margin: 0; /* <p> 태그의 기본 마진 제거 */
+}
+
+.step{
+	  width: 300px;
+	  height: auto;
+	  	}
+	  	
+ .step2{
+ 	text-align: right;
+ }
+ 
+.container {
+    width: 600px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.header img {
+    max-width: 200px;
+    border-radius: 10px;
+}
+
+.header-text {
+    flex: 1;
+    margin-left: 20px;
+}
+
+.header-text h2 {
+    margin: 0;
+    font-size: 1.5em;
+    color: #333;
+}
+
+.header-text p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.steps {
+    margin-top: 20px;
+}
+
+.steps h2 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.step img {
+    width: 100px;
+    height: 100px;
+    margin-right: 20px;
+}
+.step2 img {
+    width: 100px;
+    height: 100px;
+    margin-right: 20px;
+}
+
+.step p {
+    margin: 0;
+    color: #333;
+}
+.step2 p {
+    margin: 0;
+    color: #333;
+}

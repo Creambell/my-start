@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+<meta charset="utf-8">
+</head>
+<body>
+	<main>
+		<div th:replace="~{common/navbar :: navbar}"></div>
+		<div class="container py-4">
+			<div class="p-5 mb-4 bg-light rounded-3">
+				<div class="container-fluid py-5">
+					<h1 class="display-5 fw-bold">Spring Boot</h1>
+					<p class="col-md-8 fs-4">
+						The Spring Framework provides a comprehensive programming and configuration model 
+						for modern Java-based enterprise applications - on any kind of deployment platform.
+					</p>
+					
+					<div>
+						<table class = "table">
+							<thead>
+								<tr>
+									<th width="100px">글 번호</th>
+									<th>글 제목</th>
+									<th width="200px">작성자</th>
+									<th width="200px">작성일자</th>
+									<th width="100px">조회수</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+					
+					<span th:if="${session.loginUser == null}">
+						<button class="btn btn-primary btn-lg" type="button" onclick="location.href='loginView.me'">SIGN IN </button>
+						<button class="btn btn-success btn-lg" type="button" onclick="location.href='enroll.me'">SIGN UP</button>
+						<button class="btn btn-warning btn-lg" type="button" onclick="location.href='findIdPw.me'">FIND ID/PW</button>
+					</span>
+					
+					
+						<br>
+						<p class ="col-md fs-4 fw-bold" th:if="${session.loginUser != null}">
+							<!-- <span th:text="${session.loginUser.nickName}"></span>님 환영합니다 -->
+							[[${session.loginUser.nickName}]]님 환영합니다. <!-- 좀더 편하다!-->
+							<button class="btn btn-success btn-lg" type="button" onclick="location.href='myInfo.me'">My Page</button>
+							<button class="btn btn-dark btn-lg" type="button" onclick="location.href='logout.me'">LOGOUT</button>
+						</p>
+				</div>
+			</div>
+
+			<div class="row align-items-md-stretch">
+				<div class="col-md-6">
+					<div class="h-100 p-5 text-bg-dark rounded-3">
+						<h2>Standard Board</h2>
+						<p>
+							This is the general bulletin board. 
+							You can view the entire post, view the details, write, modify and delete the post, and even implement the comment function in the post.
+						</p>
+						<button class="btn btn-outline-light" type="button" onclick="location.href='list.bo'">GO TO BOARD</button>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="h-100 p-5 bg-light border rounded-3">
+						<h2>Photo Board</h2>
+						<p>
+							This bulletin board allows you to add attachments such as photos to your post. 
+							As you implement attachment functions, bulletin board functions become more colorful.
+						</p>
+						<button class="btn btn-outline-secondary" type="button" onclick="location.href='list.at'">GO TO PHOTO</button>
+					</div>
+				</div>
+			</div>
+
+			<footer class="pt-3 mt-4 text-muted border-top"> &copy; 2022 </footer>
+		</div>
+		
+	</main>
+	
+	<script>
+	const topList = ()=> {
+		$.ajax({
+			url:"topList.bo",
+			success: data => {
+				console.log(data);
+				const tbody = document.querySelector('tbody');
+				tbody.innerHTML = '';
+				
+				for(const b of data){
+					const tr = document.createElement('tr');
+					const idTd = document.createElement('td');
+					idTd.innerText = b.boardId;
+					const titleTd = document.createElement('td');
+					titleTd.innerText = b.boardTitle;
+					const writerTd = document.createElement('td');
+					writerTd.innerText = b.nickName;
+					const dateTd = document.createElement('td');
+					dateTd.innerText = b.boardModifyDate;
+					const countTd = document.createElement('td');
+					countTd.innerText = b.boardCount;
+					
+					tr.append(idTd);
+					tr.append(titleTd);
+					tr.append(writerTd);
+					tr.append(dateTd);
+					tr.append(countTd);
+					
+					tbody.append(tr);
+				}
+			}, 
+			error : data => {
+				console.log(data);
+			}
+		})
+	}
+	
+	const resultSpan = document.querySelector('span');
+	const cloudIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clouds" viewBox="0 0 16 16">\
+		<path d="M16 7.5a2.5 2.5 0 0 1-1.456 2.272 3.513 3.513 0 0 0-.65-.824 1.5 1.5 0 0 0-.789-2.896.5.5 0 0 1-.627-.421 3 3 0 0 0-5.22-1.625 5.587 5.587 0 0 0-1.276.088 4.002 4.002 0 0 1 7.392.91A2.5 2.5 0 0 1 16 7.5"/>\
+		<path d="M7 5a4.5 4.5 0 0 1 4.473 4h.027a2.5 2.5 0 0 1 0 5H3a3 3 0 0 1-.247-5.99A4.502 4.502 0 0 1 7 5m3.5 4.5a3.5 3.5 0 0 0-6.89-.873.5.5 0 0 1-.51.375A2 2 0 1 0 3 13h8.5a1.5 1.5 0 1 0-.376-2.953.5.5 0 0 1-.624-.492z"/>\
+			</svg>';
+	const sunCloudIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-sun" viewBox="0 0 16 16">\
+				<path d="M7 8a3.5 3.5 0 0 1 3.5 3.555.5.5 0 0 0 .624.492A1.503 1.503 0 0 1 13 13.5a1.5 1.5 0 0 1-1.5 1.5H3a2 2 0 1 1 .1-3.998.5.5 0 0 0 .51-.375A3.502 3.502 0 0 1 7 8m4.473 3a4.5 4.5 0 0 0-8.72-.99A3 3 0 0 0 3 16h8.5a2.5 2.5 0 0 0 0-5z"/>\
+				<path d="M10.5 1.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm3.743 1.964a.5.5 0 1 0-.707-.707l-.708.707a.5.5 0 0 0 .708.708l.707-.708zm-7.779-.707a.5.5 0 0 0-.707.707l.707.708a.5.5 0 1 0 .708-.708l-.708-.707zm1.734 3.374a2 2 0 1 1 3.296 2.198c.199.281.372.582.516.898a3 3 0 1 0-4.84-3.225c.352.011.696.055 1.028.129m4.484 4.074c.6.215 1.125.59 1.522 1.072a.5.5 0 0 0 .039-.742l-.707-.707a.5.5 0 0 0-.854.377M14.5 6.5a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z"/>\
+			</svg>';
+	const sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sun" viewBox="0 0 16 16">\
+			<path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>\
+		</svg>';
+	const rainIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-rain" viewBox="0 0 16 16">\
+			<path d="M4.158 12.025a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m3 0a.5.5 0 0 1 .316.633l-1 3a.5.5 0 0 1-.948-.316l1-3a.5.5 0 0 1 .632-.317zm3 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m3 0a.5.5 0 0 1 .316.633l-1 3a.5.5 0 1 1-.948-.316l1-3a.5.5 0 0 1 .632-.317m.247-6.998a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 11H13a3 3 0 0 0 .405-5.973zM8.5 2a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1 0 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4.002 4.002 0 0 1 8.5 2"/>\
+		</svg>';
+	const snowIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-snow" viewBox="0 0 16 16">\
+			<path d="M13.405 4.277a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 10.25H13a3 3 0 0 0 .405-5.973M8.5 1.25a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1-.001 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4.002 4.002 0 0 1 8.5 1.25M2.625 11.5a.25.25 0 0 1 .25.25v.57l.501-.287a.25.25 0 0 1 .248.434l-.495.283.495.283a.25.25 0 0 1-.248.434l-.501-.286v.569a.25.25 0 1 1-.5 0v-.57l-.501.287a.25.25 0 0 1-.248-.434l.495-.283-.495-.283a.25.25 0 0 1 .248-.434l.501.286v-.569a.25.25 0 0 1 .25-.25zm2.75 2a.25.25 0 0 1 .25.25v.57l.501-.287a.25.25 0 0 1 .248.434l-.495.283.495.283a.25.25 0 0 1-.248.434l-.501-.286v.569a.25.25 0 1 1-.5 0v-.57l-.501.287a.25.25 0 0 1-.248-.434l.495-.283-.495-.283a.25.25 0 0 1 .248-.434l.501.286v-.569a.25.25 0 0 1 .25-.25m5.5 0a.25.25 0 0 1 .25.25v.57l.501-.287a.25.25 0 0 1 .248.434l-.495.283.495.283a.25.25 0 0 1-.248.434l-.501-.286v.569a.25.25 0 1 1-.5 0v-.57l-.501.287a.25.25 0 0 1-.248-.434l.495-.283-.495-.283a.25.25 0 0 1 .248-.434l.501.286v-.569a.25.25 0 0 1 .25-.25m-2.75-2a.25.25 0 0 1 .25.25v.57l.501-.287a.25.25 0 0 1 .248.434l-.495.283.495.283a.25.25 0 0 1-.248.434l-.501-.286v.569a.25.25 0 1 1-.5 0v-.57l-.501.287a.25.25 0 0 1-.248-.434l.495-.283-.495-.283a.25.25 0 0 1 .248-.434l.501.286v-.569a.25.25 0 0 1 .25-.25m5.5 0a.25.25 0 0 1 .25.25v.57l.501-.287a.25.25 0 0 1 .248.434l-.495.283.495.283a.25.25 0 0 1-.248.434l-.501-.286v.569a.25.25 0 1 1-.5 0v-.57l-.501.287a.25.25 0 0 1-.248-.434l.495-.283-.495-.283a.25.25 0 0 1 .248-.434l.501.286v-.569a.25.25 0 0 1 .25-.25"/>\
+		</svg>';
+	
+	const now = new Date();
+	const day = now.getFullYear().toString() + 
+    ((now.getMonth() + 1) < 10 ? '0' + (now.getMonth() + 1) : (now.getMonth() + 1)) + 
+    (now.getDate() < 10 ? '0' + now.getDate() : now.getDate());
+	let tmp, sky, pop, reh, pty;	
+		
+		
+		
+		
+		
+		
+	window.onload = () => {
+		topList();
+		getTodayInfo();
+		/* setInterval(()=> {
+			topList();
+		}, 1000); */
+		
+		setInterval(() =>{
+			getTodayInfo();
+		}, 1000*60*60)
+	}
+	
+	const getTodayInfo = () =>{
+		$.ajax({
+			url: "getWeather.do",
+			success: data => {
+				const objArr = data.response.body.items.item;
+				const nearByNow = [];
+				for(const obj of objArr){
+					if(obj.fcstDate == day && obj.fcstTime.substring(0,2) == now.getHours()){
+						nearByNow.push(obj);
+					}
+				}
+				
+				
+				if(nearByNow.length == 0){
+					for(let i = 0; i< 12; i++){
+						nearByNow.push(objArr[i]);
+					}
+				}
+				
+				
+				for(const obj of nearByNow){
+					if(obj.category == 'TMP') tmp = obj.fcstValue;
+					else if(obj.category == 'SKY') sky = obj.fcstValue;
+					else if(obj.category == 'POP') pop = obj.fcstValue;
+					else if(obj.category == 'REH') reh = obj.fcstValue;
+					else if(obj.category == 'PTY') pty = obj.fcstValue;
+				}
+				
+				resultSpan.innerHTML ='서울';
+				if(pty == 1 || pty == 4){
+					resultSpan.innerHTML += rainIcon;
+				} else if(pty ==2){
+					resultSpan.innerHTML += (rainIcon + snowIcon);
+				}else if(pty == 3){
+					resultSpan.innerHtml += snowIcon;
+				}else{
+					if(sky == 1){
+						resultSpan.innerHTML += sunIcon;
+					}else{
+						resultSpan.innerHTML += cloudIcon;
+					}
+				}
+				
+				resultSpan.innerHTML += ' ' + tmp + '도| 습도: ' + reh + '% | 강수확률' + pop + '%';
+			
+				// 공기 오염도 공공 api
+				// 요청 url 
+				// 서비스 키 cJYGlq4Bo70c2XMXbXPDMvbLabRS0d4ld6TXhp6v%2FTDrnu%2BqD6o9GWnFk035TE%2FEKubnqTvV8umcCIp3Pj5R0w%3D%3D
+				// success에서 전달받은 data를 콘솔에 찍어보기
+				const url = 'http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty'; /*URL*/
+				let queryParams = '?' + encodeURIComponent('serviceKey') + '='+'cJYGlq4Bo70c2XMXbXPDMvbLabRS0d4ld6TXhp6v%2FTDrnu%2BqD6o9GWnFk035TE%2FEKubnqTvV8umcCIp3Pj5R0w%3D%3D'; /*Service Key*/
+				queryParams += '&' + encodeURIComponent('returnType') + '=' + encodeURIComponent('json'); /**/
+				queryParams += '&' + encodeURIComponent('numOfRows') + '=' + encodeURIComponent('100'); /**/
+				queryParams += '&' + encodeURIComponent('pageNo') + '=' + encodeURIComponent('1'); /**/
+				queryParams += '&' + encodeURIComponent('sidoName') + '=' + encodeURIComponent('서울'); /**/
+				queryParams += '&' + encodeURIComponent('ver') + '=' + encodeURIComponent('1.0'); /**/
+					
+				
+				$.ajax({
+					url: url+queryParams,
+					success: data =>{
+						const objArr = data.response.body.items;
+						console.log(objArr);
+						for(const obj of objArr){
+							if(obj.stationName == '중구'){
+								myObj = obj;
+								break;
+							}
+						}
+						
+						let pm10 = '<svg xmlns = "http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi vbi-circle-fill" viewBox="0 0 16 16"><circle cx="8"cy="8"r="8"/></svg>';
+						let pm25 = '<svg xmlns = "http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi vbi-circle-fill" viewBox="0 0 16 16"><circle cx="8"cy="8"r="8"/></svg>';
+						
+						let state10, stat25;
+						switch(myObj.pm10Grade){
+						case "1":
+							pm10 = pm10.replace('currentColor','green');
+							state10 = '좋음';
+							break;
+						case "2":
+							pm10 = pm10.replace('currentColor','yellow');
+							state10 = '보통';
+							break;
+						case "3":
+							pm10 = pm10.replace('currentColor','red');
+							state10 = '나쁨';
+							break;
+						case "4":
+							pm10 = pm10.replace('currentColor','brown');
+							state10 = '매우나쁨';
+							break;
+						}
+						switch(myObj.pm25Grade){
+						case "1":
+							pm25 = pm25.replace('currentColor','green');
+							state25 = '좋음';
+							break;
+						case "2":
+							pm25 = pm25.replace('currentColor','yellow');
+							state25 = '보통';
+							break;
+						case "3":
+							pm25 = pm25.replace('currentColor','red');
+							state25 = '나쁨';
+							break;
+						case "4":
+							pm25 = pm25.replace('currentColor','brown');
+							state25 = '매우나쁨';
+							break;
+						}
+						
+						resultSpan.innerHTML += ' || 미세먼지 ' + state10 + " " + pm10 + "| 초미세먼지 " + state25 + " " + pm25;
+						// 우측상단 애니메이션추가 내려갔다가 올라오는 기능 1시간마다 갱신되니 그걸 구분하기 좋다.
+						$(resultSpan).slideUp(1200);
+						$(resultSpan).slideDown(1200);
+					},
+					error: data =>console.log(data)
+				});
+			
+			},
+			error: data => console.log(data)
+		});
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	</script>
+	
+</body>
+</html>

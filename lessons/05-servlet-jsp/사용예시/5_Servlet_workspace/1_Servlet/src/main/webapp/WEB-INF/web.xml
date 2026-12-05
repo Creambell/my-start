@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://jakarta.ee/xml/ns/jakartaee" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd" id="WebApp_ID" version="6.0">
+  <display-name>1_Servlet</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file><!-- 대문화면 -->
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>설정해줄것.htm</welcome-file>
+  </welcome-file-list>
+  
+  <servlet>
+  	<servlet-name>testServlet1</servlet-name> <!--맵핑과 이름을 같이해아 같이 쓰이는걸알 수 있어요.-->
+  	<servlet-class>com.kh.servlet.TestServlet1</servlet-class>
+  </servlet>
+  <servlet-mapping>
+  <servlet-name>testServlet1</servlet-name>
+  <url-pattern>/test1.do</url-pattern> <!-- url패턴은 기본적으로 ip주소:포트번호/ContextPath까지가 기본입니다. -->
+  </servlet-mapping>
+  
+  <servlet>
+  	<servlet-name>testServlet2</servlet-name> <!--맵핑과 이름을 같이해아 같이 쓰이는걸알 수 있어요.-->
+  	<servlet-class>com.kh.servlet.TestServlet2</servlet-class>
+  </servlet>
+  <servlet-mapping>
+  <servlet-name>testServlet2</servlet-name>
+  <url-pattern>/servlet/test2.do</url-pattern>
+  <!-- TestServlet2 url에 test2.do만 해줬기때문에 /servlet
+  	즉 test2.do 앞의 것을 써줘야합니다. -->
+   <!-- url패턴은 기본적으로 ip주소:포트번호/ContextPath까지가 기본입니다. -->
+  </servlet-mapping>
+  
+  <servlet>
+  	<servlet-name>testServlet3</servlet-name> <!--맵핑과 이름을 같이해아 같이 쓰이는걸알 수 있어요.-->
+  	<servlet-class>com.kh.servlet.TestServlet3</servlet-class>
+  </servlet>
+  <servlet-mapping>
+  <servlet-name>testServlet3</servlet-name>
+  <url-pattern>/servlet/plusJSP/test3.do</url-pattern> <!-- url패턴은 기본적으로 ip주소:포트번호/ContextPath까지가 기본입니다. -->
+  </servlet-mapping>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</web-app>

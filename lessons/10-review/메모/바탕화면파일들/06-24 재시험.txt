@@ -1,0 +1,26 @@
+<form action="/select"> 인데
+컨트롤러에서 @WebServlet옆에 () 경로를 적어주지않아 연결되지않는다.​
+
+컨트롤러에서 doPost방식으로 가져왔지만 index에서는 보내줄 메소드가 없다.
+
+컨트롤러에서 @Override의 try직전에는 인코딩을 위한 코드를 써줘야한다.
+
+@Override내부에서 req.getRequestDispatcher("/WEB-INF/views/result.jsp");에서 경로설정만 했지
+
+값을 보내주는 forward가 빠져있다.
+
+String id = req.getParameter("inputId"); 인데 <input type="text" id="inputId"> name이 아닌 id만 있지만 getParameter은 id가 아닌 파라미터값을 가져와야한다.
+
+​
+index.xml
+<form action="/select" method="post">​ 변경
+
+<input type="text" id="inputId" name="inputId"> 변경
+
+SelectController.java
+
+@WebServlet("/select") 변경
+
+@Override 내에서 try 위에 req.setCharacterEncoding("UTF-8") 추가
+
+req.getRequestDispatcher("/WEB-INF/views/result.jsp").forward("req,resp"); 변경

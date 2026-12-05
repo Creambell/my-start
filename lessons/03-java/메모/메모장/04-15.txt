@@ -1,0 +1,66 @@
+Map은 키와 값으로 구성/ 키와 값 모두 객체키는 중복 저장을 허용치않음.
+키와 값의 쌍을 엔트리 Entry
+정렬도 키가 집어들어간다.
+
+알트 쉬프트 S 빠른 게세터,오버라이딩
+
+put을 쓰면 값이 (key k , v value):V로 반환하는데 기존값을 덮어씌울수있고 초기값은 null을 준다.
+
+// containKey(Object key):boolean
+// containValue(Object value):boolean
+System.out.println(map.containsKey("새우깡")); // 트루
+System.out.println(map.containsKey("홈런볼")); // 펄스
+System.out.println(map.containsValue(new Snack("짠맛",1500))); //펄스 equlas오버라이딩으로 내용비교
+
+// map엘리먼트 접근하기
+
+// 1. values():Collection<V>
+System.out.println(map.values()); // 밸류값만 쭉 보여줌
+
+// 2. keySet():Set<K> 맵안에 키들만 모아서 셋에 담아주는것.
+Set<String> set1 = map.keySet(); // set1에는 맵안에 키들만 담겨져있다.
+System.out.println(set1); // key들을 담아서 보여줌
+
+Iterator<String> it1 =  set1.iterator();// 셋에서 맵에 접하는게 이터레이터
+//set안에 map안에 있는 key를 넣음 String타입의
+while(it1.hasNext()) { // 이터럴을 써줘서 와일을 사용가능 다음값있는지 물어보는함수
+	String key1 = it1.next(); //next로 가져옴 key를 가져옴 
+	Snack snack = map.get(key1); // get으로 key1의 밸류값까지 가져올수있다.
+	System.out.println(key1 + " = " + snack);
+	
+새우깡은 put에 key값으로 넣어줬지만 홈런볼은 안넣었음.
+keySet : 키를 셋에다 담음
+map에서 keySet 메소드를 지원, keySet으로 가져와 이터럴을 이용해 키를 꺼내고
+get을 이용해 밸류를 꺼내 key와 get()으로 출력가능
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

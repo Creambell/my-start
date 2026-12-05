@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>Properties(XML) Test File</comment>
+<entry key="width">100</entry>
+<entry key="language">kor</entry>
+<entry key="title">Properties Practice</entry>
+<entry key="height">200</entry>
+</properties>

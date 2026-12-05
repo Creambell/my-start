@@ -1,0 +1,95 @@
+
+
+***오류***
+==============
+-> 개발자 도구 오류
+writeAttm.at:108 Uncaught SyntaxError: Unexpected token '=' (at writeAttm.at:108:69)
+ 화살표 함수가 = () =>으로 되어있었음
+=============
+writeAttm.at:108 Uncaught TypeError: document.getElementById(...).addEvenetListener is not a function
+    at window.onload (
+함수가 아니라고해서 찾아보니 submit에 () 가 빠져 메소드가 아니였음
++ 개발자도구에 sources를 찾아보면 틀린줄을 보여줍니다. 소소한 오타가 있었어요
+ addEventListener에 e가 하나 더 들어가있었습니다. -> 콘솔외 소스로도 오타확인가능
+==============
+-> MultipartFile를 사용할시 
+Request processing failed; nested exception is org.springframework.web.multipart.MultipartException: Current request is not a multipart request
+enctype="multipart/form-data" 폼태그안에 이 코드를 써줘야 파일이 유지가 되서 넘어갑니다. 파일이 넘어올 수 있게 인코딩만 해줬습니다.
+그럼 텍스트만 넘어와서 Required request part 'file' is not present가 뜨는데
+설정 -> root-context.xml에 작성
+ <!-- 파일 업로드 -->
+<bean id="multipartResolver" 	class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+	<property name="maxUploadSize" value="100000000"/>
+<property name="maxInMemorySize" value="100000000"/>
+</bean>
+mvn에서 commons검색 
+-> https://mvnrepository.com/artifact/commons-fileupload/commons-fileupload/1.5
+https://mvnrepository.com/artifact/commons-io/commons-io/2.11.0
+복사 후 porm.xml에 제작
+하면 파일에 대한 정보까지 넘어오는걸 확인할수있습니다.->보드컨트롤러에 System...하면 확인할수있어요.
+콘솔을 보면 파일을 담지않아도 객체가 넘어오는걸 확인할수있습니다.
+
++ System.out.println(upload.getOriginalFilename()); 무슨파일이 들어갔는지 찍어줍니다.
+
+==============
+SQLException 오류
+into attachment values(seq_aid.nextval,:1 ,:2 ,
+				:3 ,:4 ,:5 ,default)
+이렇게 못받았는데 , 가 아닌 . 이 찍혀있어 중간 인식을 못했다.
+==============
+
+
+
+복기 06-26의 이미지 보드컨트롤러쪽
+
+
+새로운 객체
+MultipartFile -> 파일이 넘어올 수 있게해줍니다.
+
+서버 설정
+server Option에 첫번째꺼 설정 -> 경로를 임의가 아닌 내가 설정한 경로로만 수행
+//u 붙으면 /u될수도 있기에 //로 한개인걸 표현
+
+바꾼 파일이름 구문
+upload.transferTo(new File(renamePath));
+
+맵퍼 내 구문
+useGeneratedKeys="true"> // DB에서 내부적으로 생성된 값이 전달된 파라미터의 필드로 대입
+
+맵퍼 내 커런트를 쓰지않고 겹치는이 없는 구문 작성
+메인쿼리가 실행되기전에 셀렉쿼리안을 먼저 실행 
+
+쿼리문에서는
+insert all은 시퀀스가 반복해서 들어간다.
+nextval를 실행하고 그것을 계속 사용하기 때문에 
+attachment의 primarykey가 자꾸 유일성에 걸려서 오류가 난다
+
+쿼리문에서 selectAttmList에서 변경사항을 더 보면 된다.
+블록처리 쿼리는 섬네일만 가져오는 쿼리인데
+해당글에 전체att만 가져오면되기때문에 
+select *
+from attachment
+where attm_status = 'Y' and attm_refBoardId = ?
+order by attm_id
+
+id에 중복체크를 위해 ${ renameName과 ${ attmLevel로 섬네일을 구분하였다.
+
+삭제 OFF에 보면 데이터를 담을 수 있는 히든타입추가
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

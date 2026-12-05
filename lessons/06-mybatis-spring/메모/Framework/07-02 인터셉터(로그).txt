@@ -1,0 +1,116 @@
+
+			===로그===
+로그 임포트는 인터페이스의 org...
+<!-- 추가한 로거 additivity는 root를 거치지않고 갈 수 있다.-->
+	<logger name="com.kh.spring.member.controller.MemberController"additivity="false">
+		<level value="debug나 레벨 설정"/>
+		<appender-ref ref="myConsole 내가 설정한 어펜더 이름"/>
+	</logger>
+
+
+---> 장점 
+에러가 나지만 뜨지않을때는 로그를 이용해 확인할 수 있다.
+print 메소드는 콘솔이 주고
+console같은경우는 개발자 도구 등 여러가지 출력장소가 있지만
+로그같은경우는 콘솔 타입 db 어느곳을할지 결정할 수 있다.
+
+
+--> 단점
+굳이 단점이라고한다면 로그등록이 많이 복잡하다.
+클래스부터 등록까지 전부 다 해야한다는 점이 있다.
+print.out과 다르다.
+
+<appender name="console" class="org.apache.log4j.ConsoleAppender">
+보면 콘솔어펜더라 다 콘솔에 찍히는걸 확인할 수 있다.
+
+구조는 총 3가지
+Appenders
+Loggers
+Root Logger
+
+		====Appenders====
+<!-- Appenders : 전달된 로그를 어디에 출력할지 결정 -->
+ConsoleAppender		로그를 콘솔에 출력하기 위한 appender
+JDBCAppender		로그를 DB에 출력하기 위한 appender
+FileAppender		로그를 파일에 출력하기 위한 appender
+	파일은	지정파일에 로그가 계속 남기 때문에 크기가 지나치게 커질수 있고 지속적인 로그 관리가 어렵다.
+RollingFileAppender 일정 조건 후에 기존 파일을 백업 파일로 바꾸고 다시 처음부터 기록 시작 (ex. DailyRollingFileAppender)
+Layout : 로그를 어떤 형식으로 출력할지 결정 (PatternLayout 디버깅에 가장 적합한 레이아웃)
+value="%-5p: %c - %m%n"
+-> INFO : com.kh.spring.HomeController - Welcome home! The client locale is ko_KR.
+
+Layout : 로그를 어떤 형식으로 출력할지 결정 (PatternLayout 디버깅에 가장 적합한 레이아웃)
+	 %p		debug, info, warn, error, fatal 등의 priority 출력
+	 %m 		로그 내용 출력
+	 %d 		로그 이벤트가 발생한 시간 출력
+	 		포맷을 %d{HH:mm:ss, SSS} 같은 형태로 사용(SimpleDateFormat과 일치)
+	 %t 		로그 이벤트가 발생한 스레드 이름 출력
+	 %% 		% 표시
+	 %n 		줄바꿈
+	 %c 		package(클래스 명 포함) 출력
+	 %C{n}		호출자의 클래스 명 출력
+	 		n(숫자)만큼의 package를 하단부터 역으로 출력 (ex. a.b.c 일 떄, %C{2} = b.c)
+    *%c와 %C는 사실 그다지 구분하지않음*
+	 %F		로그가 발생한 프로그램 파일 명 출력
+	 %I		로그가 발생한 caller의 정보 출력
+	 %L		로그가 발생한 caller의 라인 수 출력
+	 %M		로그가 발생한 method이름 출력
+	 %r		에플리케이션 시작 이후부터 로그가 발생한 시점의 시간(밀리세컨) 출력
+
+
+=====Loggers=======
+Loggers는 오타가 나도 잡아주지않습니다.
+이면 name의 경로에 있는걸 받아주겠다는 뜻 package를 적으면 그 아래를 전부 받습니다.
+
+<!-- Application Loggers : 생성된 로그들을 받아주는 역할-->
+	<!-- 
+	log4j의 로그 레벨 : debug < info < warn < error < fatal 뒤로 갈수록 심각한 에러
+	설정한 level 속성 값 이상만 화면에 보임 내가 설정을 info로 하면 debug는 띄우지 않는다.
+			
+	fatal	아주 심각한 에러
+	error	어떤 요청 어리 중 문제 발생
+	warn	프로그램 실행에는 문제 없지만, 향후 시스템 에러의 원인이 될 수 있음
+	info	정보성 메세지(ex. 상태변경)
+	debug	개발 시 디버그 용도로 사용하는 메세지
+	trace	디버그 레벨이 너무 광범위하기 떄문에 이를 해결하기 위해 좀더 상세한 이벤트를 나타냄(ex. 경로 추적)
+
+====Root Logger=====
+<!-- Root Logger : 모든 자식 logger들의 출력이 root logeer을 통해 일어남-->
+모든 로거는 Root를 거쳐갈 수 밖에 없는데, appender-ref ref="속성" 이 속성에 의해서 올라감
+속성이 console이면 console로 올라갑니다.
+
+====additivity=====
+하지만 굳이 Root Logger를 모두 거쳐가지 않게 할수있는데,
+<logger name="com.kh..컨트롤러경로" ** additivity="false" ** > <-- 를 추가해서 거치지않게 해준다. 이후
+<level value="debug~fatal까지 레벨설정"/>
+<appender-ref ref="지어준 어펜더 네임"/>
+로 appender-ref ... 로 넣어준만큼 제작이 가능하다.
+
+
+
+
+
+프로젝트에서 console이 아니라 File형식으로 한게 있는데
+log4j.xml에 46행부터 제작했습니다.
+File형식에 로그인시 log에 로그인한 정보를 날짜 시간 정보 로그인정보 유저이름으로 표시하게 했는데
+이를 컨트롤러에 login.me안에 로그인시 \logger.info(m.getId());\를 추가해 
+로거와 이어준후 root를 걸치지않고 additivity="false"를 통해서 
+<appender-ref ref="로그인로그경로"/>로 연결했다.
+이에 파일형식의 로그는 D드라이브에 log폴더가 생겨 로그인정보가 갱신되는 메모장이 제작됨을 알수있다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

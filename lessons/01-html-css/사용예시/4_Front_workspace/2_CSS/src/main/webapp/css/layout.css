@@ -1,0 +1,92 @@
+@charset "UTF-8";
+.size-test{border: 2px solid red;}
+#fixed-size{width:800px; height: 200px;}
+#variable-size{width: 50%; height: 200px;}
+
+.display{border: 1px solid black; width: 150px; height: 150px; color: white;}
+.area1{background: red;}
+.area2{background: orange;}
+.area3{background: yellow;}
+.area4{background: green;}
+.area5{background: blue;}
+.display-test1{display: inline;}
+.display-test3{display: block;}
+.display-test2{display: inline-block;}
+
+.border{width: 100px; height: 100px;}
+#border-test1{border-style: none;}
+
+#border-test2{border-style: hidden; box-shadow: 5px 5px 3px 2px gray;}
+#border-test3{border-style: dotted;}
+#border-test4{border-style: dashed; border-top-color: red;}
+#border-test5{border-style: double; border-color: red;}
+#border-test6{border-style: groove; border-top-left-radius: 50px;}
+#border-test7{border-style: inset; border-bottom-right-radius:50px;}
+#border-test8{border-style: outset; border-top-right-radius:50px; border-bottom-left-radius:50px;}
+#border-test9{border-style: ridge; }
+#border-test10{border-style: solid; border-width: 10px;}
+
+.space{background: beige; width: 100px; height: 100px;}
+#padding1{padding: 10px;}
+#padding2{padding-top: 50px; padding-left: 100px;}
+#margin1{margin: 50px;}
+#margin2{margin-top: 50px; margin-left: 10px;}
+
+.positioning{border: 1px solid black;}
+.outer{position: relative;}
+#first{width: 300px; height: 300px; background: yellow;}
+#second{width: 200px; height: 200px; background: yellowgreen;
+		position: absolute; top: 50px; left: 50px;
+		}
+#third{width: 100px; height: 100px; background: red;
+		position: absolute; top: 100px; left: 100px;
+}
+#Nopefixed-area{
+	width: 100px; height: 100px; background: blue; position: fixed;
+}
+
+.visibility{width: 100px; height:  100px; border: 1px solid black;}
+#v-test1{background: skyblue;}
+#v-test2{background: chocolate; visibility: hidden;/*안보이게만 뒤에는 삭제 display: none;*/}
+#v-test3{background: lightsalmon;}
+
+.z-wrap{width: auto; height: 350px; position: relative;}
+.z-test{width: 150px; height: 100px; border: 1px solid black;position: absolute;}
+#z1{background: powderblue; top: 100px; left: 100px; z-index:4;}
+#z2{background: hotpink; top: 50px; left:50px;z-index:1;}
+#z3{background: lightgray; top: 10px; left: 10px;}
+
+.float-test{
+	border: 1px solid black; width: 100px; height: 50px;
+	float: left;
+}
+
+.column-wrap{border: 1px solid black; height: 300px; overflow: scroll}
+#column1{column-width: 200px;
+		column-gap: 50px;}
+#column2{
+	column-count: 6;
+	column-rule-style: dashed;
+	column-rule-color: orange;
+	}
+#column2>h5{column-span: all;}
+
+table{
+	caption-side: bottom;
+	border: 1px solid black;
+	width: 300px;
+	word-break: break-all;
+	height: 400px;
+	border-collapse: separate;
+	border-spacing:50px 50px;
+	empty-cells: hide;
+}
+td{
+	border: 1px solid black;
+	width: 80px; height: 100px;
+	vertical-align: top;
+	text-align: center;
+}
+
+
+

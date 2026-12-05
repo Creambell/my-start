@@ -1,0 +1,18 @@
+기본적으로 스프링부트 안에는 Logback이라는 파일이 있다.
+application.properties에 쓰거나 logback-spring.xml을 따로 제작해 세부적으로 설정할 수 있다.
+ -> 컨트롤러에 private Logger logger = LoggerFactory.getLogger(MemberController.class); 로
+	import는 slf4j. 으로 해줘야합니다.
+--- 로그 완성
+
+자바스크립트부분에 
+
+
+
+
+
+
+
+
+
+
+

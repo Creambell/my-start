@@ -1,0 +1,57 @@
+에러메세지
+ - not defined property ( ~~ passward) <- password오타
+mybatis-config.xml에 나왔는데 property의 오타가 하나 났음
+ - employee-mapper.xml not defined 오류
+mappers/employee-mapper.xml을 못찾겠다고 나왔으니
+mapper resource를 확인하고 xml안에 namespace를 확인하고 DAO에 매개변수가 오타가 난것을 확인했다.
+- select 쿼리문에서는 Mybatis가 값을 넣어준공간에 null이 들어오면 못받아들이고 nullpointException오류가 뜹니다.
+- The content of element type "configuration" must match 
+의 config는 순서에 맞게 써줘야합니다 <- 세팅부분을 맵퍼 뒤에다 작성함 , 세팅을 앞으로
+java.lang.IllegalArgumentException
+ -> DAO에서 쓴 이름과 네임스페이스 , id / 또는  맵퍼 설정을 안했거나 했을때 생깁니다 <- 정확
+뒤쪽에 이름 보면 ~~~ for boardMapper라고 써져있는데 그래서 Mapper쪽을 확인해야한다.
+ClassNotFound가 또 떴는데 WEB-INF/views... 등 오류가 생겼지만 ${ loc }(현재 contextPath를 나타냄)
+이 되던 열결이 문제가 생겨 오타외엔 문제가 없어 오타를 찾아보니 el문에 ""이 들어가지 않았음
+ClassNotFound로 멀쩡한 구문을 가르켰는데 켜진 index의 url와 내가 설정한 url가 갖지않아서 생긴 오류
+doget에서 bId를 줬지만 boardList.jsp의 이벤트배너에서 url을 '
+location.href = ${contextPath}/selectBoard.bo?id=' 로 설정하여서 가져올수없었습니다.
+
+
+***오류***
+==============
+-> 개발자 도구 오류
+writeAttm.at:108 Uncaught SyntaxError: Unexpected token '=' (at writeAttm.at:108:69)
+ 화살표 함수가 = () =>으로 되어있었음
+=============
+writeAttm.at:108 Uncaught TypeError: document.getElementById(...).addEvenetListener is not a function
+    at window.onload (
+함수가 아니라고해서 찾아보니 submit에 () 가 빠져 메소드가 아니였음
++ 개발자도구에 sources를 찾아보면 틀린줄을 보여줍니다. 소소한 오타가 있었어요
+ addEventListener에 e가 하나 더 들어가있었습니다. -> 콘솔외 소스로도 오타확인가능
+==============
+-> MultipartFile를 사용할시 
+Request processing failed; nested exception is org.springframework.web.multipart.MultipartException: Current request is not a multipart request
+enctype="multipart/form-data" 폼태그안에 이 코드를 써줘야 파일이 유지가 되서 넘어갑니다. 파일이 넘어올 수 있게 인코딩만 해줬습니다.
+그럼 텍스트만 넘어와서 Required request part 'file' is not present가 뜨는데
+설정 -> root-context.xml에 작성
+ <!-- 파일 업로드 -->
+<bean id="multipartResolver" 	class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+	<property name="maxUploadSize" value="100000000"/>
+<property name="maxInMemorySize" value="100000000"/>
+</bean>
+mvn에서 commons검색 
+-> https://mvnrepository.com/artifact/commons-fileupload/commons-fileupload/1.5
+https://mvnrepository.com/artifact/commons-io/commons-io/2.11.0
+복사 후 porm.xml에 제작
+하면 파일에 대한 정보까지 넘어오는걸 확인할수있습니다.->보드컨트롤러에 System...하면 확인할수있어요.
+콘솔을 보면 파일을 담지않아도 객체가 넘어오는걸 확인할수있습니다.
+
++ System.out.println(upload.getOriginalFilename()); 무슨파일이 들어갔는지 찍어줍니다.
+
+==============
+SQLException 오류
+into attachment values(seq_aid.nextval,:1 ,:2 ,
+				:3 ,:4 ,:5 ,default)
+이렇게 못받았는데 , 가 아닌 . 이 찍혀있어 중간 인식을 못했다.
+==============
+

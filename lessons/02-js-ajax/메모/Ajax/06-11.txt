@@ -1,0 +1,48 @@
+ // jquery안에 ajax함수를 가져옴 안에는 인자로 객체를 받음.
+	ajax안에는 url로 요청해야하기때문에 필수입니다.
+$.ajax({
+url: ''
+});
+ajax안에는 객체가 들어가야함 데이터를 보내야하는데 데이터를 보낼때는 data속성을 사용
+data속성또한 객체{}속성을 보냄
+키와 콜론 값
+url   :    '${ contextPath }/checkEmpNo.me',
+
+view->servlet으로 보낼때 데이터사용
+키에 데이터를 보낼 파라미터 와 보낼 값 
+data : {'value':value}
+value이름의 파라미터에 value(const)값 보내기
+<-애내 그냥 보내면 doGet방식으로 자동으로감 아이디검사라 굳이 안씀
+
+servlet->view는 data를 인자로 넣어서 갑니다.
+success: (data) =>{}
+error: data =>{}
+
+동기/비동기는 서버에게 url을 보내는건 똑같지만 동기는 view가 살아있고 비동기는 죽어있다.
+forward는 동기 방식입니다.
+
+#adminDiv+div>table td>idv{} +는 다음요소 > 자식인 table의 후손 td
+
+배열 인덱스에 이벤트 걸지않기
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

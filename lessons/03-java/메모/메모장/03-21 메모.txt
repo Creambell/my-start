@@ -1,0 +1,85 @@
+03-21 설치링크,자바 기본
+03-22 Variable
+java 이론 설명 byte code로 compiler를 통해 각 플랫폼으로 컴파일 JVM
+.java는 사용자친화언어를 컴파일 후 컴퓨터언어로 변경 .class파일로 이행
+java 다운로드 17버전 링크-windows 17 msi버전
+https://aws.amazon.com/ko/corretto/?filtered-posts.sort-by=item.additionalFields.createdDate&filtered-posts.sort-order=desc
+이클립스 다운링크 Eclipse IDE for Enterprise Java and Web Developers
+https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2024-03/R/eclipse-jee-2024-03-R-win32-x86_64.zip
+밑 zip 파일로 다운로드
+
+- 는 대쉬라 명칭 (cmd / java -version)
+
+cd desktop / javac HelloWordl.java시 제목 대소문자구별하기
+cd 체인지 디렉토리 cmd에서 파일들어가기(cd desktop)
+자바컴파일 javac / 새로 이름.class 파일 생성됌
+
+모든 클래스는 한 패키지안에 속해야함
+??.!!.// 는 ?안에 !안에 /임
+com.kh.frist = com안에 kh안에 frist
+Ctrl=/ 드래그 줄 주석
+Ctrl +Shift+O 자동 임포트
+Ctrl누르고 함수클릭시 클릭한 함수내부로 이동
+
+메소드와 변수는 소문자지만 메소드뒤에는 소가로가 붙음
+클래스는 대문자시작 패키지는 소문자시작
+System.-클래스 out.-변수 println("");-메소드로 구분가능
+클래스는 자료형이 될수 있다.
+
+변수는 가독성,코드량감소,유지보수에 좋다
+변수의 선언: 메모리 공간(stack)에 데이터를 저장할수있는공간/자료형 변수명;
+변수는 하나의 데이터만 보관,그렇기에 선언은 한번만
+자료형: 변수의 타입지정, 지정종류의 따라 크기지정 자료형은 변수 앞에 옴
+String str;은 대문자로시작한 String은 클래스지만 변수앞에있어 클래스는 자료형이 될수있다.
+변수에는 _언더바와 $ 사용가능 이걸로 구분 userAge -> USER_AGE
+
+메소드안에 메소드를 넣을순없지만 호출은 가능
+클래스 호출방법은 클래스는 자료형으로 만들어서 호출 ex)A_Variable av; 변수를 붙이면됌
+A_Variable av(변수방) = new A_Variable();은 다른 클래스를 이 클래스 안에 호출하기 위한 방작업이고
+만들어진 방 av로 av.declareVariable();로 클래스를 호출해옴 안에 있는 정도를 끄집어냄
+
+기본 자료형-
+논리 boolean
+문자 String(참조형) char
+숫자 byte shrot int long float double
+
+final이 붙으면 상수 한번만 저장가능한 변경불가능값 변수가 대문자면 상수
+final int AGE; 클래스 메소드 변수에 다 붙음
+상수는 자료형 앞에 붙어야함 ex) int boolean...
+
+%s 문자열 %d 정수형 %c 문자 %f 실수 %b 논리
+printf("%s 안녕 나는 %d살의 %s야",문자열,정수형,문자열);
+
+sc.nextInt() 정수 sc.newFloat/sc.nextDouble(); 실수 sc.newt();/sc.nextLine(); 문자열
+nextLine은 남은 \n을 제거하지만 나머지는 아님
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

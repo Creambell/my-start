@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>이벤트</h1>
+	<h2>이벤트 설정 방법</h2>
+	<h3>고전 이벤트 모델</h3>
+	<button id = "test1">test1 실행확인</button>
+	<button id = "test2">test2 실행확인</button>
+	<button id = "test3">test3 실행확인</button>
+	<script>
+		//ById로 test1의 id를 가져왔다
+		const test1 = document.getElementById('test1');
+		test1.onclick = () =>{
+			alert('test1 버튼이 눌렸습니다.');
+		}; // 고전 이벤트 모델
+		
+		const test2 = document.getElementById('test2');
+		test2.onclick = () =>{
+			alert('test2 버튼이 눌리면서 test1에 대한 이벤트를 제거 했습니다.');
+			test1.onclick = null; // 눌릴시 test1에 null을 줘서 제거완료 아무것도 없게했어요.
+		};
+		
+		const test3Func = () =>{
+			alert('test3Func() 실행했습니다.');
+		}
+		const test3 = document.getElementById('test3');
+		test3.onclick = test3Func;
+		test3.onmouseover = () =>{ // add이벤트와 다르게 바로 가능하다.
+			console.log('마우스가 올라갔습니다.');
+		}
+		test3.onclick = () =>{
+			console.log('test3을 클릭했습니다.');
+		}
+		
+	</script>
+	
+	<h3>인라인 모델</h3>
+	<button onclick = "test4();">test4 실행확인</button>
+	<button onclick = "alert('test4 버튼이 눌렸습니다.');">test4 실행확인</button>
+	<script>
+		const test4 = () =>{
+			alert('test4 버튼이 눌렸습니다.');
+		}
+	</script>
+	<h3>표준 이벤트 모델</h3>
+	<button id="standard1">standard1 실행확인</button>
+	<button id="standard2">standard2 실행확인</button>
+	<script>
+		const standard1 = document.getElementById('standard1');
+		const standard2 = document.getElementById('standard2');
+		
+		standard1.addEventListener('click', () =>{
+			alert('standard1을 클릭했습니다.');
+		});
+		
+		const fn_in = () =>{
+			console.log('standard1에 들어왔습니다.');
+		}
+		standard1.addEventListener('mouseover', fn_in);
+		standard1.addEventListener('click', () =>{ 
+			// fn_in의 콘솔이 담겨져있으니 먼저 띄우고나서 콘솔에 클릭했다고 나옵니다
+			console.log('한 이벤트에 여러 개를 연결할 수 있습니다.');
+		})
+		
+		standard2.addEventListener('dblclick', () =>{ // 더블클릭 이벤트
+			alert('standard2가 실행되면서 standard1에 mouseover이벤트 제거');
+			standard1.removeEventListener('mouseover', fn_in);
+			//removeEventListener가 이벤트제거 console.log는 남아있는걸 확인할 수 있어요.
+			
+		})
+	</script>
+	
+	<h2>기본 이벤트 제거1</h2>
+	<form>
+		<label for="name">이름 : </label>
+		<input type="text" name="name" id="name"><br/>
+		<label for="userId">아이디 : </label>
+		<input type="text" name="userId" id="userId"><br/>
+		<label for="password">비밀번호 : </label>
+		<input type="password" name="password" id="password"><br/>
+		<label for="passwordConfirm">비밀번호 확인 : </label>
+		<input type='password' name="passwordConfirm" id="passwordConfirm">
+		<br>
+		<input type="submit" value="제출" onclick="return delEvent1()">
+		<!-- 제출을 누르면 onclick이벤트안에 delEvent1()라는 함수가 호출되도록 지정했다.
+				이는 화살표함수나 function()이 전역 스코프에 정의되어있어서 가능한것이다.
+				앞에 return과 값을 맞추면 false일때 또한 이것들을
+				form태그안에 onsubmit = "return delEvnet1()"로 위치를 조정해줄 수 있다. -->
+	</form>
+	<script>
+		const delEvent1 = () =>{
+			//이름 아이디 비밀번호 비밀번호 확인에 담긴 값들을 가져와
+			// 각각 name userId password password2 변수에 담기
+			
+			const name = document.getElementById('name').value;
+			const userId = document.getElementById('userId').value;
+[REDACTED: local credential or account setting]
+			const password2 = document.getElementById('passwordConfirm').value;
+			
+[REDACTED: local credential or account setting]
+				alert('비밀번호가 일치합니다.');
+				return true;
+			} else{
+				alert('비밀번호가 일치하지 않습니다.');
+				return false;
+			}
+			
+			
+			
+			
+			
+			
+		}
+	
+	</script>	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

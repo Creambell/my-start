@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kh.spring.member.model.dao.MemberMapper">
+	<select id="login" resultType="Member">
+		select *
+		from member
+		where member_status ='Y' and id =#{id}
+	</select>
+	
+	<insert id="insertMember"> <!-- Datamaybe 0000 -->
+		insert into member
+		values(#{id}, #{pwd}, #{name}, #{nickName},#{email},#{gender},#{age},
+				#{phone}, #{address}, sysdate, sysdate, default, default)
+	</insert>
+	
+	<select id="selectMyList" resultType="map">
+	<![CDATA[
+		select id_btype, board_title, count_content, modify_date
+		from (select board_id id_btype, board_title, to_char(board_count)count_content, board_modify_date modify_date
+		      from board
+		      where board_writer = #{id} and board_status ='Y'
+		      order by board_id desc)
+		where rownum <= 5
+		union
+		select *
+		from (select board_type-3, board_title, reply_content, reply_modify_date
+		    from reply
+		        join board on(ref_board_id = board_id)
+		    where reply_writer = #{id} and reply_status = 'Y'
+		    order by reply_id desc)
+		where rownum <=5
+		order by id_btype desc
+		]]>
+	</select>
+</mapper>

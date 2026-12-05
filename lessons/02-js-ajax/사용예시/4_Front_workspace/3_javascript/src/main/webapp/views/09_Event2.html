@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>이벤트</h1>
+	<h2>이벤트 설정 방법</h2>
+	<h3>고전 이벤트 모델</h3>
+	<button id = "test1">test1 실행확인</button>
+	<button id = "test2">test2 실행확인</button>
+	<button id = "test3">test3 실행확인</button>
+	<script>
+		const test1 = document.getElementById('test1');
+		// 테스트1이라는 id의 요소를 test1에 집어넣습니다. DOM에서 버튼에는 onclick이라는 속성이 있을수있습니다.
+		test1.onclick = () => {
+			alert('test1 버튼이 눌렸습니다.');
+		}; // 고전 이벤트 모델 직접 함수를 실행해서 바로바로 넣고있습니다 . test2 도 동일
+		
+		const test2 = document.getElementById('test2');
+		test2.onclick = () =>{
+			alert('test2 버튼이 눌리면서 test1에 대한 이벤트를 제거 했습니다.');
+			//console.log(test1.onclick);
+			test1.onclick = null; // null을 집어넣어버리면 원래있던 함수가 대체되며 이벤트가 사라짐.
+		};
+		const test3Func = () =>{
+			alert('test3Func() 실행했습니다');
+		}		
+		const test3 = document.getElementById('test3');
+		test3.onclick = test3Func; // 화살표함수가 아닌 test3Func를 집어넣을수있습니다.
+		test3.onmouseover = () =>{
+			console.log('test3에 마우스가 올라갔습니다.');
+		}
+		test3.onclick = () =>{
+			console.log('test3을 클릭했습니다');
+		}
+		
+		
+		
+	</script>
+	
+	<h3>인라인 모델</h3>
+	<button onclick = "test4();">test4 실행확인</button> // onclick자체가 있어서 인라인모델 인터널방식
+	<script>
+		const test4  = () =>{
+			alert('test4 버튼이 눌렸습니다.');
+		}
+	</script>	
+	<button onclick = "alert('test4 버튼이 눌렸습니다.');">test4 실행확인</button>
+	
+	
+	<h3>표준 이벤트 모델</h3>
+	<button id="standard1">standard1 실행확인</button>
+	<button id="standard2">standard2 실행확인</button>
+	<script>
+		const standard1 = document.getElementById('standard1');
+		const standard2 = document.getElementById('standard2');
+		
+		standard1.addEventListener('click', () =>{
+			alert('standard1을 클릭했습니다.');
+		});
+		
+		const fn_in = () =>{
+			console.log('standard1에 들어왔습니다.');
+		}
+		standard1.addEventListener('mouseover',fn_in); // mouseover로 마우스를 올리기만해도 나옵니다.
+		standard1.addEventListener('click', () =>{
+			console.log('한 이벤트에 여러 개를 연결할 수 있습니다.');
+		});
+		
+		standard2.addEventListener('dblclick', () => { 
+			alert('standard2가 실행되면서 standard1에 mouseover이벤트를 제거');
+			standard1.removeEventListener('mouseover',fn_in);
+		})
+		// dblclick 더블클릭 - removeEventListener로 지웁니다.
+	</script>
+	
+	<h2>기본 이벤트 제거1</h2>
+	<form>
+		<label for="name">이름 :</label>
+		<input type = "text" name = "name" id="name"><br/>
+		<label for="userId">아이디 :</label>
+		<input type = "text" name = "userId" id="userId"><br/>
+		<label for="password">비밀번호 :</label>
+		<input type = "text" name = "password" id="password"><br/>
+		<label for="passwordConfirm">비밀번호 확인 :</label>
+		<input type = "text" name = "passwordConfirm" id="passwordConfirm"><br/>
+		<br>
+		<input type="submit" value = "제출" onclick="return delEvent1()">
+	</form>
+	<script>
+		const delEvent1 = () =>{
+			//이름 아이디 비밀번호 비밀번호 확인에 담긴 값들을 가져와
+			// 각각 name,userId,password,password2 변수에 담기
+			// 사용자한테 값을 받아오면 value 태그안에 가져올거면 innerhtml/text로 가져오면됩니다.
+			// labl의 for은 id와 연결됌
+			const name = document.getElementById('name').value;
+			const userId = document.getElementById('userId').value;
+[REDACTED: local credential or account setting]
+			const password2 = document.getElementById('passwordConfirm').value;
+			
+[REDACTED: local credential or account setting]
+				alert('비밀번호가 일치합니다.');
+				return true;
+			}else{
+				alert('비밀번호가 일치하지 않습니다.');
+				return false;
+			}
+			
+		}
+	</script>	
+	
+	
+	<form onsubmit="return delEvent2()">
+		<label for="name2">이름 :</label>
+		<input type = "text" name = "name" id="name2"><br/>
+		<label for="userId2">아이디 :</label>
+		<input type = "text" name = "userId" id="userId2"><br/>
+		<label for="password2">비밀번호 :</label>
+		<input type = "text" name = "password" id="password2"><br/>
+		<label for="passwordConfirm2">비밀번호 확인 :</label>
+		<input type = "text" name = "passwordConfirm" id="passwordConfirm2"><br/>
+		<br>
+		<input type="submit" value = "제출">
+	</form>
+	<script>
+		const delEvent2 = () =>{
+			//return 값을 주고 form에다 추가해서 일치하지않으면 주소에 값이 넘어가지 않습니다.
+			
+			const name = document.getElementById('name2').value;
+			const userId = document.getElementById('userId2').value;
+[REDACTED: local credential or account setting]
+			const password2 = document.getElementById('passwordConfirm2').value;
+			
+[REDACTED: local credential or account setting]
+				alert('비밀번호가 일치합니다.');
+				return true;
+			}else{
+				alert('비밀번호가 일치하지 않습니다.');
+				return false;
+			}
+			
+		}
+	</script>
+	<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

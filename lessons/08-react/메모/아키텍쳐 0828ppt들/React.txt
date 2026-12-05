@@ -1,0 +1,154 @@
+리액트에서는 컴포넌트의 조합을 사용한다.
+리액트는 프로젝트와 다르게 리액트에서 명령어로 제작이 가능하다.
+
+먼저 설치 (라이브러리)
+create-react-app -> 모든 곳에서 사용하기위해서 global을 붙여서 씁니다.
+npm -> 라이브러리를 설치할수있는 로드패키지 매니저(무겁다! , 버전업이 안된다!)
+npx create-react-app ~~-~~
+
+매번 create~~로 버전해주기가 어려워서 npx를 사용합니다.
+npm은 버전유지라 create로 항상 버전업을 받기 좀 그래서 npx로 최신버전을 유지할수있다.
+
+시작할떄 컨트롤+C로 현재 작업끝내고 npm start하면 다시 시작할수있다.
+
+export default App; -> 앱 배포
+위에 function App(){...} 의 App함수를 배포한다는 뜻입니다.
+람다식으로 메소드를 간편하게 표현함.
+함수 안에 리턴이 리액트 화면에서 나오는것과 같다.
+
+=== JSX ===
+
+return안에 무조건 한개만 있어야한다.
+<h1, h2>가 있다면 div로 하나로 묶는등 하위요소는 상관없지만 크게보면 한개만 있어야한다.
+태그는 반드시 닫아야합니다. <br/>...<input/>... 뭐든지 무조건 종료태그가 있어야합니다.
+주석은 {/* */} 로 작성가능 //시작태그가 여러 줄일떄 작성가능한 주석
+
+
+	JSX는 태그안에 넣는 스타일을 사용해야한다.
+- 낙타봉표기법을 제외하고 넣어야한다. (카멜케이스)
+class 사용 시 class가 아닌 className이라고 작성
+
+(App.css) .test{background-color: yellowgreen;}
+(App.js)
+function App(){
+return (
+<>
+<div style={{backgroundColor: ‘pink’, height: ‘130px’}}>content</div> --> 표현식을 위해 {} 를 하나 더 넣는다.
+<div className=‘test’>content</div>
+</>
+
+
+JSX안에서는 if를 쓸 수 없어서 삼항 연산자로 대체해야합니다.
+if(value === ‘test’){
+	return <p>들어간 값은 test입니다</p>;
+} else{
+	return <p>들어간 값은 test가 아닙니다</p>;
+}
+-- 를 삼항연산자로 사용했을떄 --
+return(
+<p>
+	{ value === ‘test’ ? (
+	‘들어간 값은 test입니다’
+	) : (
+	‘들어간 값은 test가 아닙니다’
+	)}
+</p>
+);
+
+
+밑 코드처럼 { } 로 사용가능 저기 value에는 test가 들어가야한다.
+function App(){
+const value = ‘test’;
+return(
+	<Fragment>
+		<h1>example1, { value }</h1>
+		<h2>example2</h2>
+	</Fragment>
+);
+}
+<Fragment> --> 리액트용 그냥 감싸는용도
+그냥 <> ... </> 로 써도 프래그맨트입니다. ( import 필수!! )
+
+
+=== 컴포넌트 ===
+컴포넌트 안에 다른 컴포넌트를 포함할수있고, 이때 부모내용을 자식에게 주지만 상속은 아니다. 강제로 줌
+
+클래스 컴포넌트는 import와 Component를 써줘야합니다.
+또 render()라는 함수를 써줘야 화면이 그려집니다.
+
+클래스형 컴포넌트는 프록스는 리드온니 state는 동적으로 값을 바꿀 수 있다.
+Hook은 state도 사용할수있게해주는 api입니다
+
+컴포넌트파일에 함수컴포넌트에 export default 이름; 으로 배포해주지않으면
+다른곳에서 임포트해도 사용할 수 가 없습니다.
++ 임포트의 이름을 정해줄때는 맨 앞 대문자는 약속입니다.
+import Test from './components/FuncComponent.js'
+export default 이름; --> default를 제거하면 { 이름 } 으로 작명하며 이름을 고정시켜야한다
+
+함수 + 클래스 만드는 방법 알아야합니다********************************************
+
+클래스 컴포넌트
+import {Component} from 'react'
+
+class test extends Component{
+    render(){
+        return <div>클래스형 컴포넌트입니다</div>
+    }
+
+}
+
+export default test; --> 필수
+
+onclick같은 스크립트들은 onClick으로 카멜케이스해줘야합니다.
+<h1>{num1}</h1>
+            <button onClick={()=>{
+                this.setState({num1:num1+1});
+                }}>Click Me!</button>
+자바스크립트와는 다른 방식의 클릭이벤트를 볼 수 있다.
+
+함수형 컴퍼넌트에서는 state를 사용할수없어서 Hook중 하나인 userState를 사용합니다.
+-> 초기입력값을 인자로 받고, 상태/해당값을 업데이트 하는 함수 --> 시험에 나옴
+userState는 내가 변경할 값(state)과 담은함수를 사용할수있다. 
+// FuncStateExample.js
+// 함수 컴포넌트
+import { useState } from "react" // 앞에 React, 가 있어도 상관없다 초기버전형식
+
+const FuncStateExample = () =>{
+    const [number1, setNumber1] = useState(0) // (0) 은 기본값을 0으로 설정
+    const [number2, setNumber2] = useState(0)
+
+    //use는 setState라는 함수가 없기때문에 num과 그걸 수정할수있는 setNum을 만들어야한다.
+
+    return(
+        <div>
+            <h1>{number1}</h1>
+            <button onClick={() =>{
+                setNumber1(number1+1)
+            }}>눌러줘</button>
+            <h1>{number2}</h1>
+            <button onClick={() =>{
+                setNumber2(number2-1)
+            }}>눌러줘</button>
+
+        </div>
+    )
+}
+
+export default FuncStateExample
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,179 @@
+1- 3번
+1번 혼자 숫자라서
+4번 final은 클래스앞에도 붙을수있음
+4번 추상화
+3번 생성자는 매개변수가 없어도 되나?
+2번 오버로딩은 개수가 상관없고 반환타입이 달라야함
+4번 오버라이딩은 매개변수의 개수를 바꿀수없고 private final메소드를 오버라이딩하지못한다
+1번
+3번 
+10 - 2번 map은 키 중복저장이 안된다
+
+2부
+
+1. static는 공유의 의미를 가짐 
+static는 메모리영역에 올라갔기때문에 굳이 객체를 만들필요가 없음.
+static가 없다면 인스턴수 변수,메소드는 객체가 만들어질때 시작하고 끝나면 같이 끝남.
+
+2. 얕은 복사는 같은공간공유 / 깊은 복사는 다른공간 배정후 데이터복사
+
+3. 추상클래스는 존재만하는 클래스이며 인터페이스는 메소드가 추상메소드(상수필드만),다중구현가능
+
+4. try > Exception의 처리가 가능한 코드
+catch > try에서 받아온 예외를 처리함
+finally > 에러 발생과 관계없이 무조건 실행
+
+5. TCP - 데이터 전송속도가 느리지만 정확하고 안정적인 연결지향적 프로토콜
+UDP -  전성속도가 빠르지만 신뢰성없는 데이터의 비연결지향적 프로토콜
+
+6. ArrayList 배열기반, 인덱스 접근 빠름, 중간 삽입/삭제 느림
+LinkedList 노드기반, 중간 삽입/삭제 빠름, 인덱스 접근 느림
+
+7. String은 불변클래스 StringBuffer 클래스는 가변가능
+
+8. ==은 주소값비교 .equals()는 내용 비교
+
+9. 기반스트림은 실제로 데이터를 주고받는곳 보조트스림은 기반스트림의 성능향상이나
+기능추가로 단독사용불가능
+
+10. Iterator는 컬렉션 요소를 순차적으로 접근하기 위한 인터페이스,
+hashNext()로 다음 요소 확인,nexe()로 요소 가져옴
+
+3부
+
+1
+input,num,input*num으로 하나 더 붙어야함
+int input = sc.nextline();으로 바꿔야함
+
+2
+Student라는 클래스를 만들어줬는데 사용하지않음
+ getName와 setAge는 애초에 필요하지않음
+
+3
+set은 중복저장이 안되고 map은 키가 중복저장이 안됌
+set.add("사과");와 map.put("사과",1500);을 제거해야함
+
+4부
+
+public class Student{
+	private String name;
+	private int studentId;
+	private int score;
+	
+	private void Student(){}
+	private void Student(String name,int studentId, int score){
+	this.name=name;
+	this.studentId=studentId;
+	this.score=score;
+	}
+	
+	public String getName(){
+	return name;	
+	}
+	public void setName(String name){
+	this.name = name;
+	}
+	
+	public int getStudentId(){
+	return studentId;
+	}
+	public void setStudentId(int studentId){
+	this.studentId = studentId;
+	}
+	public int getScore(){
+	return score;
+	}
+	public void setScore(int score){
+	this.score = score;
+	}
+	
+	@Override
+	public String toString(){
+	return "Student{"+"name="+name+"studentId="+studentId"+"score="+score+"}"};	
+}	
+	@Override
+	studentId.equals(studentId);
+	
+	}
+
+
+5부
+new 객체
+
+오버라이딩 후손
+
+업캐스팅 다운캐스팅
+
+keySet values()
+
+? hasNext
+
+Checked Unchecked
+
+throw throws
+
+바이트 문자
+
+기반 보조
+
+소켓 소켓 서버소켓
+
+
+4번 - Map 메소드
+
+당신 답안: "keySet, getSet"
+정답: keySet(), values()
+
+5번 - Iterator 메소드
+
+당신 답안: "?, hasNext"
+정답: iterator(), hasNext()
+
+6번 - Exception 종류
+
+당신 답안: "EX, IOEX"
+정답: Checked, Unchecked
+
+7번 - 예외 키워드
+
+당신 답안: "finally, throw"
+정답: throw, throws
+
+10번 - 네트워크 클래스
+
+당신 답안: "??"
+정답: 소켓, Socket, ServerSocket
+
+
+
+📚 핵심 개념 재정리
+1. equals() vs ==
+
+==: 주소값(참조값) 비교
+equals(): 내용 비교 (String 등에서 오버라이딩)
+
+2. 오버로딩 조건
+
+같은 메소드 이름
+매개변수가 달라야 함 (개수, 타입, 순서)
+반환타입은 관계없음!
+
+3. 예외 종류
+
+Checked Exception: 컴파일 시점에 처리 강제 (IOException 등)
+Unchecked Exception: 런타임 시점, 처리 선택 (RuntimeException 계열)
+
+4. Iterator 패턴
+javaIterator<String> it = collection.iterator();
+while(it.hasNext()) {
+    String element = it.next();
+    System.out.println(element);
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,31 @@
+-- 인라인 뷰 : FROM절에 서브쿼리 사용
+-- 인라인 뷰 : FROM절에 서브쿼리 사용 서브쿼리는 ()가 필수
+-- 전 직원 중 급여가 높은 상위 5명의 이름, 급여 조회
+-- 컬럼 행에 숫자를 얻고싶을때 ROWNUM을 사용 
+-- FROM 절이 확정되면 ROWNUM을 넣을수있다.
+-- 순서가 안맞기떄문에 표를 위한 차순을하고싶으면 인라인 뷰가 필수이다.
+SELECT EMP_NAME,SALARY
+FROM EMPLOYEE 
+WHERE ROWNUM <=5
+ORDER BY SALARY DESC;
+
+SELECT ROWNUM,EMP_NAME,SALARY -- FROM절에 별칭을 해주면 SELECT절에도 별칭으로 바꿔야함.
+-- SELECT * 가능 || SELECT ROWNUM, "사탕".* // ROWNUM * 는 불가능해요.
+FROM (SELECT EMP_NAME, SALARY -- OR * 판을 먼저깔았어요
+        FROM EMPLOYEE         -- SELECT문은 5번째로 실행되는걸 기억해야해요.
+        ORDER BY SALARY DESC) "사탕"
+WHERE ROWNUM <=5;
+
+-- 급여 평균 3위 안에 드는 부서의 부서코드와 부서 명, 평균 급여 조회
+SELECT DEPT_TITLE,S
+FROM (SELECT DEPT_TITLE, AVG(SALARY) S
+        FROM EMPLOYEE
+                JOIN DEPARTMENT ON (DEPT_CODE=DEPT_ID)
+            GROUP BY DEPT_TITLE
+            ORDER BY AVG(SALARY) DESC)
+WHERE ROWNUM <=3;
+
+-- RANK() OVER, DENSE_RANK() OVER 알아서 순위를 맥여줍니다.
+SELECT RANK() OVER(ORDER BY SALARY DESC) 순위, EMP_NAME, SALARY FROM EMPLOYEE;
+SELECT DENSE_RANK() OVER(ORDER BY SALARY DESC) 순위, EMP_NAME, SALARY FROM EMPLOYEE;
+

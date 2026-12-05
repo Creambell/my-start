@@ -1,0 +1,13 @@
+package com.kh.example.chap02_Wrapper.run;
+
+public class Run {
+	public static void main(String[] args) {
+		// 
+		// 
+		// 
+		
+		
+
+	}
+
+}

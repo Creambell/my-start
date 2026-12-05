@@ -1,0 +1,61 @@
+public abstarct class Car <- ab이 빠졌습니다.
+pu void defa(){}
+protected abstract void sp() <- #이라서 public가 아닙니다
+
+status 문제없음
+
+public class Benz extends Car implements Status
+ <- 상속이 빠졌습니다
+pri int price(){}
+pu st auto(){}
+@Override
+protected void specialFunction(); <-상속인데 빠졌습니다.
+
+public Audi extends Car <- 상속인데 빠졌습니다.
+pri int price
+pu vo sa
+@Override
+protected void sp..(){};
+
+
+
+코드1.png는
+클래스를 들여다보면 #specialFunction(): void인데
+public을 써줬습니다. #은 protected입니다.
++ 기울여진 추상클래스를 의미하는데 정작 Car에는 abstract를 써주지 않았습니다
+
+코드2.png는
+Status와의 점선이 있는데 상속받는 코드가 없습니다.
+
+코드3.png는
+Car를 상속받고있는데 Car안에 추상메소드는 반드시 오버라이딩해줘야하는데
+하지않았습니다.
+
+코드4.png는
+Car를 상속받고있는데
+extends Car가 없어서 상속받지 못합니다.
+
+코드1
+public abstract class Car {... 변경
+protected abstract void specialFunction(); 변경
+
+코드3
+@Override
+protected void specialFunction(){} 클래스안에 추가
+
+코드4
+public class Audi extends Car{... 변경
+
+
+
+
+
+
+
+
+
+
+
+
+
+

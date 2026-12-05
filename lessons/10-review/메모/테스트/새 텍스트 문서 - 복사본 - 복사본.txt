@@ -1,0 +1,161 @@
+사례1. 사용자 계정을 만들기 위해 일반 사용자 계정인 
+TEST계정으로 접속하여 계정이 SAMPLE 비밀번호가 1234인
+계정을 생성하기 위해 
+CREATE USER SAMPLE; 를 실행하니 정상적으로 실행이 되지 않았다.
+또한 계정을 생성(CREATE명령만 실행 함)을 하여서 접속하려는 데
+ 접속이 되지 않고 테이블도 생성되지 않았다.
+
+사례1.
+시스템 계정에
+CREATE USER TEST IDENFITED BY 1234;
+--계정 TEST를 만들고 비밀번호가 1234
+
+ ALTER USER TEST DEFAULT TABLESPACE TEST QUOTA UNLIMITED ON TEST;
+-- 테이블범위 제약을 늘려줍니다.
+ GRANT CONNECT , RESUORCE TO TEST;
+-- 계정 접속을 가능하게함
+
+DEPT_CODE가 D9이거나 D6이고 SALARY이 300만원 이상이고
+ BONUS가 있고
+남자이고 이메일주소가 _ 앞에 3글자 있는
+사원의 EMP_NAME, EMP_NO, DEPT_CODE, SALARY를 조회
+
+<작성된 쿼리구문>
+SELECT EMP_NAME, EMP_NO, DEPT_CODE, SALARY
+FROM EMPLOYEE
+WHERE DEPT_CODE='D9' OR DEPT_CODE='D6' AND SALARY > 3000000
+AND EMAIL LIKE '____%' AND BONUS IS NULL;
+
+
+
+사례2.
+
+300만원 이상이기에 SALARY >=3000000를 추가해줘야합니다.
+
+WHERE DEPT_CODE='D9' OR DEPT_CODE='D6' AND SALARY > 3000000
+에서 AND는 OR보다 먼저 실행되므로
+ (DEPT_CODE='D9' OR DEPT_CODE='D6') AND SALARY > 3000000가 맞습니다.
+
+검색조건에 남자인 사람만 출력하는 문장이 없습니다.
+SALARY > 3000000 AND 
+SUBSTR(8,EMP_NO),'1'
+
+검색조건에 BONUS가 있기때문에 BONUS IS NOT NULL;로 NULL을 출력안합니다.
+
+EMAIL LIKE '____%'는 _앞의 3글자가 있어야하는데 띄어쓰기 없이 해줘서
+앞에 4글자가 비기만 하면 되는 문장이 되었습니다.
+
+
+사례1.
+ALTER SEASON SET "_ORACLE_DRIVERMANAGER" = TURE;
+CREATE USER TEST IDENFITED BY 1234;
+ALTER USER TEST DEFAULT TABLESPACE TEST QUOTA UNLIMITED ON TEST;
+GRANT CONNECT, RESUORCE TO TEST;
+
+
+
+사례 2.
+
+1. SALARY >= 3000000
+2. WHERE (DEPT_CODE = 'D9' OR DEPT_CODE = 'D6') AND SALARY...
+3. SALARY >= 3000000 AND SUBSTR(EMP_BO,8,1),'1'
+4.BONUS IS NOT NULL;
+5. EMAIL LIKE '___ _%'
+
+사례 1. 
+계정에 권한을 줄때
+
+CREATE USER SAMPLE;에서는 TEST계정에 접속하지도 SAMPLE 비밀번호가 1234로 설정자체가 없으며
+
+C##도 붙이지 않았고 붙이지 않기 위한 문장도 없습니다.또한 테이블의 접속과 생성에 권한을 주는 문장도 없습니다.
+
+
+
+사례 2.
+
+1. 검색조건에 SALARY는 300만원 이상인데 작성된 쿼리구문에는 초과인 표시입니다.
+
+
+
+2. WHERE 조건문안에서는 AND가 OR보다 먼저 실행되기때문에 OR을 소가로로 엮거나 AND 보다 뒤쪽에 놔야합니다.
+
+
+
+3. 검색조건에 '남자이고' 가 있지만 작성된 쿼리구문에는 이 조건식이 없습니다.
+
+
+
+4. 검색조건에 BONUS가 있지만 쿼리구문에서는 IS NULL;로 보너스가 없는 사람들도 출력합니다.
+
+
+
+5. 쿼리구문 조건문안에서 EMAIL LIKE '____%'는 _앞에 3글자가 비워져있어야하지만 띄어쓰기를 하지않아
+
+그저 앞에 4글자가 비기만 하면 되는 문장이 되었습니다.
+
+조치내용   
+사례1.
+ALTER SEASON SET "_ORACLE_DRIVERMANAGER" = TURE;
+
+CREATE USER TEST IDENFITED BY 1234;
+
+ALTER USER SYSTEM DEFAULT TABLESPACE ​SYSTEM ​QUOTA UNLIMITED ON ​SYSTEM ;
+
+GRANT CONNECT, RESOURCE TO TEST;
+
+
+
+사례 2.
+
+1. SALARY >= 3000000
+
+
+
+2. WHERE (DEPT_CODE = 'D9' OR DEPT_CODE = 'D6') AND SALARY...
+
+
+
+3. SALARY >= 3000000 AND SUBSTR(EMP_NO,8,1),'1'
+
+
+
+4.BONUS IS NOT NULL;
+
+
+
+5. EMAIL LIKE '___ _%'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

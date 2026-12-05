@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+	.area{border :1px solid black; min-height: 100px;}
+	table{text-align: center;}
+	th{border: 1px solid black; width: 100px;}
+</style>
+</head>
+<body>
+	<h1>DOM(Document Object Model)</h1>
+	<h2>Node객체</h2>
+	<h3>텍스트노트가 있는 노드 생성</h3>
+	<button onclick="textNode();">실행확인</button>
+	<div id="textNodeDiv" class = "area"></div>
+	<script>
+		const textNode = () =>{
+			// 노드 생성
+			const h3Node =	document.createElement('h3');
+			// 텍스트 노드 생성
+			const text = document.createTextNode('안녕');
+			// 텍스트노드를 노드에 연결
+			h3Node.appendChild(text); // <h3>안녕 </h3>
+			// document에 연결
+			document.getElementById('textNodeDiv').appendChild(h3Node);
+			
+		}
+	</script>
+	
+	<h3>텍스트노드가 없는 노드 생성</h3>
+	<button onclick = "noTextNode();">실행확인</button>
+	<div id = "noTextNodeDiv" class = "area"></div>
+	<script>
+		const noTextNode = () =>{
+			// 노드 생성
+			const imgNode = document.createElement('img');
+			// 속성 지정
+			imgNode.src='https://www.telegraph.co.uk/content/dam/Pets/spark/royal-canin/happy-puppy.jpg?imwidth=1240';
+			imgNode.width='150';
+			imgNode.heigth='100';
+			imgNode.myProperty='123';
+			imgNode.setAttribute('propTest','987');
+			//setAttribute를해주면 mypro...는 없는 소스지만
+			// 강제로 넣어줘서 구분에 용이하게 해줬다.
+			// document 연결
+			document.getElementById('noTextNodeDiv').appendChild(imgNode);
+			
+		}
+	</script>
+	
+	<h2>innerHTML</h2>
+	<button onclick = "innerHTMLTest();">실행확인</button>
+	<table id = "board">
+		<tr>
+			<th>글번호</th>
+			<th>글 제목</th>
+			<th>작성자</th>
+			<th>조회수</th>
+			<th>작성일자</th>
+		</tr>
+	</table>
+	<script>
+		const innerHTMLTest = () =>{
+			const num = 1;
+			const title = '안녕하세요';
+			const user = 'user01'
+			const count = 1;
+			const date = new Date();
+			
+			document.getElementById('board').innerHTML += '<tr><td>'
+				// tr과 td를 html식으로 해석해라~ 뜻												+num+"</td>"
+															+"<td>"+title
+															+"</td>"+user
+															+'</td>'+'<td>'+
+															count+"</td>"+'<td'>
+															+date.getFullYear()+'-'+(date.getMonth()+1)+date.getDate()+"</td></tr>";
+		}
+	</script>	
+	
+	<h2>노드 삭제</h2>
+	<button onclick ="deleteNode();">실행확인</button>
+	<div id = "delDiv" class="area"></div>
+	<script>
+		const deleteNode = () =>{
+			const area = document.getElementById('delDiv');
+			area.remove();
+		}
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</body>
+</html>

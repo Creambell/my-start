@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>함수</h1>
+	<h2>함수 선언</h2>
+	<h3>선언적 함수</h3>
+	<h3>익명 함수</h3>
+	<button onclick="declare()">실행확인</button>
+	<script>
+		function declare(){
+			alert('선언적 함수 실행');
+		}
+	</script>
+	<h3>익명 함수</h3>	
+	<button onclick="anonymity();">실행확인</button>
+	<button onclick="anonymity2();">실행확인</button>
+	<script>
+		var anonymity = function(){ // 함수없이 변수를 바로 실행
+			alert('익명 함수 실행');
+		}
+		
+		const anonymity2 = () =>{
+			alert('화살표 함수를 이용한 익명 함수')
+		}
+	</script>
+	
+	<h2>함수 전달 인자와 매개변수</h2>
+	<h3>매개인자로 전달하기</h3>
+	<button id="checkArgument">실행확인</button>
+	<script>
+		document.getElementById('checkArgument').onclick = () =>{
+			//버튼에 onclick을 해줄필요없다.
+			test('밸류를 이어줍니당.');
+			test('스타벅스', '메가커피','이디야','페로','안젤린'); // value로 인자를 한개만 받는데
+			test();						  // 자바스크립트는 초과해도 상관이 없습니다.
+									  // 근데 출력은 받는개수만큼만 됌.
+		}
+/*		function test(value){
+			console.log(value);
+			console.log(arguments); // function 함수로서 전달받는 모든것을 받는 배열입니다.
+			
+		}*/
+		
+		const test = (value, ...others) =>{
+			console.log(value);
+//			console.log(arguments);// function에만 있어서 여기서는 못씁니다.
+			console.log(others); // 처음받은것 외에 다른것들을 받아줍니다.
+		}
+	</script>
+	
+	<h3>매개인자로 스스로를 전달하기</h3>
+	<button onclick = "sendOther('JavaScript')">JavaScript</button>
+	<button onclick = "sendOther('jQuery')">jQuery</button>
+	<br>
+	<button onclick = "sendMe(this)">JavaScript</button>
+	<button onclick = "sendMe(this)">jQuery</button>
+	<script>
+	/* this요소로 내가 먼저 클린한 버튼의 요소를 찾아 그 요소의 밑에 inner를 적용한것입니다. */
+		const sendOther = (value) =>{
+			alert('이건 ' + value + ' 입니다');
+				console.log(value);
+		}
+		const sendMe = (value2) =>{
+			console.log(value2);
+			alert(value2.innerText);
+		}
+	</script>
+	
+	<h3>함수의 리턴처리</h3>
+	<button onclick="returnValue();">실행확인</button>
+	<script>
+		/* function returnValue(){
+			var value = returnFunc();
+			console.log(value);
+		}
+		function returnFunc(){
+			return Math.floor(Math.random() * 100) + 1;
+		}
+		 */
+		let returnValue = () =>{
+			 let value = returnFunc();
+			 console.log(value);
+		 }
+		 /* const returnFunc = () =>{
+			 return Math.floor(Math.random() * 100) +1;
+		 } 내용이 하나면 {}제거 가능 근데 하나인게 return이면 리턴또한 제거가능 */ 
+		 const returnFunc = () => Math.floor(Math.random() * 100) +1;
+	</script>
+	
+	<h3>매개변수로 함수 전달</h3>
+	<button onclick = "test1(callMe)">실행확인</button>
+	<script>
+		const test1 = (f) =>{
+			console.log(f);
+			for(let i = 1; i <=10; i++){
+				f(i);
+			}
+		}
+		
+		const callMe = (i) => console.log(i + '번재 함수 호출');
+	</script>
+	
+	<h2>내장함수</h2>
+	<h3>eval()</h3>
+	계산식 : <input type = "text" id = "test1">
+	<button onclick= "evalTest1()">실행확인</button>
+	<script>
+		const evalTest1 = () =>{
+			const value = document.getElementById('test1').value;
+			//위에 문구는 input type= text안에 속성이기에 value를 통해 가져옵니다.
+			//button은 value가 아니라 .innertext에서 가져오는게 맞습니다.
+			//input type~ 같은 사용자에게 값을 받아올수있는애들은 value
+			//그 외 span p b pre같은 일반태그같은 것 들은 inner입니다.
+			console.log(value);
+			console.log(eval(value)); // eval은 자바열을 문자로 변환 계산이 될수있게해줍니다.
+		}
+	</script>
+	
+	<br><br>
+	
+	숫자1 : <input type ="text" id="number1"><br>
+	숫자2 : <input type ="text" id="number2"><br>
+	<button onclick = "evalTest2();">실행확인</button>
+	<br>
+	<div id = "resultDiv" style ="border: 1px solid blue; width: 400px; height: 100px"></div>
+	<script>
+		const evalTest2 = () =>{
+			let testEval = '';
+			
+			testEval += 'const number1 = parseInt(document.getElementById("number1").value);';
+			testEval += 'const number2 = Number(document.getElementById("number2").value);';
+			testEval += 'const sum = number1 + number2;';
+			testEval += 'document.getElementById("resultDiv").innerHTML += number1 + "과 " + number2 + "의 합은 " + sum + "입니다";';
+			
+			eval(testEval);
+		}
+	</script>
+	
+	<h3>infinity와 NaN</h3>
+	<p>
+		대부분의 프로그래밍 언어는 0으로 숫자를 나누면 자동으로 오류가 발생하면서
+		프로그램이 종료되지만,
+		자바스크립트는 0으로 숫자를나누면 infinity라는 값이 들어가게 되고,
+		자바스크립트가 표현할 수 없는 숫자는 NaN(Not a Nunmber)로 표시
+	</p>
+	<button onclick = "aboutNumFunc()">실행확인</button>
+	<script>
+		const aboutNumFunc = () =>{ // 간단 계산기 과제2번o
+			const num1 = 10 / 'a';
+			console.log(num1);
+			console.log(typeof num1); // num1 타입 확인
+			console.log(isNaN(num1)); // num1이 NaN인지 확인 맞으면 트루
+			
+			const num2 = 10/0;
+			const num3 = -10/0;
+			console.log(num2, typeof num2); // 무한대
+			console.log(num3, typeof num3);
+			console.log(num2 == Infinity);
+			console.log(num2 == -Infinity);
+			console.log(num3 == Infinity);
+			console.log(num3 == -Infinity);
+			console.log(isFinite(num2)); // 유한값
+			console.log(isFinite(num3));
+
+		}
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

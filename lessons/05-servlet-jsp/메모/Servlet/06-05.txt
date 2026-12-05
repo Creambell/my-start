@@ -1,0 +1,143 @@
+view->view로 데이터를 넘기는게 불가능한데
+param정도는 가능하다.
+
+JSP Action Tag
+
+web-inf에 view를 만들면 v->v가 불가능하기에
+v->servlet->v로 합니다 그러면 마지막에 항상 forward가 들어가야해요
+
+contextPath 를 가져오는 el문
+values="${ pageContext.servletContext/contextPath }"
+
+<!-- 완전 고정 메인글 지시자 이용 -->
+<%@ include file = "WEB-INF/views/common/top.jsp" %>
+<!-- jsp:action 이용 -->	
+
+Servlet 연결 방법
+
+설명 Origin 서버가 대상 리소스를 위한 현재의 representation을 찾지 못했거나, 그것이 존재하는지를 밝히려 하지 않습니다.
+이것은 view->view로 이동하면 나오는 404오류입니다.
+
+1. web.xml에서 만들어서 연결
+ -> 애플리케이션에 대한 전체정보를 담기때문에 이곳에 서블릿맵핑까지 넣으면
+	양이 많아서 어노테이션가능한부분은 따로 뺍니다.
+-> new->servlet-> 제작가능
+안에 보면 deGet과 doPost를 읽어보면 doGet으로만 구현해도 되는것을 확인할 수 있다.
+
+====제작한 servlet 순서====
+데이터를 받아올지 전달할지 혹은 이 둘다 필요없는지 확인부터 합니다.
+둘다 필요없이 화면이동(페이지이동)시
+ -> RequestDispatcher.forward // HttpServletResponse.sendRedirect()
+/* RequestDispatcher.forward()
+		 * request, response 유지
+		 * 	== 데이터 전달 가능
+		 * 	url 유지
+		 */
+/* HttpServletResponse.sendRedirect()
+		 * request,response 유지 X (새로 객체 생성)
+		 * 	== 데이터 전달 불가능
+		 *  url 변경 -> 인자로 넣은 경로로 확인해보면 url이 내가쓴것으로 바뀐걸 확인가능
+		 *response.sendRedirect("WEB-INF/views/employee/login.jsp");
+		*  어떤상황인지 보고 데이터를 확인하고 사용해야합니다. 그 상황을 파악해야함.
+
+login 파일들을 보면 데이터를 보내줘야하기떄문에 dispatcher을 씁니다.
+RequestDispatcher view = request.getRequestDispatcher("WEB-INF/views/employee/login.jsp");
+view.forward(request, response);
+
+근데 name 받아올때는 getParameter을 사용함 <- 이거 찾아봐야함************************************
+		
+스크립트에 name으로 받으면 배열생김
+
+window.onload 좀 더 알아보기
+
+로그인 코드의 가는 코드
+<form action="${ contextPath }/login.me" method="post" id="loginForm">
+
+로그인 코드
+const doLoginLabel = () =>{
+const id = document.getElementById('id'); 
+[REDACTED: local credential or account setting]
+if(id.value.trim() == ''){ // 사용자한테 바로 받아올수있으면 밸류써도됌.찾아보셈
+alert('사원번호를 입력하세요.');
+id.focus(); // alert나온후에 id 텍스트박스에 입력모드가 켜집니다.
+} else if(pwd.value.trim() == ''){
+alert('비밀번호를 입력하세요.');
+pwd.focus();
+} else{
+document.getElementById('loginForm').submit();
+// 폼태그에서 가져온 값으로 바로 전송 가능하게 가져옴
+// 위에 값 다 충족하면 액션태그에 쓴 login.me로 보내집니다.
+
+window.onload = () =>{
+[REDACTED: local credential or account setting]
+for(const input of inputIdPwd){
+input.addEventListener('keyup', (e) => {
+if(e.key == 'Enter'){ // '키보드누르기', e에 key는 뭘 눌렀는지 key: 로 알려줍니다 콘솔 찍어보기
+doLoginLabel(); // 로그인 코드로 엔터 눌렀을때 재검사합니다.
+}
+
+로그인 실패화면시 - loginUser을 중점으로 봐야합니다.
+404가 아니면 경로 확인하기 / 응답하는 문이 잘 들어가있는지/
+지금은 request.seAttribute가 else문에 들어가지 않았습니다.
+
+<c:redirect url="admin.me"/> -- url 체인지
+
+
+*******************06-07강의 반드시 봐야함 로그인******************
+내부에 @Override는 검사입니다.
+2. 어노테이션사용
+
+
+
+
+06-10
+
+
+내 정보 수정 2가지 -- EditPageServlet 과정중 나옴.
+// 내 정보 조회는 2가지 다 상관없습니다.
+
+1. 데이터를 가지고 갑니다. forward
+컨트롤러->DB-셀렉트->View 
+컨트롤러의 session.getLogin...으로 가져옵니다.
+
+컨트롤러에서 HttpSession.getAttribute("loginUser"):Object ->Employee(로그인한 계정)
+->getEmpNo(),getPwd()를 DB까지 넘겨서 ?를 채워서 셀렉해옵니다.
+Controller(EditPageServlet)->DB(select * from v_seletemp where empno =? and pwd=?) -> View
+->Employee(DB에서 가져온 임플로이 정보는 같다)
+Employee를 setAttribute로 전달하기 위해서 반환해야함 그렇기에 forward를 사용해야해요.
+아이디와 패스워드는 컨트롤러에서 가져옵니다.
+
+2. 데이터를 안들고 갑니다. -> url을 유지하기 위해서 forward
+데이터는 el을 통해서 session에서 받아옵니다. 데이터를 안들고가지만 url을 유지하기 위해서입니다.
+컨트롤러(EditPageServlet)->View
+(view와 view사이는 이동불가)WEB-INF/views/employee/edit.jsp 
+	view에 넘어와서 ${ sessionScope.loginUser.empNo } <-이미 컨트롤러에 온거면 로그인 상태이기 때문에 loginUser.empNo을 해주면 가져올 필요가 없다.
+v-c-v-s-db-s-m-v-c...
+인데 db에서 고치면 다음 Servlet으로 보낸후에 servlet의 정보도 수정해줘야한다.
+
+비밀번호 체킹은
+ 비워있을때 넘어가기 위해서 쿼리문을 2개 / DAO가서 if로 비밀번호가 비워져있을때-? 로 가능
+또는
+HttpSession session = request.getSession();
+	if(pwd.equals("")) {
+[REDACTED: local credential or account setting]
+로 세션에 담고 pwd의 주소값이 비어져있으면~ 지금 [REDACTED] 담아온 현재로그인정보의 pwd를 가져옵니다 앞소가로는 object를 다운캐스팅한거예요.
+
+el ${} 안에 숫자면 괜찮은데 안값이 문자,문자열이면 ' ' 로 감싸면 어지간하면 오류가 안난다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

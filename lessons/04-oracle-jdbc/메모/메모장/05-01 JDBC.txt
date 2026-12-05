@@ -1,0 +1,287 @@
+JDBC 자바 데이터베이스 커넥티비티
+
+순서 정리=====
+Connection conn = null;
+Class.forName("oracle.jdbc.driver.OracleDriver")
+conn = DriverManager.[REDACTED];
+String query = "오라클구문" ? 면 prepare 아니면 +로 적어줘야합니다.
+prepare경우 
+pstmt = conn.prepareStatement(query);
+result = pstmt.executeUpdate();
+Statement경우
+stmt = conn.createStatement();
+result = stmt.executeUpdate(query); dml문
+DML문이 아니면 executeQuery + ResultSet도 추가해야함. 셀렉문이예요.
+eml문이면 commit,rollback도 가능합니다.conn.setAutoCommit(false);로 자동커밋을 꺼주면 되여.
+
+//prepareStatement는 Statement의 자식이여서 템플릿을 작성할때 두번해줄필요가없습니다.
+
+DAO는 데이터에 직접 연결
+실제로 DAO가 처리해야하는 업무는 SQL문을 DB로 전달하고 반환 값을 받아오는 
+SQL 실행의 역할만 있음
+
+private static Connection conn = null; 스태틱은 공유의 의미 즉 커넥션을 공유합니다~
+
+✓ DriverManager==
+conn = DriverManager.[REDACTED];==
+
+불필요한 에러가 안나기위해 넣습니다.
+1. 드라이 매니저 전에는
+Class.forName()이 있어야합니다. <- 어떤 DBMS에 접속할지 드라이버에 등록하는 친구임.
+없어도 에러가 나지않습니다 - 드라이버를 등록 안해도 된다는 뜻입니다.
+==Class.forName("oracle.jdbc.driver.OracleDriver")==
+
+드라이버매니저라는 클래스에 getConnection() 메소드를 사용해야합니다.
+getConnection() 는 커넥션을 반환합니다.
+DriverManager.getConnection() /(커넥션을 반환)/ <-오라클(DB)계정 접근하는 메소드
+겟 커넥션의 인자안에 접근할 계정정보를 넣으면 된다.
+
+✓ Connection
+프로그램과 DB를 이어주는 역할
+SQL문장을 실행시키기 전에 우선 Connection 객체가 있어야 함.
+
+Statement라는 객체는 Connection안에 있는 createStatement()메소드로 사용가능합니다. ******
+->이미 만들어져있어서 매개변수를 나중에 넣지만
+PreparedStatement는 Connection객체 안에 있는 prepareStatement()로 만들어집니다.
+--> 불완전되 있기때문에 prepare부터 매개변수를 채워 만들고시작합니다.
+prepared는 값을 넣을때 string타입에 알아서 싱글컷텐션을 넣습니다.
+완성형 query를 만들때 string에는 ' ' 을 넣어줘야해서입니다.
+
+Statement의쿼리는 만들어져있지만 PreparedStatement의 쿼리는 값을 써줘야해서 불완정합니다
+pstmt.setInt(1,e.getEmpNo());앞은 순서 두번째는 뭘 넣을지입니다.
+set은 넣고 get은 가져옵니다.
+
+insert문은 dml이기때문에 extcuteUpdate입니다.
+
+executeQuery -> select문을 보낼때 사용합니다. 반환타입은 result set을 반환합니다.
+executeUpdate -> DML문을 보낼때 사용합니다. int를 반환합니다. DB에 대해 변경이 일어났기때문에
+마지막에 커밋과 롤백을 해줘야합니다.
+JDBC 코딩 절차 설명 다시듣기*******
+
+MVC2
+ VIEW - 화면에 출력하는 부분
+==컨트롤러의 역할==
+ CONTROLLER - 모델과 뷰를 연결해주는 역할 / 데이터 가공 view로 갈수있는 객체를 생성
+ / 모델(dao)로부터 반환받은 값을 가지고서 화면을 결정짓는 곳 성공여부를 보고 화면을 이동시켜주는,,,
+ MODEL(vo , dao) - vo는 데이터를 담는 변수 dao는 데이터 저장소 직접연결 - IO부분참고
+
+
+클래스-여러가지 다양한 변수를 담기위한 참조 자료형 - 데이터를 담는 다는 것 ] 을 vo에 담아봅니다.
+dao는 데이터 저장소에 직접 연결하기 위한 패키지입니다. - 데이터베이스에 연결하기 위함입니다.
+이름 자체는 의미이기때문에 실제 기능은 제작해야합니다. 각각의 폴더에 이름이 그 기능을 의미합니다. 
+
+이클립스에서 드라이버 작동시
+ClassNotFoundException오류 원인
+ 1.오타가있을경우 2. 라이브러리가 없을때
+
+.next() 다음 값이 있으면 다음 행을 가져옴
+.toLowerCase 전부 소문자로 변경
+
+System.out.printf("%-10s %-10s %-5s %-5s %-20s %-15s %-4s %-20s %-15s\n"
+,"ID","PWD","NAME","GENDER","EMAIL","PHONE","AGE","ADDRESS","ENROLLDATE");
+-10은 10칸을 만들어놓고 왼쪽부터 채웁니다. -가 없으면 우측부터 채웁니다.
+
+템플릿이 있기때문에 쿼리문부터 작성
+
+pstmt.getInt/String(안에 숫자를 넣으면) ResultSet의 컬럼 순서별로 가져올수있어요.
+
+for(Board b : list) <- 향상된 포문 포이치문 index를 사용하지않아요.
+콜론뒤에 for문을 돌릴 재료, 한개씩 담습니다. 재료를 돌린 값을 임의로 담을 변수 제작
+
+
+
+
+순서
+	JDBCTemplate 순서
+	
+	싱글톤 패턴
+	private static Connection conn = null;
+	private JDBCTemplate() {}
+
+	커넥션 부분 : 공용 커넥션 객체 생성후 get커넥션으로 가져옵니다.
+	이후 커넥션 진행 Class.forName...~~~~
+
+	공유할수있는 커밋 클래스 생성
+	public static void commit(Connection conn) {
+		try {
+			if(conn != null && !conn.isClosed()) {
+				conn.commit();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		
+	공유할수있는 롤백 클래스 생성
+	public static void roolback(Connection conn) {
+		try {
+			if( conn != null && !conn.isClosed()) {
+				conn.rollback();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	공유할수있는 클로즈 클래스 생성
+	public static void close(Connection conn) {
+		try {
+			if( conn != null && !conn.isClosed()) {
+				conn.close();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	많이 사용하는 Statement,PreparedStatement(Statement의 자식이라 stmt만해도됌),ResultSet 객체들 클로즈 클래스 생성
+	public static void close(Statement stmt) {
+		try {
+			if(stmt != null && !stmt.isClosed()) {
+				stmt.close();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	public static void close(ResultSet rset) {
+		try {
+			if(rset != null && !rset.isClosed()) {
+				rset.close();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	=====컨트롤러 작성====
+	
+	컨트롤러에 view에서 객체를 받아오고 service에 연결하기위해 객체를 생성해줍니다.
+	그리고 view에서 받아온 객체에 service에서 쓸 쿼리문을 위한 반환타입을 생각하며 객체생성을 합니다.
+	리절트셋을 생각하며 최소 최대의 개수를 생각하며 0,1이면 카운트* 전부면 * 때에 따라 ArayyList도 생각해야합니다.
+	
+
+
+
+
+
+
+
+
+
+
+	====DAO작성=====
+	String query 로 오라클문 제작해줍니다.
+	완성문,비완성문을 구분하고 써줍니다.
+	셀렉문이면 resultset을 써줍니다.
+	리절트셋문의 값을 execute로 보내줍니다 셀렉은 qeury dml은 Update입니다.
+	비완성문에는 ?를 채워줄 값을 가져와야합니다.
+	String query = "select * from Member where member_id =? and member_PWD = ?";
+		pstmt = conn.prepareStatement(query);
+		pstmt.setString(1, mem.getMemberId());
+		pstmt.setString(2, mem.getMemberPwd());
+			
+	
+
+
+
+
+/*
+	 * service가 하는 일
+	 * 	1) Controller로부터 인자 전달 받음
+	 * 	2) Connection객체 생성(from JDBCTemplate) 겟 커넥션
+	 *  3) DAO객체생성
+	 *  4) DAO에 Connection객체와 Controller한테 전달받은 인자 전달
+ex		ex) ArrayList<Board> list = bDAO.selectAll(conn);
+	 *  5) DAO에 수행 결과를 가지고 비즈니스 로직 및 트랜젝션 관리
+	 * 
+	 */
+
+/*
+	 * 이전 프로젝트에서 DAO가 맡은 업무
+	 * 		1)JDBC드라이버 등록
+	 * 		2)DB 연결 및 Connection 객체 생성
+	 * 		3)SQL 실행
+	 *		4)처리 결과에 따른 트랜잭션 처리
+	 *		5)자원 반환
+	 *
+	 * 실제로 DAO가 처리해야하는 업무는 SQL문을 DB로 전달하고 반환 값을 받아오는 
+	 * 3번의 역할만 있음 -> 1,2,4,5번 분리
+	 * ->공통적으로 이루어지는 업무(공통적업무를 해주는 템플릿)
+	 * JDBCTemplate은 그냥 모아둔거고
+	 * 그걸 사용하기위한 DAO보조를 위한 서비스 패키지를 생성합니다.
+	 * 뷰-컨트롤러-서비스(보조)-dao-db 순서
+	 */
+// 0. Class.forName()을 이용한 드라이버 등록
+//1. DriverManager.getConnection()을 통한 데이터베이스 계정 연결
+//jdbc:oracle:thin:-드라이버 설명 -@127.0.0.1 무조건 내 컴퓨터 주소  - 나의 오라클 포트번호
+// 2 . 쿼리 작성
+String query = "select * from emp"; // 쿼리 뒤에 세미콜론 x		
+// 3 . 쿼리를 전달할 Statement객체 생성
+stmt = conn.createStatement();
+// 커넥션안에 크리에이트스테이먼트를 만드는 스테이먼트
+rset = stmt.executeQuery(query); // 쿼리를 보내주기위한 리절트 셋반환
+
+
+==view==
+insertEmployee에서 값을 써주고 컨트롤러로 옮길려면 객체생성으로 메소드를 옮기거나
+반환해주면 됩니다.
+COUNT(*)는 있냐 없나의 0,1의 INT값만 알수있어요.
+
+인서트문에서 구문을 넣는 순서는 해당테이블의 순서와 구문을 따라가야합니다.
+오라클 insert는 테이블순서에 맞춰서 해야합니다.컬럼()안에 순서를 재기재해줄수있습니다.
+셀렉했을떄 리절트셋은 셀렉절에서 명시한순서와 이름으로 가져옵니다.
+
+======05-08 JDBC3========
+게시판의 기능을 재현해봅니다. ex) 삭제는 delete가 아닌 update를 통해서 
+
+
+
+
+
+
+
+
+
+
+
+
+====에러=====
+
+java.sql.SQLException: 자동 커밋이 설정된 채 커밋할 수 없습니다. 오류발생
+컨트롤러에 if문으로 커밋과 롤백을 해줬는데 DB가 커밋을 알아서해주는 버전이기때문에
+자동 커밋을 꺼줘야합니다. 커넥션문밑에다 conn.setAutoCommit(false);을 써줘서 꺼줬습니다.
+
+java.sql.SQLException: ORA-12899: "SCOTT"."EMP"."ENAME" 열에 대한 값이 너무 큼(실제: 12, 최대값: 10)
+이름 emp/ENAME에 대해서 10바이트보다 크게 입력했기때문에 오류가 발생했습니다.
+
+localhostException - 쿼리문에 @local <-host를 빼먹어서 생긴 오류였습니다.
+localhost 대신 127.0.0.1로 제 ip를 써줬습니다.
+
+java.sql.SQLSyntaxErrorException: ORA-00920: 관계 연산자가 부적합합니다
+받아오는 쿼리문의 오라클연산이 틀려서 나오는 오류입니다. 쿼리보세용
+
+java.sql.SQLException: 부적합한 열 이름 / 오타가 났습니다. Member+id -> Member_id
+
+java.lang.NullException 무언가가 null값으로 정의되있어서 오류가 납니다. 보통 에러 구문을 보고 찾아갑니다.
+
+UnknownFormatConversionException 앞에서 알려주는 연산자의 문단에서 오타
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

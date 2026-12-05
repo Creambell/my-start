@@ -1,0 +1,49 @@
+
+BoardController.java에
+@Controller가 없다.
+
+searchSuccexx.jsp에서는 forEach 아이템에 ${ list } 를 줬는데
+컨트롤러에서 list를 if문안에 담아서 가져오지 못합니다.
+model.addAttribute("list"list)
+
+mybatis에 mappers에 Board의 경로를 생략할수있는 구문이 빠져있다.
+
+board-mapper.xml에
+<mapper>에 네임스페이스가 빠져있다.
+<mapper namesapce = "boardMapper">
+
+board-mapper.xml에서 user도 사용하였는데 정작 join해주지않아 사실 가져오지못한다
+
+
+BoardController.java에서
+public class BoardController{ 위에 ​@Controller 추가
+
++
+
+if문안에 model.addAttribute("list",list)를 if문위로 변경
+
+
+
+mybatis-config에 mappers안에 내용...
+
+
+
+board-mapper.xml에
+
+<mapper namespace="boardMapper">로 변경
+
++
+
+셀렉문안에 FROM TB_BOARD후에
+
+join TB_USER using(USER_NO)
+
+
+
+
+
+
+
+
+
+

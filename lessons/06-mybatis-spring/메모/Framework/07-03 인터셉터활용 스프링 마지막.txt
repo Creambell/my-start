@@ -1,0 +1,75 @@
+	Spring container는 ds~dao까지
+사용자 -> req,resp -  DS(디스팩쳐 서블릿) - C(컨트롤러) - S(서비스) - DAO - DB
+이후 다시 역순으로 돌아가 사용자에게 닿습니다.
+
+컨테이너 바깥에서는 Filter는 사용자에게 가는 요청을 가로채는데
+req,resp에서는 Filter를 사용해서 자동 인코딩이 됩니다.
+Filter는 스프링 컨테이너 바깥에 있기떄문에 공통적인 특징을
+필터에서 많이 진행합니다. 당연히 바깥에 있기때문에 bean같은 
+스프링내부 객체를 사용할 수 없다.
+
+		---인터셉트--- /DS - interceptor - AOP - C/ -> AOP는 스프링에서 X
+AOP는 메소드가 수행되기 전, 메소드가 수행되고 난후, 리턴받은 후,예외 발생시,
+	메소드 전후 5가지로 나뉩니다. -> 메소드마다 가능해서 더 세세하게 할수있어요.
+	메소드마다 반복될만한 것들을 모아 AOP로 따로 진행합니다.
+
+--> 만약에 맵핑에 로그를 확인하고싶어서 모든 맵핑에 로그를 넣는다면 더럽게 많지만
+	AOP로 한곳에 모아서 메소드들어가기 전후로 가로채어서 한번에 할수있다.
+
+DS와 C 사이에 interceptor가 들어갑니다. -> 컨트롤러에서 전달되기 전
+DS와 C 사이에 요청을 가로채어 구현내용을 진행하고 C로 보냅니다. 반대도 마찬가지
+
+Filter는 바깥에 있기떄문에 스프링객체를 사용못하고 요청보내기전 응답받기전 한번씩 받지만
+인터셉터는 요청이 들어오기 C 전/후/완 로 요청을 가로챌 순간을 정할수 있다.
+당연히 스프링객체도 사용가능하다.
+
+회원과 관리자의 권한체크나 중간로그가 들어올떄 주로 사용한다.-> 주로 로그인떄 사용
+
+			---사용법---
+extends HandlerInterceptorAdapter로 쓸 클래스에 상속 ->5.3버전 이상에서는 사용안해요.
+implements HandlerInterceptor <- 상속후 임포트
+common.test.InterceptorTest.java 참고 --> 로그를 넣어서 콘솔에 뜨게 해준코드가 있다.
+DB연결이나 쿼리 맵퍼등록등 inter...도 등록을 해줘야하는데 어떤걸 가로챌건지 등록해줘야해요.
+여기선 servlet-context.xml에 밑처럼 등록해줬어요.
+<interceptors>
+<interceptor>
+	<mapping path="/**"/>
+	<beans:bean class="com.kh.spring.common.test.InterceptorTest" id="test"/>
+</interceptor>
+</interceptors>
+Member,board,attm-context에서는 앞에 mvc:를 붙이고 bean태그가 겹치지않게 하나만 써준다
+--> 왜인지 모름 찾아봐야함
+
+내부에서는
+// 리턴하고 나온값은 무조건 true를 반환합니다.
+
+등록과정은 context.xml들의 파일들을 모조리 참고해봐야함.
+
+
+
+
+
+
+=====에러=====
+7월 03, 2024 10:06:51 오전 org.apache.catalina.core.StandardWrapperValve invoke
+심각: 경로 [/spring]의 컨텍스트 내의 서블릿 [boardServlet]을(를) 위한 Servlet.service() 호출이, 근본 원인(root cause)과 함께, 예외 [Request processing failed; nested exception is java.lang.NullPointerException]을(를) 발생시켰습니다.
+java.lang.NullPointerException
+인데 board에서는 ajax를 썻기때문에 그냥 model이 없어서 생긴 오류였다.
+-> 받아올 값이 없어서 생긴 문제
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+   
+   <!-- log에 대한 file 경로 -->
+   <property name="LOG_PATH" value="D:/logs/member"/>
+   <!-- 굳이 위에 property의 value를 가져와써 쓸 필욘 없지만, 그냥 변수로 만들어서 많이쓰는 경로를 가져와 쓰는것 (안쓰고 경로를 풀로 바로 써도 됨)-->
+   
+   <conversionRule conversionWord="color" converterClass="org.springframework.boot.logging.logback.ColorConverter"/>
+   <appender name="myConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+   		<layout class="ch.qos.logback.classic.PatternLayout">
+   			<Pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %color(%-5level) %color(${PID:-}){magenta} --- [%15.15thread] %color(%-40.40logger{36}){cyan} : %msg%n</Pattern>
+   		</layout>
+   </appender>
+   
+   <!-- log를 어디에 출력할지 처리하는 태그 -->
+   <appender name="myFileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+      <!-- 파일 경로 -->
+      <file>${LOG_PATH}/login.log</file>
+      
+      <!-- 출력 패턴 -->      
+      <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+         <pattern>%d{yy-MM-dd HH:mm:ss} [%p] %c{1}/%M{%L} - %m%n</pattern>   
+      </encoder>
+      
+      <!-- Rolling 중에서도 선택할 정책 : TimeBased 시간에 따라 = Daily -->
+      <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+         <fileNamePattern>${LOG_PATH}/login.log.%d{yyyyMMdd}</fileNamePattern>
+      </rollingPolicy>
+   </appender>
+   
+   <logger name="com.kh.spring.member.controller.MemberController" level="info" additivity="false">
+      <appender-ref ref="myFileAppender"/>
+   </logger>
+   
+   <root level="info">
+   		<appender-ref ref="myConsoleAppender"/>
+   </root>
+   
+</configuration>

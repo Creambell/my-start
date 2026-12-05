@@ -1,0 +1,66 @@
+<user>
+- 회원 번호	: SQ - pk
+- 이름         : varchar2 - nn
+- 이메일         : varchar2
+[REDACTED: local credential or account setting]
+- 핸드폰 번호      : number
+- 가입일자 : DATE -- default sysdate
+- 관리자 여부      : char - ch(Y/N)
+- 탈퇴 여부      : char - ch(Y/N)
+
+<카테고리>
+- 카테고리 no : Number - pk
+- 카테고리name : varchar2
+
+<게시글 - 공지사항>
+- 글 번호                     : SQ - pk
+- 카테고리no   : number - nn + fk
+- 제목                     : varchar2 - nn
+- 작성자                     : varchar2 - nn
+- 작성일자 : DATE -- default sysdate
+- 내용                     : clob- nn
+- 삭제 여부                  : char - ch(Y/N)
+
+
+<게시글 - 후기게시판>`
+- 글 번호                     : SQ - pk
+- 카테고리no   : number - nn + fk
+- 제목                     : varchar2 - nn
+- 작성자                     : varchar2 - nn
+- 작성일자 : DATE -- default sysdate
+- 내용                     : clob- - nn
+- 삭제 여부                  : char - ch(Y/N)
+
+========================================
+
+<게시글 - 문의게시간>
+- 글 번호                     : SQ - pk
+- 카테고리no   : number - nn + fk
+- 제목                     : varchar2 - nn
+- 작성자                     : varchar2 - nn
+- 내용                     : clob- - nn
+[REDACTED: local credential or account setting]
+- 진행상태              : char - ch(Y/N)
+- 삭제 여부                  : char - ch(Y/N)
+
+<게시글 - 예약 게시판>
+- 글 번호                     : SQ - pk
+- 카테고리no   : number - nn + fk
+- 제목                     : varchar2 - nn
+- 작성자                     : varchar2 - nn
+- 내용                     : clob- - nn
+[REDACTED: local credential or account setting]
+- 진행상태             : char - ch(Y/N)
+- 삭제 여부                  : char - ch(Y/N)
+
+
+
+의견1 - 게시판별로 나눠서 진행하기 >> 들어갈 내용이 다르다
+
+
+
+<자주 묻는 Q&A>
+- 글 번호                     : SQ - pk
+- 질문                     : varchar2 - nn
+- 답변                     : varchar2 - nn
+- 삭제 여부                  : char - ch(Y/N)

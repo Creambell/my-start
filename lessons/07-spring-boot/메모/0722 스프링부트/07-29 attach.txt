@@ -1,0 +1,44 @@
+스프링부트는 외부자원에 접근할떄는 설정이 필요합니다.(이미지)
+
+config파일에 WebMvcConfig 제작 
+@Configuration
+public class WebMvcConfig implements WebMvcConfigurer{
+	
+	@Override
+	public void addResourceHandlers(ResourceHandlerRegistry registry) {
+		registry.addResourceHandler("/**") // 매핑 URI 설정 예시로 image/uploadfiles...
+		.addResourceLocations("file:///C:/uploadFiles/"); // 자원에 대한 위치
+	}
+}
+이 addResourceLoactions안은 가변리소스이기때문에 , "" 로 추가 해줄 수 있다.
+깃허브나 db에 올리면 없는 사진은 액박뜨기떄문에 자원위치를 각자 컴퓨터 경로를 써주면
+(내 경로,팀원경로,팀원1경로) <- 로 해주면 어디든지 액박이 안뜨게 조절할 수 있다.
+
+폼태그 뒤에 enctype="multipart/form-data" 가 있어야지 파일을 넘길 수 있습니다.
+
+***파일***
+부트에서는 기본적으로 내장되어있는 멀티파트객체가 있습니다.
+StandardServletMultipartResolver가 기본적으로 내장되어있어서 라이브러리를 다운받지않아도됌.
++ 받아온 파일에 세이브 딜리트 파일 바꿔넣었으니 추가해줘야함.
+
+애플리케이션에
+#파일 용량 설정
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+안해주면 1MB가 기본설정이여서 추가 해줘야합니다.
+
+fn: -> #strings. 로 바꿔줘야합니다.
+
+스프링에서는 model의 호환성이 적기 때문에 RedirectAttributes를 씁니다.
+
+탑리스트( 메인화면에 조회수 순 게시글) 을 위해서 GSON을 추가해야합니다.
+
+
+
+
+
+
+
+
+
+

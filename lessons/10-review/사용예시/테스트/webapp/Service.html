@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link href= "css/bozo.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<h2>Service에 대해서</h2>
+	<fieldset>
+	<legend>Service로 말할 것 같으면...</legend>
+		<form>
+			<label>DAO를 이용하여 Controller가 요청항 결과값을 받아옵니다. </label><br/>
+			<label>우선적으로 Controller->Service-Vo->DAO라고 보시면 되요.</label><br/>
+			<label>요청을 받고 데이터를 교환하고 호출하고 동작합니다</label><br/>
+			<label>이걸 <u id = "MVC">MVC</u> 구조라고 합니다.</label>
+			<a href="#Service">DML에 따른 다른 서비스</a>
+		</form>
+	</fieldset>
+
+<p id= "incoding">
+
+public class BoardService {
+
+	private BoardDAO bDAO = new BoardDAO();
+	
+	public ArrayList&lt;Board&gt; selectAll() {
+		Connection conn = getConnection();
+		ArrayList&lt;Board&gt; list = bDAO.selectAll(conn);
+		
+		return list;
+	}
+
+	public int insertBoard(Board b) {
+		Connection conn = getConnection();
+		int result = bDAO.insertBoard(conn,b);
+		
+		<mark>DML문은 커밋과 롤백을 꼭 써줘야해요!.</mark>
+		<u id = "Service">if(result > 0) {
+			commit(conn);
+		}else {
+			rollback(conn);
+		}
+		return result;
+	}</u>
+
+	public Board selectOne(int bNo) {
+		Connection conn = getConnection();
+		Board b = bDAO.selectOne(conn,bNo);
+		return b;
+	}
+
+	public int updateBoard(int bNo, String column, String update) {
+		Connection conn = getConnection();
+		int result = bDAO.updateBoard(conn,bNo,column,update);
+		if(result > 0) {
+			commit(conn);
+		}else {
+			rollback(conn);
+		}
+		return result;
+	}
+
+	public int deleteBoard(int bNo) {
+		Connection conn = getConnection();
+		int result = bDAO.deleteBoard(conn, bNo);
+		if(result > 0) {
+			commit(conn);
+		}else {
+			rollback(conn);
+		}
+		return result;
+	}
+
+}
+==================멤버 서비스============================
+public class MemberService {
+	
+	private MemberDAO mDAO = new MemberDAO();
+
+	public Member login(Member mem) { // select문 쓸거라서 커밋롤백은 안써요.
+		Connection conn = getConnection();
+		Member m = mDAO.login(conn,mem);
+		return m;
+	}
+
+	public void exitProgram() {
+		close(getConnection());
+	}
+}
+</p>
+</body>
+</html>

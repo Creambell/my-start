@@ -1,0 +1,17 @@
+@charset "UTF-8";
+#codingTwo{text-align: center;}
+#cid{text-align: right;}
+#board{text-align: center;}
+#member{text-align: center;}
+#memberNo{text-align: right;}
+#firstcolor{width: 350px;height:430px; background-color: yellowgreen; color: black;}
+#secondcolor{background-color: pink;}
+#tablecolor{background-color: skyblue;}
+#tableNamecolor{background-color: orange;}
+#incoding{white-space: pre-wrap;}
+#MVC{background-color: yellowgreen;}
+#ima{background-color: purple; color: white;}
+#ff1{font-family: "바탕";}
+#ff2{font-family: "궁서";}
+#ff3{font-family: "굴림";}
+#page3{background-color: black; color: white; }

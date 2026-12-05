@@ -1,0 +1,63 @@
+nextint로 바꿔야함.
+if문안에 input >=2 || input <=9
+%d마지막은 (input*num
+while true문에 브레이크가 빠짐 엘즈 위에
+
+int input = sc.next();는 int형태이지만 sc.next();까지만 써서
+오류가 납니다.
+
+if(input<=9)의 조건이지만 2이상 9이하의 조건식에
+2이상이 들어가 있지않습니다.
+
+for문 안에 System.out.printf("%d * %d = %d\n",input,num);
+안에는 마지막 %d가 정의되있지 않습니다.
+
+while(true)문을 써줘서 무한반복을 만들었지만
+조건이 완료되도 나갈수있는 break;가 없습니다.
+
+int input = sc.next();는 int형태이지만 sc.next();까지만 써서 입력문이 문자전용으로 바뀌어서 오류가 납니다.
+
+
+if(input<=9)의 조건이지만 2이상 9이하의 조건식에 2이상이 들어가 있지않습니다.
+
+
+
+for문 안에 System.out.printf("%d * %d = %d\n",input,num);
+
+안에는 마지막 %d가 정의되있지 않습니다.
+
+
+
+while(true)문을 써줘서 무한반복을 만들었지만
+
+조건이 완료되도 나갈수있는 break;가 없습니다
+
+int input = sc.next();는 int형태이지만 입력형태는 문자열이기때문에 int input = sc.nextInt();로 바꾸어줘야지 int형태를 받아옵니다.
+
+
+if(input <=9)는 2이상 9이하의 조건식에 9이하만 있기 때문에 if(input>=2 || input<=9)... 으로 바꿔줘야합니다.
+
+input>=2 || input<=9 에서 || <- or 입니다 조건식1 || 조건식2 일때 조건식1,조건식2 가 전부 true일때 true를 냅니다.
+
+
+
+for(int num = 1; num <=9; num++){
+
+    System.out.printf("%d * %d = %d\n",input,num,(input*num)) };
+
+으로 마지막 %d에 입력한숫자와 2~9까지 도는 숫자를 곱한것을 넣습니다.
+
+주의해야할점은 () 소가로를 써줘서 input과 num의 값이 먼저 계산되게 하는것입니다.
+
+
+
+while(true)문을 써줘서 무한반복을 만들었지만 break; , countiue;등의 탈출문이 없어서 자꾸만 무한반복하게 됩니다. 해답은 if문을 전부 실행하면 나가고 if문이 틀려서 else일때만 반복하게 만들어야합니다.
+
+방법은 9문단부터 18문단까지는 if(){for(){}}문의 true값이고 19문단부터는 조건식이 맞지않는 else값이기때문에
+
+18문단에 break;를 써줘서 2~9까지의 숫자가 맞을때 멈춰주는겁니다. 
+
+2~9까지의 숫자가 아니면 else로 가서 break;를 만날 수 없으니까 다시 무한반복합니다
+
+
+

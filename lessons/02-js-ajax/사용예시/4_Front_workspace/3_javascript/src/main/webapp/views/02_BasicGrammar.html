@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>기본 문법</h1>
+	<h2>변수와 자료형</h2>
+	<h3>변수 선언</h3>
+	<p>
+		함수 내부에서 'var 변수명;'으로 선언하면 지역변수가 됨<br/>
+		함수 내부에서 '변수명';으로 선언하거나
+		함수 밖에서 '변수명'; 혹은 'var 변수명';으로 선언하면 전역변수가 됨<br/>
+		전역변수와 지역변수가 동일한 이름인 경우 함수 내부에서 변수 명을 호출하면
+		지역변수가 우선권을 가짐<br/>
+		전역변수 사용 시 'window.변수명' 혹은 'this.변수명'으로 표현하여
+		지역변수와 구분<br/>
+		전역변수는 해당 window내 어디서든 사용할 수 있으며,
+		지역 변수는 해당 함수 내에서만 사용 가능 
+	</p>
+	<script>
+		str1="전역변수";
+		var str2 = "var전역변수";
+		
+		window.onload = function(){
+			// window.onload함수 : 페이지가 다 로르된 시점에서 실행
+			
+			var str1 = "지역변수1";
+			var str3 = "지역변수2";
+			
+			console.log('str1 : ' +str1);				// 지역변수1
+			console.log('this.str1 : ' + this.str1);	// 전역변수
+			console.log('window.str1 : ' + window.str1);// 전역변수
+			
+			console.log('str2 : ' +str2);				// var전역변수
+			console.log('this.str2 : ' + this.str2);	// var전역변수
+			console.log('window.str2 : ' + window.str2);// var전역변수
+			
+			console.log('str3 : ' +str3);				// 지역변수2
+			console.log('this.str3 : ' + this.str3);	// undefined
+			console.log('window.str3 : ' + window.str3);// undefined
+			
+			what ="난 뭘까?"; //함수 내부에서 '변수명;'으로 선언하거나
+			showWhat();		//함수 내부에서 선언하긴했지만 '변수명';이여서 괜찮습니당'
+			
+		}
+		function showWhat(){
+			console.log(what);			// 난 뭘까?
+			console.log(this.what);		// 난 뭘까?
+			console.log(window.what);	// 난 뭘까?
+		}
+	</script>
+	
+	<h3>var와 let과 const</h3>
+	<p>
+		기존 ES5버전에서는 모든 변수를 bar자료형으로 받아왔지만
+		데이터의 모호함이라는 문제를 개선하기 위해
+		최근에는 ES6버전의 let과 const자료형을 많이 쓰는 추세
+		-> 가독성 및 유지보수 증가<br/>
+		- let : 일반적인 변수 선언(덮어쓰기 가능 = var)<br/>
+		- const : 상수 변수 선언(덮어쓰기 불가능)
+	</p>
+	<button onclick = "es6();">ES6 자료형</button>
+	<button onclick = "es62();">ES6 자료형2</button>
+	<button onclick = "es63();">ES6 자료형3</button>
+	<script>
+		const es6 = () =>{ // 화살표 함수
+			var exVar = '강건강';
+			console.log(exVar);
+			exVar = '남나눔';
+			console.log(exVar);
+			
+			let exLet = '도대담'; //let은 var와 같다.
+			console.log(exLet);
+			exLet = '류라라';
+			console.log(exLet);
+			
+			const exConst = '문미미'; //Const는 상수 final 이라고 생각하면 됩니다.
+			console.log(exConst);
+			//exConst = '박보배';
+			//console.log(exConst);
+		}
+		
+		const es62 = () => {
+			// hoistring : 변수 선언을 상단부로 이동시키는 것
+			// 변수 선언전에 변수를 사용했는데 undefine으로 실행되게 해줍니다.
+			// 1. var vTest; 2. console.log(vTest); 3. vTest = "hoisting";
+			console.log(vTest);
+			var vTest = "hoisting";
+			
+			let lTest = "hoisting";
+			console.log(lTest); // let은 hoisting을 허용하지 않습니다.
+			
+		}
+		const es63 = () =>{
+			if(true){
+				var vScope = 10; // function scope //var는 같은 함수에만 있으면
+				console.log(vScope); // 전부 사용가능
+			}
+			console.log(vScope);
+			
+			if(true){
+				let lScope = 20; // let은 안됩니다. block scope 이 블록에서만 사용가능
+				console.log(lScope);
+			}
+			//console.log(lScope);
+		}
+		</script>
+	
+	<h3>자료형</h3>
+	<p>자바스크립트에서는 자료형 별로 변수 타입이 지정되지 않고 리터럴에 의해 자료형 결정</p>
+	<button onclick = "typeTest();">자료형 테스트</button>
+	<script>
+		const typeTest = () =>{
+			const name = "강건강";
+			const age = 20;
+			const check = true;
+			const hobby = ['축구','농구','야구'];
+[REDACTED: local credential or account setting]
+			const testFunction = (num1,num2) => {
+				console.log(num1 + num2);
+				
+			}
+			let temp;
+		
+		//typeof() 연산자 변수안의 값을 보고 어떤 타입인지 알려주는 연산자
+		console.log(name);
+		console.log(typeof(name));
+		console.log(age);
+		console.log(typeof(age));
+		console.log(check);
+		console.log(typeof check);
+		console.log(hobby);
+		console.log(typeof hobby);
+		console.log(testFunction);
+		console.log(typeof testFunction);
+		console.log(temp);
+		console.log(typeof temp);
+		}
+	</script>
+	
+	<h2>데이터 형변환</h2>
+	<h3>문자열과 숫자의 +연산</h3>
+	<button onclick = "testPlus();">문자열과 숫자의 +  연산</button>
+	<script>
+		const testPlus = () =>{
+			const test1 = 7 + 7;
+			const test2 = '7' + 7;
+			const test3 = 7 + '7' ;
+			const test4 = '7' + '7';
+			const test5 = 7 + 7 + '7';
+			const test6 = 7 + '7' + 7;
+			const test7 = '7' + 7 + 7;
+			const test8 = '7' +(7+7);
+			
+			const num1 = 2;
+			const num2 = '2';
+			console.log(num1+num2);
+			console.log(num1 + Number(num2));
+			console.log(num1 + parseInt(num2));
+			console.log(num1 + parseFloat(num2));
+		}
+	</script>
+	
+	<h2>연산자</h2>
+	<h3>===연산자와 !==연산자</h3>
+	<p> 값과 자료형 둘 다 일치하는지, 일치하지 않는지 확일할 때 사용</p>
+	<button onclick = "opTest();">확인하기</button>
+	<script>
+		const opTest = () =>{
+			const check1 = 1;
+			const check2 = '1';
+			
+			console.log('check1 == 1 : ' + (check1 == 1));
+			console.log('check1 == "1" : ' + (check1 == '1'));
+			console.log('check2 == 1 : ' + (check2 == 1));
+			console.log('check2 == "1" : ' + (check2 == '1'));
+			
+			console.log('check1 == 1 : ' + (check1 === 1));
+			console.log('check1 == "1" : ' + (check1 === '1'));
+			console.log('check2 == 1 : ' + (check2 === 1));
+			console.log('check2 == "1" : ' + (check2 ==='1'));
+			
+			const test = "테스트";
+			console.log(test =='테스트');
+			
+		}
+	</script>
+	
+	<h2>조건문과 반복문</h2>
+	<h3>조건문</h3>
+	<h4>if문</h4>
+	<h4>switch문</h4>
+	<p>switch(조건값) 중 조건 값에 들어가는 타입은 모두 가능</p>
+	<h4>for문 let으로 작성해야합니다.</h4>
+	<h4>while문 변수선언하고 증감할거면 let으로 해야합니다. 윗 연산자 참고</h4>
+	<h4>do~while문</h4>
+	<h4>for in문</h4>
+	<button onclick = "forinTest()">for in</button>
+	<button onclick = "forinTest2()">for in2</button>
+	<script>
+		const forinTest = () =>{
+			const array = [1,2,3,4,5];
+			for(const i in array){
+				console.log(i); //배열 인덱스
+				console.log("array[" + i + "] = " + array[i]);
+			}
+		}
+		
+		const forinTest2 = () => { // map의 k,v이라고 생각하면 됩니다.
+[REDACTED: local credential or account setting]
+			for(const i in object){
+				console.log(i); // key
+				console.log(object[i]);
+			}
+		}
+	</script>
+	
+	<h4>for of문</h4>
+	<button onclick = "forofTest()">for of</button>
+	<button onclick = "forofTest2()">for in2</button>
+	<script>
+	const forofTest = () =>{
+		const array = ['a','b',3,'d',5];
+		for(const i of array){
+			console.log(i);
+		}
+	}
+	
+	const forofTest2 = () => { // map의 k,v이라고 생각하면 됩니다.
+[REDACTED: local credential or account setting]
+		for(const i of object){
+			console.log(i); // key
+		}
+	}
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

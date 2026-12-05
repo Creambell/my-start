@@ -1,0 +1,179 @@
+1. 변수의 정의에 대해 서술
+하나의 값만 저장할수있는 저장공간 / 선언은 한번만 해야합니다.
+메모리 공간에 데이터를저장할수있는공간
+
+2.final 예약어에 대한 설명을 소문제에 맞게
+final을 한단어로 정의한다면 [ 상수, 한번만 저장가능한 변경불가능값] 이다.
+fianl을 쓸 수 있는 위치와 각 위치에서 fianl을 사용했을때의 의미
+[ 상수는 클래스,메소드,변수에 다 붙을수있다. 
+	변수에 붙으면 값 변경 x
+	메소드에 붙으면 그 메소드는 상속 x / 오버라이딩
+	클래스에 붙으면 모두 상속 x / 오버라이딩]
+3. 오버라이딩 정의와 성립 조건
+상속받은 메소드를 자식이받아 재작성하는것. 다형성 부분입니다.
+접근 제어자를 부모것보다 같거나 넓은 범위로 해야하며,
+메소드 이름동일, 매개변수의 개수,타입 동일순서,리턴 타입이 동일해야합니다.
+
+4. 오버로딩에 대한 정의와 성립 조건을 작성
+한 클래스 내에 동일한 이름의 메소드를 여러개 작성하는 기법
+동일한 역할을 하는 메소드가 여러 매개변수를 받아야할때 유용합니다.
+ex) println(~~~);
+같은 메소드 명과 매개변수는 개수,타입,순서가 달라야합니다. 하나만 달라도 가능합니다.
+
+5.생성자란 무엇인지, 생성자의 규칙
+객체가 new연산자를 통해 heap메모리 영역에 할당될 때 객체 안에서 만들어지는 필드 초기화
+생성자의 선언은 메소드 선언과 유사하나 반환 타입이없다.
+생성자명은 클래스명과 똑같이 지정해줘야합니다.
+
+6.접근 제한자의 모든 종류와 각각의 범위를 작성하시오.
+public private protected default
+public : 모든 대상 클래스 필드 메소드 생성자 / 모두 접근가능
+protected : 필드 생성자 메소드 / 같은 패키지 or 자식 클래스
+default : 클래스 필드 생성자 메소드 / 같은 패키지에 소속된 클래스
+private : 필드 생성자 메소드 / 클래스 내부만
+
+7. 기반 스트림과 보조 스트림의 차이점과 무엇으로 구분가능한지.
+실제로 데이터를 주고받는것은 기반스트림이고
+데이터가 돌아다니지는않지만 기반스트림의 성능향상이나 기능추가로 보조스트림이 있다.
+보조스트림은 매개변수로 기반스트림을 지니고있습니다.
+
+8. 컬렉션의 종류와 각 특징
+list,set,map
+
+list와 set은 컬렉션안에 상속이며
+list는 순서를 유지하고 저장인덱스가 있다. (중복저장 가능)
+set은 순서를 유지못하고 객체를 한개씩 저장하며 인덱스가없다.(중복저장 불가능)
+map은 키와 값의 쌍으로 저장되며 순서유지가 안되고 중복저장이 안된다.
+
+9. 날씨 기반 클래스들과 객체 생성 코드 작성*** 
+
+10. 오버로딩은 클래스내에서 같은 이름의 메소드를 여러개 작성하는 기법인데
+메소드 a의 매개변수를 자꾸 바꿔주니까 당연히 출력이 가능하다. ***
+
+11. 
+1.String equals(Object anObject)"boolean 뜻
+equals로 Object 객체와 String의 객체 내용을 비교합니다.
+
+String클래스의 equals메소드는 Object클래스의 equals메소드를 오버라이딩 한게 맞구요
+, Object클래스의 equals메소드는 객체 주소를 가지고 같은지를 비교하고
+ 오버라이딩 된 String클래스의 equals메소드는 문자열간의 내용이 같은지 비교해요
+String타입의때문에 equals이기때문에 Object타입의 anObject객체를 오버라이딩 해왔습니다.
+
+2.ArrayList.add(int index, E e)void 
+e에 int index에 추가합니다. ArrayList.add로 배열에 추가하므로 만약에
+1,"자전거"를 하면 배열첫번째에 자전거가 들어가게됩니다.
+3. HashMap.put(K key,v Values):V
+맵에 키-값을 추가하거나 키의 값을 업데이트합니다.
+4.String.spilt(String regex):String[]
+split은 인자로 들어온 값을 기준으로 문자열을 잘라 문자열 배열로 반환하는 메소드입니다.
+
+5.HashSet.size():int
+컬렉션/배열에 포함된 수를  int타입으로 반환합니다.
+size를 사용했으니 set안에 있는 수를 숫자로 표현하겠네요.
+
+12.
+IOException이 Exception보다 상위 클래스이므로 오류가 납니다 순서 변경해야해요. ***
+
+13.
+String[] strArr = new String[5]; -> 문자열 배열
+for( int i =0;i<strArr.length; i++){
+	syso(i); }
+14. ************** 1도 모르겠음 ***
+a=1,b=2,c=3,d=4 변수는 모두 공유
+b *=a>b?a:b;
+d +=a++>+b++ ?c*d: b/c;
+d%b + ++a*c-- - --a -2;
+최종 : a=?,b=?,c=?,d=?
+1 - a>b(1>2) 거짓이기때문에 ?에 의해 b는 그대로이고 a가 b의 값인 2로 갱신됩니다.
+2- a와 b는 2이기때문에 d에 의해 거짓이됩니다. ?에 의해 b/c로 가서 2/3 즉 0이 됩니다
+3- d % b 는 4/2로 0입니다. a는 3이되고 c는3 a는 2 -2로 좀 헷갈립니다.
+0+3*3-2-2
+최종은 a=2,b=2,c=2,d=7입니다.
+
+15. 캡슐화 상속화 다형성
+
+16. 추상클래스/ 상속 즉 부모와 자식객체 extends
+
+17.
+String str = "12345";
+double d = Double.parseDouble(str);
+근데 str값이 문자열대로 안녕 같은거면 오류가 나서 Exception을 해줘야합니다.
+
+18. try/catch *** 다시 확인
+
+19.
+throw는 예외를 발생시키는 키워드일뿐이고, throws는 메소드 예외처리를 할수있게합니다.
+
+20. xyz 50만 나올줄알았으나 switch의 break;가 없어서 전부 출력되네요.
+
+21.
+여기에서 주의해야할점은
+1. 클래스이름과 생성자이름을 같이해야합니다. 혼자할때 test인데 Person으로 해서 생성자 생성이 안됬습니다.
+2. return타입은 {}안에 넣어줍니다. 까먹지맙시다.
+private String name;
+private int age;
+		
+public String NATION = "Korea"; *** 이 부분 다시 확인
+public Person() {}
+public Person(String name,int age) {}
+public String explain(String address) {
+return NATION + address;}
+		
+22.
+String str = "banana";
+for (int i = 0; i < str.length(); i++) {
+    char ch = str.charAt(i);
+    switch (ch) {
+        case 'a':
+        case 'e':
+        case 'i':
+        case 'o':
+        case 'u':
+            System.out.println(ch + "는 모음입니다.");
+            break;
+        default:
+            System.out.println(ch + "는 자음입니다.");
+            break;
+    }
+}
+23.
+int i = 1;
+do {
+    if (i % 5 == 0) {
+        System.out.println(i + " : 5의 배수입니다.");
+    } else {
+        System.out.println(i + " : 5의 배수가 아닙니다.");
+    }
+    i++;
+} while (i <= 20);
+
+24. true,false,true,false,false ****
+
+25.boolean, 정수형 *** 정수형아님
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

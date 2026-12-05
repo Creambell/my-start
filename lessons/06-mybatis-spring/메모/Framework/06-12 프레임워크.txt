@@ -1,0 +1,212 @@
+여태 우리는 직접만든 view에 거의 다 제작했지만 , 
+프레임워크는 제작된 틀/즉 개발자가 따라야 하는 가이드로 제작한다.
+유지보수가 쉽기때문에 회사쪽 시점에서는 중요하다.
+
+https://mybatis.org/
+에서 찾을수있음 doc에는 xml코드가 있음.
+
+워크스페이스로 이클립스/인코딩설정/서버제작/ 프로젝트 임포트로 preproties에서 설정한거
+영상에 안찍혀있음.
+Window-preperns에서 xml(wild)에 다 체크
+
+▶ MyBatis
+데이터의 입력, 조회, 수정, 삭제(CRUD)를 보다 편하게 하기 위해 xml로
+구조화한 Mapper설정파일을 통해 JDBC를 구현한 영속성 프레임 워크
+기존 JDBC를 통해 구현했던 상당 부분의 코드와 파라미터 설정 및
+결과 매핑을 xml설정을 통해 쉽게 구현할 수 있게 함
+
+IO의 스트림 한번더 복기하기
+다운캐스팅
+
+Mybatis의 특징 3가지
+query의 xml화 , 페이징화 , 동적쿼리화
+
+Math.ceil 올림메소드
+
+에러메세지
+ - not defined property ( ~~ passward) <- password오타
+mybatis-config.xml에 나왔는데 property의 오타가 하나 났음
+ - employee-mapper.xml not defined 오류
+mappers/employee-mapper.xml을 못찾겠다고 나왔으니
+mapper resource를 확인하고 xml안에 namespace를 확인하고 DAO에 매개변수가 오타가 난것을 확인했다.
+- select 쿼리문에서는 Mybatis가 값을 넣어준공간에 null이 들어오면 못받아들이고 nullpointException오류가 뜹니다.
+- The content of element type "configuration" must match 
+의 config는 순서에 맞게 써줘야합니다 <- 세팅부분을 맵퍼 뒤에다 작성함 , 세팅을 앞으로
+java.lang.IllegalArgumentException
+ -> DAO에서 쓴 이름과 네임스페이스 , id / 또는  맵퍼 설정을 안했거나 했을때 생깁니다 <- 정확
+뒤쪽에 이름 보면 ~~~ for boardMapper라고 써져있는데 그래서 Mapper쪽을 확인해야한다.
+ClassNotFound가 또 떴는데 WEB-INF/views... 등 오류가 생겼지만 ${ loc }(현재 contextPath를 나타냄)
+이 되던 열결이 문제가 생겨 오타외엔 문제가 없어 오타를 찾아보니 el문에 ""이 들어가지 않았음
+ClassNotFound로 멀쩡한 구문을 가르켰는데 켜진 index의 url와 내가 설정한 url가 갖지않아서 생긴 오류
+doget에서 bId를 줬지만 boardList.jsp의 이벤트배너에서 url을 '
+location.href = ${contextPath}/selectBoard.bo?id=' 로 설정하여서 가져올수없었습니다.
+
+
+
+
+
+
+
+--- boardList.jsp --- 페이지 넘김 코드 <c:if 문으로 작성하였다 06-13 학습동영상 보기**********
+
+
+<div class ="pagingArea" align="center">
+	<!-- 이전 -->
+<c:if test="${ pi.currentPage <= 1 }">
+	<span class="disable">[이전]</span>
+</c:if>
+<c:if test="${ pi.currentPage > 1 }">
+	<c:url value="${ loc }" var="bListBack"><!-- loc : 현재 contextPath/url <-c:url에서만 가능 -->
+		<c:param name="page" value="${ pi.currentPage - 1 }"/>
+	</c:url>
+	<a href="${ bListBack }">[이전]</a>
+</c:if>
+			
+	<!-- 숫자 -->
+<c:forEach begin="${ pi.startPage }" end="${ pi.endPage }" var="p">
+	<c:if test="${ p eq pi.currentPage }">
+		<font color="red" size="4"><b>[${ p }]</b></font>
+	</c:if>
+	<c:if test="${ p ne pi.currentPage }">
+		<c:url value="${ loc }" var="blistNum">
+			<c:param name="page" value="${ p }"/>
+		</c:url>
+		<a href="${ blistNum }">${ p }</a>
+	</c:if>
+</c:forEach>
+			
+	<!-- 다음 -->
+<c:if test="${ pi.currentPage >= pi.maxPage }">
+	<span class="disable">[다음]</span>
+</c:if>
+<c:if test="${ pi.currentPage < pi.maxPage }">
+	<c:url value="${ loc }" var="blistNext">
+		<c:param name="page" value="${ pi.currentPage + 1 }"/>
+	</c:url>
+	<a href="${ blistNext }">[다음]</a>
+</c:if>
+</div>
+
+
+
+
+<c:url value = "${ loc }" >-- 나의 contextPath를 뜻함 c:url에서만 사용 가능한 el문
+
+${}은 '' 안생기고 #{}은 생김
+
+employee-mapper.xml에
+ <resultMap type="employee.model.vo.Employee" id="empResultSet"></resultMap>
+ 을 써주면 employee를 맵핑해줄수있는 empResultSet(이름맘대로) 세팅할수있다.
+
+=============셀렉쿼리============
+
+resultMap - 컬럼과 id가 타입이 맞지않아 직접 설정
+resultType - 받는타입 설정 ex) _int
+
+DML문에는 resultType/Map이 들어가지 않습니다. <- 애내는 셀렉문만
+
+select 쿼리문에서는 Mybatis가 값을 넣어준공간에 null이 들어오면 못받아들이고 nullpointException오류가 뜹니다.
+만든 config에서 <settings>
+		<setting name="jdbcTypeForNull" value="NULL"/> </>
+가 null을 받을수있게 해주는 설정입니다.
+
+session.update의 넘길수있는 최대인자는 2개뿐인데 mapper에 보낼수있는 데이터는 1개뿐이다.
+-보내는 방법-
+1. Pi사용하지않는방법 = vo 클래스에 담기 -> 새로만들기
+2. 리스트같은(객체,배열...)곳에 담아서 보내기 -> 새로운 객체에 담아서 보내기
+해쉬맵사용 한번보기
+
+마이바티스
+하나의 쿼리에 여러가지 if~for문 사용가능한 동적쿼리
+한 페이지내에 여러개 사용가능
+
+
+동작 구조
+1. sql Session Factory Builder 부터 먼저 제작
+ -> SqlSessionFactoryBuilder ssfb = new SqlSessionFactoryBuilder();
+이렇게 제작합니다. lib에 mybatis가 있어야합니다.
+ / DB의 연결 sql의 경로 별칭등 config설정(MyBatis의 설정)
+web.xml은 애플리케이션의 정보를 담는거였습니다.
+생성중 커밋 롤백이 자동으로 담겨져있어서 예전에 만들었던 JDBC템플릿과는 다르게 써주지 않습니다.
+selectOne은 셀렉한 리절트셋의 결과가 한 행만 나올때 (0/1)
+selectList는 "" 행이 여러개일때 /->이고 ArrayList도 반환하기때문에 xml에 java.until...으로 안이어줘도된다.
+
+selectOne -> 이 4가지 메소드는 overoding(쿼리이름,데이터)되어있음.
+selectList
+insert
+update
+
+쿼리문작성법
+ --  parameterType으로 임플로이테이블하고 연결해줌 resultset은 타입으로 지정해주면 알아서 맵핑해줍니다.
+맵퍼는 셀렉아이디가 여러개일수도있어서 해줘야함
+파라미터타입은 보낼 데이터가 있을떄 사용
+<mapper namespace ="employeeMapper"> "emplo..."->쿼리에 대한 id
+<select id="login" parameterType="employee.model.vo.Employee" resultType="employee.model.vo.employee">
+
+select * from v_selectemp where empno =#{empNo} and pwd =#{pwd} and status ='Y'
+
+</select>
+</mapper>
+1. 쿼리에 들어간 ? 채우기
+-> #({empNo}... el문으로 쓰면 싱글컷텐션이 안들어가서 문자가 변수가 되버립니다.
+2. 어떤쿼리문에 접근할건지 접근쿼리명 채우기
+session.selectOne(/맵퍼이름 . select id 가져옴/,가져갈테이블)
+
+2. sql Session Factory 생성
+
+3. Sql session 생성 
+/ mapper.xml을 참조할건데 이건 쿼리문을 가지게합니다.
+
+4. 메소드생성인데 쿼리를 보고 결정합니다. select,insert,update,delete 등등...
+
+==========06-13============
+
+SelectBoardListService에
+
+페이지화 실습
+int currentPage = 1;
+if(request.getParameter("page") != null) {
+currentPage = Integer.parseInt(request.getParameter("page"));}
+--> 페이지를 넘기기전에는 url에 page-1이 뜨지않는다 == 처음에 1페이지 고정을 구현한 코드
+
+제작 순서
+
+서비스에서 DAO를 가져오는 객체 만들고
+SqlSession session = getSqlSession(); 제작
+값 객체 = DAO.이름(session) - > int listCount = DAO.getListCount(sesstion, 가져올값이 있으면 적기)
+
+객체값 객체 = DAO에서 session.selectOne(정하기) (맵퍼.정한이름)
+-> int result = session.selectOne("맵퍼에 적은 이름");
+
+맵퍼에서 doctype정하고 mapper namesapce 설정후 selet id = 정한이름 으로 제작
+<select id = "정한 이름">
+	쿼리문 작성 		--> 맵퍼연결하고 이름을 정해줬지만 맵퍼설정은 안해서 맵퍼로
+</select>
+<mappers>
+	<mapper resource="mappers/employee-mapper.xml"/>
+	<mapper resource="/mappers/board-mapper.xml"/>
+</mappers>
+ 맵퍼제작
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

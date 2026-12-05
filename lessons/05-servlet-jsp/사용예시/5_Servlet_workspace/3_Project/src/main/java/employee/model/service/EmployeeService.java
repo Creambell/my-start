@@ -1,0 +1,69 @@
+package employee.model.service;
+
+import static common.JDBCTemplate.commit;
+import static common.JDBCTemplate.getConnection;
+import static common.JDBCTemplate.rollback;
+
+import java.sql.Connection;
+import java.util.ArrayList;
+
+import employee.model.dao.EmployeeDAO;
+import employee.model.vo.Employee;
+
+public class EmployeeService {
+	
+	private EmployeeDAO empDAO = new EmployeeDAO();
+	public Employee login(Employee e) {
+		Connection conn = getConnection();
+		Employee loginUser = empDAO.login(conn,e);
+		
+		return loginUser;
+	}
+	public int updateEmployee(Employee e) {
+		Connection conn = getConnection();
+		int result = empDAO.updateEmployee(conn,e);
+		
+		if(result > 0) {
+			commit(conn);
+		}else {
+			rollback(conn);
+		}
+		return result;
+	}
+	public ArrayList<Employee> selectAll() {
+		Connection conn = getConnection();
+		
+		ArrayList<Employee> list = empDAO.selectAll(conn);
+		
+		return list;
+	}
+	public int insertEmployee(Employee e) {
+		Connection conn = getConnection();
+		int result = empDAO.insertEmployee(conn,e);
+		
+		return result;
+	}
+	public int checkEmpNo(int inputId) {
+		Connection conn = getConnection();
+		int result = empDAO.checkEmployee(conn,inputId);
+		
+		return result;
+	}
+	public int updateState(int id, String col, String value) {
+		Connection conn = getConnection();
+		int result = empDAO.updateState(conn,id,col,value);
+		
+		if( result > 0) {
+			commit(conn);
+		} else {
+			rollback(conn);
+		}
+		return result;
+	}
+
+	
+	
+	
+	
+	
+}

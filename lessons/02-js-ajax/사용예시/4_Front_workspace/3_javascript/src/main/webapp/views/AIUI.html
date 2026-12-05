@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="UTF-8">
+<head>
+    <meta charset="UTF-8">
+    <title>UI 구현 포트폴리오</title>
+    <style>
+        #box {
+            width: 200px;
+            height: 400px;
+            font-size: 20px;
+            color: red;
+            background-color: yellow;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        너비: <input type="number" id="width" value="200"> px <input type="checkbox" id="chkWidth"><br>
+        높이: <input type="number" id="height" value="400"> px <input type="checkbox" id="chkHeight"><br>
+        글자크기: <input type="number" id="fontSize" value="20"> px <input type="checkbox" id="chkFontSize"><br>
+        굵기: 
+        <input type="radio" name="fontWeight" value="normal" checked> 보통
+        <input type="radio" name="fontWeight" value="bold"> 굵게 <input type="checkbox" id="chkFontWeight"><br>
+        글자색: <input type="text" id="fontColor" value="red"> <input type="checkbox" id="chkFontColor"><br>
+        배경색: <input type="text" id="bgColor" value="yellow"> <input type="checkbox" id="chkBgColor"><br>
+        가로정렬:
+        <input type="radio" name="horizontalAlign" value="flex-start"> 왼쪽
+        <input type="radio" name="horizontalAlign" value="center" checked> 가운데
+        <input type="radio" name="horizontalAlign" value="flex-end"> 오른쪽 <input type="checkbox" id="chkHorizontalAlign"><br>
+        세로정렬:
+        <input type="radio" name="verticalAlign" value="flex-start"> 위
+        <input type="radio" name="verticalAlign" value="center" checked> 가운데
+        <input type="radio" name="verticalAlign" value="flex-end"> 아래 <input type="checkbox" id="chkVerticalAlign"><br>
+        출력 문자열: <input type="text" id="outputText" value="Hello World"> <input type="checkbox" id="chkOutputText"><br>
+        <button onclick="applyChanges()">적용하기</button>
+    </div>
+    <div id="box">Hello World!</div>
+
+    <script>
+        function applyChanges() {
+            const box = document.getElementById('box');
+           
+            
+            if (document.getElementById('width').checked) {
+                const width = document.getElementById('width').value;
+                box.style.width = `${width}px`;
+            }
+            if (document.getElementById('chkHeight').checked) {
+                const height = document.getElementById('height').value;
+                box.style.height = `${height}px`;
+            }
+            if (document.getElementById('chkFontSize').checked) {
+                const fontSize = document.getElementById('fontSize').value;
+                box.style.fontSize = `${fontSize}px`;
+            }
+            if (document.getElementById('chkFontColor').checked) {
+                const fontColor = document.getElementById('fontColor').value;
+                box.style.color = fontColor;
+            }
+            if (document.getElementById('chkBgColor').checked) {
+                const bgColor = document.getElementById('bgColor').value;
+                box.style.backgroundColor = bgColor;
+            }
+            if (document.getElementById('chkFontWeight').checked) {
+                const fontWeight = document.querySelector('input[name="fontWeight"]:checked').value;
+                box.style.fontWeight = fontWeight;
+            }
+            if (document.getElementById('chkHorizontalAlign').checked) {
+                const horizontalAlign = document.querySelector('input[name="horizontalAlign"]:checked').value;
+                box.style.justifyContent = horizontalAlign;
+            }
+            if (document.getElementById('chkVerticalAlign').checked) {
+                const verticalAlign = document.querySelector('input[name="verticalAlign"]:checked').value;
+                box.style.alignItems = verticalAlign;
+            }
+            if (document.getElementById('chkOutputText').checked) {
+                const outputText = document.getElementById('outputText').value;
+                box.innerText = outputText;
+            }
+        }
+    </script>
+</body>
+</html>

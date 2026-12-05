@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//myabtis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="boardMapper">
+	<select id="getListCount" resultType="_int">
+		select count(*)
+		from board
+		where board_status = 'Y' and board_type = #{i}
+	</select>
+	
+	<select id="selectBoardList" resultType="Board">
+		select *
+		from board
+			join member on(board_writer = id)
+		where board_status = 'Y' and board_type = #{i}
+		order by board_id desc
+	</select>
+	
+	<insert id="insertBoard" useGeneratedKeys="true">
+		<selectKey resultType="_int" keyProperty="boardId" order="BEFORE" >
+			select seq_bid.nextval from dual
+		</selectKey>
+		insert into board
+		values(#{boardId},#{boardTitle},#{boardWriter},#{boardContent},default,sysdate,sysdate,default,#{boardType})
+	</insert>
+	
+	<select id="selectBoard" resultType="Board">
+		select *
+		from board
+			join member on(board_writer = id)
+		where board_status = 'Y' and board_id = #{id}
+	</select>
+	
+	<update id="updateCount">
+		update board
+		set board_count = board_count + 1
+		where board_id = #{id}
+	</update>
+	
+	<update id="updateBoard">
+		update board
+		set board_title = #{boardTitle}, board_content = #{boardContent}, board_modify_date = sysdate, board_type= #{boardType}
+		where board_id = #{boardId}
+	</update>
+	
+	<update id="deleteBoard">
+		update board
+		set board_status ='N'
+		where board_Id = #{bId}
+	</update>
+	
+	<!-- 타입에 Attachment같은게 들어갈수있는건
+	 vo자료와 mybatis-config.xml에서 Attachment를 등록해줘서 가능하다 -->
+	<select id="selectAttmBoardList" resultType="Attachment">
+		select *
+		from attachment
+		where attm_status = 'Y' 
+		<if test="bId != null">
+			and ref_board_id = #{bId}
+		</if>
+		<if test="bId == null">
+			and attm_level = 0
+		</if>
+		order by attm_id
+	</select>
+	
+	<insert id="insertAttm">
+		insert all
+		<foreach collection="list" item="item" separator=" ">
+			into attachment values(new_aid,#{item.refBoardId},#{item.originalName},
+									#{item.renameName},#{item.attmPath},#{item.attmLevel},default)
+		</foreach>
+		select * from dual
+	</insert>
+	
+	<delete id="deleteAttm">
+		delete from attachment
+		where rename_name in
+		<foreach collection="list" item="item" open="(" close=")" separator=",">
+			#{item}
+		</foreach>
+	</delete>
+	
+	<update id="updateAttmLevel">
+		update attachment
+		set attm_level = 0
+		where attm_id = (select min(attm_id)
+						 from attachment
+						 where ref_board_id = #{boardId})
+	</update>
+	
+	<update id="statusNAttm">
+		update attachment
+		set attm_status = 'N'
+		where ref_board_id = #{bId}
+	</update>
+	
+	<select id="selectReply" resultType="Reply">
+		select *
+		from reply
+			join member on(reply_writer = id)
+		where ref_board_id = #{bId} and reply_status = 'Y'
+		order by reply_id desc
+	</select>
+	
+	<!-- 댓글 만들기 -->
+	<insert id="insertReply">
+		insert into reply
+		 values(seq_rid.nextval,#{replyContent},#{refBoardId},#{replyWriter},sysdate,sysdate,default)
+	</insert>
+	
+	<!-- 댓글 삭제 -->
+	<update id="deleteReply">
+		update reply
+		set reply_status = 'N'
+		where reply_id = #{rId}
+	</update>
+	
+	<!-- 댓글 수정 -->
+	<update id="updateReply">
+		update reply
+		set reply_content = #{replyContent}
+		where reply_id = #{replyId}
+	</update>
+	
+	<!-- 조회수 기준 상위 5개 rownum이 확정되면안되서 인라인뷰로 확정해야함 - > 서브쿼리땡기라고 cdata는 꺽쇠처리용-->
+	<!-- 이 코드에서는 <만 담았지만 이 쿼리문 전체는 <![CDATA[쿼리문]]>안에 넣어주면 된다. -->
+	<select id="topList" resultType="Board">
+		select *
+		from (select *
+				from board
+					join member on(id = board_writer)
+				where board_status = 'Y'
+				order by board_count desc)
+		where rownum <![CDATA[<]]>= 5
+	</select>
+	
+</mapper>

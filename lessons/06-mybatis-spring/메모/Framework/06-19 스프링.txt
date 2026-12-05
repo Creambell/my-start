@@ -1,0 +1,114 @@
+스프링 워크스페이스
+
+오류:
+nullpointException이 떴는데 list를 받지 못한다고 뜨지만
+jsp에 ${ list }를 찍어보니 나오는걸 확인했다.
+허나 밑의 값이 나오지않았는데 db와의 컬럼명이 오타가나서 출력되지않았다.
+오타부분부터 출력이 안되기에 처음코드에 B를 빼먹어서 전부 나오지않았다.
+SQLExcpteion으로 실제 바이트와 배당된 바이트 크기가 다르다 떴다.
+-> web.xml의 한글인코딩에서 오타가 나 처음부터 한글 인코딩이 진행되지않아서 생긴오류입니다.
+
+
+
+
+
+====membercontroller.java======
+	    // @Componet -> 단순한 빈(객체)만 생성해줍니다. @컨트롤러의 부모 
+@Controller // 스프링은 객체를 만들어주는데 컨트롤러를 만들수 있는 어노테이션을 불러와 객체를 생성했습니다.
+public class MemberController {
+@RequestMapping("loginView.me") // @(어노테이션)들은 안에 내용이 한개면 자동으로 value=가 됩니다.
+public String moveToLoginView() { // Dispatcher가 주소 찾을때 이 친구로 찾습니다.
+	return "member/login";
+	}
+}
+@RequestParam("id") String/int/[]/... userId --> 파라미터의 있는 id를 스트링의 userId에 담겠다.
+@RequestParam(value="id", defaultValue="hello") default값이 아무것도 안넣으면 나옵니다. 값이 없을때만 적용됩니다.
+요청한 파라미터가 없으면 무조건 404 에러가 납니다--> defaultValue를 넣으면 값이 없어서 넘어가집니다.
+--------->>>required=false 써주면 가져온 파라미터가 없을 수도 있다는 뜻으로 에러나 설정값대신 타입의 기본값으로 출력합니다.
+@ModelAttribute Member(클래스) m 이걸 쓸려는 클래스안에는 기본생성자와 setter가 있어야합니다. --> 회원가입에 유용합니다.
+
+@Service //ioc 는 di와 함께사용해야합니다. --> 객체를 만들어줬지만 안에 든걸 바꾸고싶기떄문에 di의존성 주입을 같이 해야합니다.
+@Autowired // 만든 객체를 활용할 수 있게 만드는 di의존성 주입
+
+
+==== member-context.xml====
+
+beans:bean -> beans 안에 있는 : ~~
+bean 태그 자체가 객체 생성인데 scanner같은 기본제공 api들은 어노테이션으로 제작이 안되어서 
+<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+	<property name="prefix" value="/WEB-INF/views/" />
+	<property name="suffix" value=".jsp" />
+</bean> 같이 제작해야합니다.
+
+<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+	<property name="prefix" value="/WEB-INF/views/member/" /> <!-- 경로 설정 뒤에 / 확인 -->
+	<property name="suffix" value=".jsp" />
+</bean>  --> 안에 내포되어있는 패키지 등 전부 어노테이션 활성화를 하겠다는 구문
+
+
+
+안에 내포되어있는 것들을 쓸려면 
+<beans xmlns="http://www.springframework.org/schema/|beans|" 이 부분이 mvc 일떄 차이점을 확인할 수 있다.
+파일 밑 소스옆 네임스페이스에서 설정가능
+<mvc:annotation-driven /> - > @ 어노테이션 사용가능하게 위해 설정
+
+<!-- Handles HTTP GET requests for /resources/** by efficiently serving up static resources in the ${webappRoot}/resources directory -->
+	<mvc:resources mapping="/resources/**" location="/resources/" />
+주석을 보면 /resources/만 해줘도 맵핑가능하게 하는 구문
+
+====mybatis-config==========
+<typeAliases>
+	<typeAlias type="com.kh.spring.member.model.vo.Member" alias="Member"/>
+</typeAliases>
+경로에 대한 별칭정해주기
+
+
+========member.java(getter/setter)=======
+-> 롬복다운시 사용가능 / 설정하고 재시작해야함
+@NoArgsConstructor 기본생성자
+@AllArgsConstructor 매개변수생성자
+@Getter
+@Setter	보이는 그대로
+@ToString
+@Repository("mDAO") <-- DAO 
+@Autowired di 주입
+root-context.xml에 db연결
+<![CDATA[]]> 쿼리문의 <> 꺽쇠를 사용할 수 있게 해줍니다.
+
+
+---암호화---
+단방향,양방향 암호화
+로그인 및 회원가입 페이지는 단방향으로 진행 / 양방향은 암호화의 의미가 없다.
+
+sha-512-> a를 넘기면 a를 뱉음
+bcrypt-> a를 넘기면 다른 암호화를 내뱉음
+
+뱉는 값을 salting값이라 함
+
+로그인의 암호화 코드 
+@Autowired
+private BCryptPasswordEncoder bcrypt;
+
+로그인창에서 어드민의 값을 못받아왔는데
+회원들의 비밀번호는 if(bcrypt.matches(m.getPwd(), loginUser.getPwd()))  로
+암호화해서 받아왔지만 어드민은 pass01같이 써져있기때문에
+System.out.println(bcrypt.encode("pass01")); 로 암호화 주소를 띄운후
+db의 비밀번호에 변경해줬다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Insert title here</title>
+	<style>
+
+	#world{border: 1px solid red;
+	 width: 200px;
+	  height: 400px; 
+	  background-color : white;
+	  display: flex;
+			}
+/* 
+        #box {
+            width: 200px;
+            height: 400px;
+            font-size: 20px;
+            color: red;
+            background-color: yellow;
+            text-align: center;
+        } */
+    </style>
+</head>
+<body>
+	<div>
+		너비 : <input type="number" id = "width" value="250"> px 
+		높이 : <input type="number" id = "height"> px <br>
+		글자크기 : <input type="number" id = "size"> px 
+		굵기 : <input type="radio" name="fontWeight" value = "noraml" checked>
+		보통<input type="radio" name="fontWeight" value = "bold" >굵게 <br>
+		글자색 : <input type="text" id = "fontColor" value="ENG plz">
+		배경색 : <input type="text" id = "backColor" value="ENG plz"><br>
+		가로정렬 :
+		<input type = "radio" name="garo"  value = "flex-start" checked>왼쪽
+		<input type = "radio" name="garo" value = "center">가운데
+		<input type = "radio" name="garo" value = "flex-end">오른쪽 <br>
+		세로정렬 : 
+		<input type = "radio" name="sero" value = "flex-start">위
+		<input type = "radio" name="sero" value = "center" checked>가운데
+		<input type = "radio" name="sero" value = "flex-end">아래 <br>
+		출력 문자열 : <input type="text" id="lastText" value = "안녕 세계"><br>
+		<button onclick = "mypage()">적용하기</button>
+	</div>
+	<div id = "world"></div>
+	<script>
+    function mypage(){
+        const world = document.getElementById('world');
+     // .value를 정해주면 value값에 따라서 달라집니다.
+        const width = document.getElementById('width').value;
+     // `${???}??`;은 적용해주는 리터럴식이고
+		// 헤드의 스타일에서 박스를 만들어주고 가로를 정한겁니다.
+        world.style.width = `${width}px`;
+		
+     // 처음에 넣어줌 value는 그저 들어가있는것뿐이고 이곳에 .value를 해줘야 넣는값에 따라서 달라집니다.
+        const height = document.getElementById('height').value;
+        world.style.height = `${height}px`;
+
+        const size = document.getElementById('size').value;
+        world.style.fontSize = `${size}px`; // 수정: fontSize로 변경
+
+      //폰트같은경우는 시작할때 폰트를 넣어줘야합니다 어차피 둘중 하나 고르는거기때문에 값을 넣어주지않기때문입니다.
+        const fontWeight = document.querySelector('input[name="fontWeight"]:checked').value; // 수정: querySelector로 변경
+        world.style.fontWeight = fontWeight;
+
+        const fontColor = document.getElementById('fontColor').value;
+        world.style.color = fontColor;
+
+        const backColor = document.getElementById('backColor').value;
+        world.style.backgroundColor = backColor;
+
+      	//justifyContent는 가로 정렬을 뜻해요
+		//alignItems는 세로 정렬을 뜻해요
+        const garo = document.querySelector('input[name="garo"]:checked').value; // 수정: querySelector로 변경
+        world.style.justifyContent = garo;
+
+        const sero = document.querySelector('input[name="sero"]:checked').value; // 수정: querySelector로 변경
+        world.style.alignItems = sero;
+
+        const lastText = document.getElementById('lastText').value;
+        world.innerText = lastText; // 수정: outputText가 아닌 lastText로 변경
+    }
+
+	</script>
+
+</body>
+</html>

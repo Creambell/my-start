@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link href = "css/bozo.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<h1>JDBC에 대해 알아보기</h1>
+	<h3>- 1개 이상의 병합이 들어간 표 사용 √</h3>
+	<h3>- 3개 이상의 멀티미디어 사용 √</h3>
+	<h3>- 7개 이상의 색상 사용 √</h3>
+	<h3>- 2개 이상의 폰트 사용(기본 폰트 포함) √</h3>
+	<h3>- 2개 이상의 하이퍼링크 사용(내.외부 상관없음) √</h3>
+	<h3>- 3종류 이상의 사용자 입력 요소 사용 √</h3>
+	
+	<small><u>본 문서는 testJDBC3를 기준으로 제작되었습니다.</u></small>
+	
+	<ul id = "firstcolor">
+		<li>목차</li>
+			<ul>
+				<li><p id="ff1">run과 view</p></li>
+					<ol>
+						<a href="run.html">1. RUN은 왜 쓰이나요? </a> <br/>
+						<a href="View.html">2. View는 왜 쓰이나요?</a>
+					</ol>
+				
+				<li><p id="ff2">controller은 무엇??</p>
+					<ol>
+						<a href="Controller.html">1. Controller는 왜 쓰이나요?</a>
+					</ol>
+				</li>
+				
+				<li><p id="ff3">model은 무슨 역할일까??</p></li>
+					<ol>
+						<a href="DAO.html">1. DAO의 역할</a><br/>
+						<a href="Service.html">2. Service의 역할</a><br/>
+						<a href="VO.html">3. VO의 역할</a><br/><br/>
+					</ol>
+					
+				<li>JDBCTemplate를 쓰면 뭐가 좋지??</li><br/>
+					<ol>
+						<a href="JDBCTemplate.html">1. JDBCTemplate의 역할</a>
+					</ol>
+			</ul>
+	</ul>
+
+<h3 id = "secondcolor">참고하면 좋은 자료</h3>
+<a href="image.html" id = "ima">출력 이미지 창 참고-----사진 자료</a>
+<table border="1" id = "tablecolor">
+	<caption>
+		<strong id = "tableNamecolor">참고 사이트</strong>
+	</caption>
+	<tbody>
+		<tr>
+			<th>코딩언어</th>
+			<th width=300px>홈페이지</th>
+		</tr>
+	
+		<tr>
+			<td><p id="codingTwo"><mark>JAVA</mark></p></td>
+			<td><a href = "https://docs.oracle.com/en/java/javase/17/docs/api/index.html">
+			https://docs.oracle.com/en/java/javase/17/docs/api/index.html</a></td>
+		</tr>
+		
+		<tr>
+			<td rowspan="2"><p id="codingTwo">각종 모음집 + HTML 컬러</p></td>
+			<td><p id="codingTwo"><a href = "https://www.w3schools.com/">https://www.w3schools.com/</a></p></td>
+		</tr>
+		
+		<tr>
+			<td><p id="codingTwo"><a href = "http://www.colorpicker.com">http://www.colorpicker.com</a></p></td>
+		</tr>
+	</tbody>
+</table>
+
+<h3 id="page3">이 문서에 참고할 오라클 테이블</h3>
+	<table border="1" id = "tablecolor">
+		<caption>
+			<strong id = "tableNamecolor">BOARD</strong>
+		</caption>
+		<tbody>
+			<tr>
+				<td>COLUMN_NAME</td>
+				<td>DATA_TYPE</td>
+				<td>NULLABLE</td>
+				<td>DATA_DEFAULT</td>
+				<td>COLUMN_ID</td>
+				<td>COMMENTS</td>
+			</tr>
+	
+			<tr>
+				<td>BNO</td>
+				<td>NUMBER</td>
+				<td id="board" rowspan="3">No</td>
+				<td id="board" rowspan="3">(null)</td>
+				<td id="cid">1</td>
+				<td id="board" rowspan="6">(null)</td>
+			</tr>
+			
+			<tr>
+				<td>TITLE</td>
+				<td>VARCHAR2(50 BYTE)</td>
+				<td id="cid">2</td>
+			</tr>
+			
+			<tr>
+				<td>CONTENT</td>
+				<td>VARCHAR2(400 BYTE)</td>
+				<td id="cid">3</td>
+			</tr>
+			
+			<tr>
+				<td>CREATE_DATE</td>
+				<td>DATE</td>
+				<td id="board" rowspan="3">Yes</td>
+				<td id="board">SYSDATE</td>
+				<td id="cid">4</td>
+			</tr>
+			
+			<tr>
+				<td>WRITER</td>
+				<td>VARCHAR2(20 BYTE)</td>
+				<td id="board">(null)</td>
+				<td id="cid">5</td>
+			</tr>
+			
+			<tr>
+				<td>DELETE_YN</td>
+				<td>CHAR(2 BYTE)</td>
+				<td id="board">'N'</td>
+				<td id="cid">6</td>
+			</tr>
+		</tbody>
+	</table>
+	
+	<br/>
+	<br/>
+	<br/>
+	
+	<table border="1" id = "tablecolor">
+		<caption>
+			<strong id = "tableNamecolor">MEMBER</strong>
+		</caption>
+		<tr>
+			<td>COLUMN_NAME</td>
+			<td>DATE_TYPE</td>
+			<td>NULLABLE</td>
+			<td>DATA_DEFAULT</td>
+			<td>COLUMN_ID</td>
+			<td>COMMENTS</td>
+		</tr>
+		
+		<tr>
+			<td>MEMBER_ID</td>
+			<td rowspan="3">VARCHAR2 (30 BYTE)</td>
+			<td id="member" rowspan="3">No</td>
+			<td id="member" rowspan="8">(null)</td>
+			<td id="memberNo">1</td>
+			<td id="member" rowspan="9">(null)</td>
+		</tr>
+		
+		<tr>
+			<td>MEMBER_PWD</td>
+			<td id="memberNo">2</td>
+		</tr>
+		
+		<tr>
+			<td>MEMBER_NAME</td>
+			<td id="memberNo">3</td>
+		</tr>
+		
+		<tr>
+			<td>GENDER</td>
+			<td>CHAR (1 BYTE)</td>
+			<td id="member" rowspan="6">Yes</td>
+			<td id="memberNo">4</td>
+		</tr>
+		
+		<tr>
+			<td>EAMIL</td>
+			<td>VARCHAR2 (50 BYTE)</td>
+			<td id="memberNo">5</td>
+		</tr>
+		
+		<tr>
+			<td>PHONE</td>
+			<td>VARCHAR2 (30 BYTE)</td>
+			<td id="memberNo">6</td>
+		</tr>
+		
+		<tr>
+			<td>ADDRESS</td>
+			<td>VARCHAR2 (100 BYTE)</td>
+			<td id="memberNo">7</td>
+		</tr>
+		
+		<tr>
+			<td>AGE</td>
+			<td>NUMBER</td>
+			<td id="memberNo">8</td>
+		</tr>
+		
+		<tr>
+			<td>ENROLL_DATE</td>
+			<td>DATE</td>
+			<td>SYSDATE</td>
+			<td id="memberNo">9</td>
+		</tr>
+	</table>
+
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+<br/>
+</body>
+</html>

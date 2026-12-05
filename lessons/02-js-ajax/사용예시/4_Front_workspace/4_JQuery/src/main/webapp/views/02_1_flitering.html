@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="../js/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+	<h1>객체 탐색</h1>
+	<h2>필터링 메소드</h2>
+	<h4 class="test">test-a</h4>
+	<h4 class="test">test-b</h4>
+	<h4 class="test">test-c</h4>
+	<h4 class="test">test-d</h4>
+	<h4> test-e</h4>
+	<h4 class="test">test-f</h4>
+	<script>
+		$(() =>{
+			//$('h4:even').css({'background':'black','color':'white'});
+			$('h4').filter(':even').css({'background':'black','color':'white'});
+			
+			$('h4').first().css('font-size','30px');
+			
+			// value값이 없어서 inner~~를 사용하면 내용변경가능
+			// 헌제 자바스크립트가 아니라 쿼리라서 text는 innerText와 같은 역할을한다.
+			// innerHtml 은 html로 하면된다. 여기서도 변경과 조회도 다 가능하다.
+			$('h4').last().text('test-f를 변경');
+			$('h4').last().text($('h4').last().text() + " : 마지막 요소");
+			
+			$('h4').eq(3).text($('h4').eq(3).text() + " : eq메소드로 필터링")
+			
+			$('h4').not('.test').css({'background':'yellow','color':'black'});
+		
+			
+			
+			
+			
+			
+			
+			
+		
+		
+		})
+	</script>
+	
+	
+	
+	
+	
+</body>
+</html>

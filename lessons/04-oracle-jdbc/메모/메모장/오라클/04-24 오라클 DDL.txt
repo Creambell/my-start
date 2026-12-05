@@ -1,0 +1,106 @@
+▶ DDL(Data Definition Language)
+데이터 정의 언어로 객체(OBJECT)를 만들고(CREATE), 수정하고(ALTER),
+삭제(DROP)하는 구문을 말함
+
+DDL은 객체를 만들고 수정하고 삭제하는 언어입니다. 테이블만 한정된것이 아니예요.
+DML이 데이터를 삭제,수정,구분
+
+CREATE USER TABLE... 여러가지가 들어갑니다.
+CREATE TABLE 테이블명(컬럼명 자료형(크기),
+CREATE TABLE MEMBER(
+MEMBER_ID VARCHAR2(20)
+
+▶ 제약 조건(CONSTRAINTS) *****
+테이블 작성 시 각 컬럼에 기록될 데이터에 대해
+제약 조건을 설정할 수 있는데 이는 데이터 무결성 보장을 주 목적으로 함
+데이터 무결성 - 데이터의 정확성/일관성/유효성을 유지, 오류가 나지않게 확인
+입력데이터에 문제가 없는지, 데이터 수정/삭제 가능 여부 검사
+
+제약 조건 설명
+NOT NULL 	/ 데이터에 NULL을 허용하지 않음
+UNIQUE 		/ 중복된 값을 허용하지 않음 -- 유일값입니다
+PRIMARY KEY 	/ NULL과 중복 값을 허용하지 않음 (컬럼의 고유 식별자로 사용하기 위해)
+	예시 : 아이디/EMP_ID	NOT NULL+UNIQUE라고 볼수있다.
+	각각의 행들을 구별해야하기떄문에 고유 식별 즉 존재해줘야 하는 유일한 컬럼이 필요하다.
+FOREIGN KEY 	/ 참조되는 테이블의 컬럼의 값이 존재하면 허용 / 제약 조건
+	관계를 지정해줄떄 사용, 참조하는 테이블의 값,데이터만만 사용가능해요.
+CHECK 		/ 저장 가능한 데이터 값의 범위나 조건을 지정하여 설정한 값만 허용
+	저장하고싶은 값,등을 만드는것 
+
+고정과 가변/남는공간 있느냐,유지를 하느냐의 차이
+
+COMMIT, ROLLBACK 은 데이터베이스를 확정시키는 것이여서.
+DML 데이터베이스가 확정났을떄 커밋 돌리는건 롤백이고 데이터를 바꾸는건 DML이다
+딜리트 인서트 업데이트 / 커밋과 롤백은 상태변경된 데이터를 확정시킬지 돌릴지 물어보는것이다.
+
+
+
+
+
+
+
+
+-- 기본틀
+
+CREATE TABLE USER_NOCONST(
+    USER_NO NUMBER,
+    USER_ID VARCHAR2(20),
+    USER_PWD VARCHAR2(30),
+    USER_NAME VARCHAR2(30),
+    GENDER VARCHAR2(10),
+    PHONE VARCHAR2(30),
+    EMAIL VARCHAR2 (50)
+);
+INSERT INTO USER_NOCONST
+VALUES(1,'USER01','PASS01','강건강','남','010-0000-0000','example@example.invalid');
+
+CREATE TABLE USER_GRADE(
+GRADE_CODE NUMBER PRIMARY KEY,
+GRADE_NAME VARCHAR2(30) NOT NULL
+);
+INSERT INTO USER_GRADE VALUES(10,'일반회원');
+INSERT INTO USER_GRADE VALUES(20,'우수회원');
+INSERT INTO USER_GRADE VALUES(30,'특별회원');
+
+CREATE TABLE USER_FOREIGNKEY(
+    USER_NO NUMBER PRIMARY KEY,
+    USER_ID VARCHAR2(20) UNIQUE,
+    USER_PWD VARCHAR2(30) NOT NULL,
+    USER_NAME VARCHAR2(30),
+    GENDER VARCHAR2(10),
+    PHONE VARCHAR2(30),
+    EMAIL VARCHAR2 (50),
+    GRADE_CODE NUMBER CONSTRAINT FK_UF_GC REFERENCES USER_GRADE(GRADE_CODE) 
+
+);
+
+INSERT INTO USER_FOREIGNKEY
+VALUES(1,'USER01','PASS01','강건강','남','010-0000-0000','example@example.invalid',10);
+INSERT INTO USER_FOREIGNKEY
+VALUES(2,'USER02','PASS02','남나눔','남','010-0000-0000','example@example.invalid',10);
+INSERT INTO USER_FOREIGNKEY
+VALUES(3,'USER03','PASS03','도대담','남','010-0000-0000','example@example.invalid',30);
+INSERT INTO USER_FOREIGNKEY
+VALUES(4,'USER04','PASS04','류라라','여','010-0000-0000','example@example.invalid',NULL);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

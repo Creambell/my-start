@@ -1,0 +1,19 @@
+BoardServiceImpl에 mapper를 불러오는과정중 @Autowired가 빠져있다.
+
+컨트롤러에서 public class BoardController에 @Controller가 빠져있어서 컨트롤러의 역할을 하지못한다.
+
+타임리프 설정에 spring.thymeleaf.prefix=classpath:templates/로 되어있는데
+templates 앞에 resouces/ 가 없어서 경로를 찾아갈 수 없다.
+
+맵퍼에 namespace="BoardMapper"로 되어있는데 이 경로는 맞지않습니다.
+namespace="com.kh.test.board.model.dao.BoardMapper.java"
+
+
+
+
+
+
+
+
+
+

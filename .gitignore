@@ -1,0 +1,9 @@
+.env
+.env.*
+*.local
+application-local.*
+/.idea/
+**/.gradle/
+**/build/
+**/target/
+**/node_modules/

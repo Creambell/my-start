@@ -1,0 +1,142 @@
+@Override에서 post방식으로 받아왔기때문에
+오류화면의 명시된것 처럼 get방식으로 다시 변경
+protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException { ...
+
++
+req.getRequestDispatcher("/WEB-INF/views/result.jsp"); 후에는
+데이터를 보내는 forward(req,resp)를 같이 써줘야한다.
++
+@Override에서 doGet이나 doPost를 받아오면 가장 먼저
+req.setCharacterEncoding(UTF-8)을 써줘야한다.
+req.setCharacterEncoding
+req.setAttribute("",value);
+taglib prefix="c" uri:https://java.sun.com/
+
+결과화면에서 GET은... 이기때문에 get방식입니다.
+index.html에서 get를 보내주는 코드가 없다
+<a href="selectAll" method ="get">추가
+
+result.jsp에
+forEach는 배열을 보기위한 함수여서 사용할필요가없다.
+
+원인   
+​오류화면에서는 HTTP GET방식의 오류가 떴는데
+[SelectController.java]에서는​
+@Override에서 보면 post방식으로 받아 들여왔다.
+post방식이 아닌 get방식으로 바꿔줘야한다.
+
+@Override에서 req.getRequestDispatcher("/WEB-INF/views/result.jsp"); 후에 데이터를 보내줄
+forward(req,resp)가 없다.
+
+index.html에서는
+<a href="selectAll">로 하이퍼링크를 따줬지만 컨트롤러로 보내줄 get이나 post가 없어서 추가해줘야한다.
+오류화면에서 get방식인걸 인지하였기에 method="get" 을 추가해줘야한다.
+
+조치내용   
+[SelectController.java]​
+
+@Override
+
+protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException { ...
+변경
+
+req.setCharacterEncoding(UTF-8); try 위에추가
+
+req.getRequestDispatcher("/WEB-INF/views/result.jsp").forward(req,resp); 변경
+
+index.html
+<a href="selectAll" method = "get"> 변경
+
+result.jsp
+<c:for var="member" items="${memberList}"> 변경
+
+
+
+
+
+index.jsp에서는
+form action="searchId"이지만 
+
+[SearchIdServlet.java]
+@WebServlet("/Id")에서 @WebServlet안의 이름이 다르면 안된다.
+
+req.getRequestDispatcher("WEB-INF/views/result.jsp");에서
+데이터를 보내줄 forward가 빠졌다. forward(req,resp);
+
+UserDAO.java에서
+searchId(SqlSession session, String id)를 담고있는데
+User result = session.selectOne("userMapper.searchId");에서는 id를 빼먹었다.
+여기서 id를 안넘겨주면 user-mapper.xml에 id가 안넘어가 사용하지 못한다.
+
+public User searchId(SqlSession session, String id) {
+User result = session.selectOne("userMapper.searchId");
+
+user-mapper.xml에서 쿼리문에
+where id=${id}는 틀린표현이다 id=#{id}
+
+
+원인   
+index.jsp에서
+<form action="searchId"를 줬는데'
+[SearchIdServlet.java]에서
+@WebServlet("/Id")의 Id가 들어가있다. /searchId를 써줘야 이어질수있다.
+
+SearchIdServlet.java​에서 @Override안에
+req.getRequestDispatcher("WEB-INF/views/result.jsp"); 뒤에 forward(req,resp);가 빠져있다.
+forward가 없으면 데이터를 건내주지 못한다.
+
+UserDAO.java에서
+public User searchId(SqlSession session, String id) 에서 session과 id를 담고있는데
+막상 User result = session.selectOne("userMapper.searchId");에서는 id를 빼먹었다.
+id를 담지않고 result를 반환하면 user-mapper.xml에서 id를 사용하지 못한다.
+
+user-mapper.xml에서는
+셀렉쿼리문에 where=id=${id}라고 되어있는데 이는 el문 방식이다.
+
+조치내용   
+SearchIdServlet.java
+@WebServlet("/searchId") 변경
+
+req.getRequestDispatcher("WEB-INF/views/result.jsp").forward(req,resp); 변경
+
+UserDAO.java
+User result = session.selectOne("userMapper.searchId",id); 변경
+
+user-mapper.xml
+where id=#{id} 변경
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="../js/jquery-3.7.1.min.js"></script>
+<style>
+	.wrap, .wrap *{
+		border: 1px solid lightgray; display: block;
+		padding: 5px; margin: 15px;
+	}
+</style>
+</head>
+<body>
+	<h1>객체 탐색</h1>
+	<h2>탐색 메소드</h2>
+	<h3>Sideways 메소드</h3>
+	<div class = "wrap">div(parent)
+		<p>p</p>
+		<span>span</span>
+		<h4>h4</h4>
+		<h5>h5</h5>
+		<p>p</p>
+	</div>
+	<script>
+		$(() =>{
+			const h4 =document.getElementsByTagName('h4')[0];
+			
+			
+			//siblings --> 나와 같은 레벨들을 전부 선택 인자에 태그를 가져오면 그 태그만 적용가능
+			// next는 나의 다음 요소 nextAll은 내 다음 모든 요소들 Until은 ~까지입니당.
+			// prev는 그 전꺼 prevAll은 내 전 모든 요소 포함
+//			$('h4').siblings().css({'color':'red','border':'2px solid red'});
+//			$('h4').siblings('p').css({'color':'orange','border':'2px solid orange'});
+			
+//			$('h4').next().css({'color':'blue','border':'2px solid blue'});
+			const next = h4.nextElementSibling;
+			//console.log(next);
+			next.style.border = '2px solid blue';
+			next.style.color = 'blue';
+//			$('h4').nextAll().css('font-size','30px');
+//			$('h4').nextUntil('p').css('border','dashed');
+//			$('h4').prev().css({'background':'red','color':'white'});
+			const prev = h4.previousElementSibling;
+			//console.log(prev);
+			prev.style.background = 'green';
+			prev.style.color = 'white';
+//			$('h4').prevAll().css({'background':'beige', 'color':'green'});
+//			$('h4').prevUntil('p').css('border','double');
+			
+			
+		})
+		
+	</script>
+	
+	<h2>객체 탐색 테스트</h2>
+	<table border ="1">
+		<tr>
+			<th>이름</th>
+			<th>나이</th>
+			<th>취미</th>
+		</tr>
+		<tr>
+			<td>강건강</td>
+			<td>25</td>
+			<td>운동</td>
+		</tr>
+		<tr>
+			<td>남나눔</td>
+			<td>17</td>
+			<td>요리</td>
+		</tr>
+		<tr>
+			<td>도대담</td>
+			<td>30</td>
+			<td>등산</td>
+		</tr>
+	</table>
+	<label>선택한 게시물 : </label>
+	<label id = "selectName"></label> /
+	<label id = "selectAge"></label> /
+	<label id = "selectHobby"></label>
+	<script>
+		// jquery 버전
+		// javascript 버전
+		// 각 행을 클릭하면 선택한 게시물에 나올수있게하기 이름/나이/취미
+		// 예시 : 강겅강/24/운동
+	</script>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</body>
+</html>

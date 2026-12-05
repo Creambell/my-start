@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="UTF-8">
+<head>
+    <meta charset="UTF-8">
+    <title>UI 구현 포트폴리오</title>
+    <style>
+        #box {
+            width: 200px;
+            height: 400px;
+            font-size: 20px;
+            color: red;
+            background-color: yellow;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        너비: <input type="number" id="width" value="200"> px <br>
+        높이: <input type="number" id="height" value="400"> px <br>
+        글자크기: <input type="number" id="fontSize" value="20"> px <br>
+        굵기: 
+        <input type="radio" name="fontWeight" value="normal" checked> 보통
+        <input type="radio" name="fontWeight" value="bold"> 굵게 <br>
+        글자색: <input type="text" id="fontColor" value="red"> <br>
+        배경색: <input type="text" id="bgColor" value="yellow"> <br>
+        가로정렬:
+        <input type="radio" name="horizontalAlign" value="flex-start"> 왼쪽
+        <input type="radio" name="horizontalAlign" value="center" checked> 가운데
+        <input type="radio" name="horizontalAlign" value="flex-end"> 오른쪽 <br>
+        세로정렬:
+        <input type="radio" name="verticalAlign" value="flex-start"> 위
+        <input type="radio" name="verticalAlign" value="center" checked> 가운데
+        <input type="radio" name="verticalAlign" value="flex-end"> 아래 <br>
+        출력 문자열: <input type="text" id="outputText" value="Hello World"> <br>
+        <button onclick="applyChanges()">적용하기</button>
+    </div>
+    <div id="box">Hello World!</div>
+
+    <script>
+        function applyChanges() {
+            const box = document.getElementById('box');
+            
+            // 너비와 높이 적용
+            const width = document.getElementById('width').value;
+            box.style.width = `${width}px`;
+            
+            const height = document.getElementById('height').value;
+            box.style.height = `${height}px`;
+            
+            // 글자 크기 적용
+            const fontSize = document.getElementById('fontSize').value;
+            box.style.fontSize = `${fontSize}px`;
+            
+            // 글자 색상과 배경색 적용
+            const fontColor = document.getElementById('fontColor').value;
+            box.style.color = fontColor;
+            
+            const bgColor = document.getElementById('bgColor').value;
+            box.style.backgroundColor = bgColor;
+            
+            // 글자 굵기 적용
+            const fontWeight = document.querySelector('input[name="fontWeight"]:checked').value;
+            box.style.fontWeight = fontWeight;
+            
+            // 가로 정렬 적용
+            const horizontalAlign = document.querySelector('input[name="horizontalAlign"]:checked').value;
+            box.style.justifyContent = horizontalAlign;
+            
+            // 세로 정렬 적용
+            const verticalAlign = document.querySelector('input[name="verticalAlign"]:checked').value;
+            box.style.alignItems = verticalAlign;
+            
+            // 출력 문자열 적용
+            const outputText = document.getElementById('outputText').value;
+            box.innerText = outputText;
+        }
+    </script>
+</body>
+</html>

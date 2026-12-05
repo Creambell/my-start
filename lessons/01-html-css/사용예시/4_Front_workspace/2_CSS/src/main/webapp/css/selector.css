@@ -1,0 +1,56 @@
+@charset "UTF-8";
+/* 1_기초선택자빈칸에 4.속성 선택자 내에 name을 호출중 
+헤드 안에 링크태그를 사용합니다. ~=은 name1과 공백이 있으면 그것까지 포함하라는뜻
+|=은 name안중에 대쉬를 구분하고 잘랐을때 name1이 있으면 바꿔줌
+^= 은 name이 name1로 시작하면 적용합니다.
+class의 값이 class면
+클래스에서 v-c를 호환하고 있으면~ 적용*/
+div[name=name1]{background-color: orange;}
+div[name~=name1]{background-color: brown;}
+div[name|=name1]{background-color: skyblue;}
+div[name^=name1]{background-color: white;}
+div[class$=class]{background-color: coral;}
+div[class*=v-c]{background-color: blue;}
+
+#testDiv>h4{background-color: orangered;}
+#testDiv>ul>li{background-color: yellowgreen;}
+#testDiv li{Background-color: yellowgreen;}
+
+#div-test2+div{background-color: chocolate;}
+#div-test3~div{background-color: lightsalmon}
+
+#active-test,#hover-test{
+	color: white; width: 300px; height: 100px;
+	cursor: pointer;	
+}
+#active-test:active{background-color:gold; color:black;}
+#hover-test:hover{background-color:gold; color:black;}
+
+input[type=checkbox]:checked{width:20px; height:20px;}
+[REDACTED: local credential or account setting]
+
+option:enabled{backround-color: yellowgreen;}
+option:disabled{background-color: red; color: white;}
+
+#test1 p:first-child{background-color: red; color: white;}
+#test1 p:last-child{background-color: orange; color: white;}
+#test1 p:nth-child(2n){background-color: yellow;}
+
+#test2 p:first-of-type{background-color: red; color: white;}
+#test2 p:last-of-type{background-color: green; color:white;}
+#test2 p:nth-of-type(2n){background-color: yellow;}
+#test1 p:nth-last-child(4){background-color: blue;}
+
+#test3 p::first-letter{font-size: 100px;}
+#test3 p::first-line{background-color: beige;}
+#test3 p::after{content: "태그 뒤에 추가";}
+#test3 p::before{content: "태그 앞에 추가";}
+#test3 p::selection{background-color: purple; color:pink;}
+
+#test4 li:not(:nth-child(2n-1)){background-color: gray;}
+
+
+
+
+
+

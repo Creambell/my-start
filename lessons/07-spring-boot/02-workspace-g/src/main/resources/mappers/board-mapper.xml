@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.kh.spring.board.model.dao.BoardMapper">
+   <select id="getListCount" resultType="_int">
+      select count(*)
+      from board
+      where board_status = 'Y' and board_type = #{i}
+   </select>
+
+   <select id="selectBoardList" resultType="Board">
+      select *
+      from board
+         join member on(board_writer = id)
+      where board_status = 'Y'
+           and board_type = #{i}
+      order by board_id desc
+   </select>
+   
+      <insert id="insertBoard" useGeneratedKeys="true"> <!-- useGeneratedKeys : db에서 내부적으로 생성된 값(여기선 sequence)이 전달된 parameter에 필드값으로 다시 대입이 되는것을 말함 -->
+      <selectKey resultType="_int" keyProperty="boardId" order="BEFORE"> <!-- 자동"번호" 생성기이기 때문에 int --> <!-- 올리는걸 변수 boardId에 담아서 보냄 -->
+         select seq_bid.nextval from dual <!-- sequence 하나를 올린것 --> <!-- order="BEFORE" 메인쿼리가 실행되기 전에 SELECT키에 들어기 있는걸 실행(seq를 하나 올린후에 그 값을 boardId에 넣어서 보냄 -->
+      </selectKey>
+       <!-- 원래는 insert할떄 동시에 seq을 하나 올리는방식을 했지만 -->
+      insert into board
+      values(#{boardId}, #{boardTitle}, #{boardWriter}, #{boardContent}, default, sysdate, sysdate, default, #{boardType})
+      <!-- seq_bid.nextval -->
+   </insert>
+
+   <select id="selectBoard" resultType="Board">
+      select *
+      from board
+         join member on(board_writer = id) <!-- 닉네임을 가져오기 위해 join -->
+      where board_status = 'Y' and board_id = #{id}
+   </select>
+
+   <update id="updateCount"> 
+      update board
+      set board_count = board_count + 1
+      where board_id = #{id}   
+   </update>
+   
+   <update id="updateBoard"> 
+      update board
+      set board_title = #{boardTitle}, board_content = #{boardContent}, board_modify_date = sysdate, board_type = #{ boardType }
+      where board_id = #{boardId} 
+   </update>
+   
+   <update id="deleteBoard"> 
+      update board
+      set board_status = 'N'
+      where board_id = #{bId}
+   </update>
+   
+   <!-- 댓글 -->
+   
+   <select id="selectReply" resultType="Reply">
+      select *
+      from reply
+         join member on(reply_writer = id)
+      where ref_board_id = #{bId} and reply_status = 'Y'
+      order by reply_id desc
+   </select>
+
+   <insert id="insertReply">
+      insert into reply
+      values(seq_rid.nextval, #{replyContent}, #{refBoardId}, #{replyWriter}, sysdate, sysdate, default)
+   </insert>
+   
+   <update id="deleteReply">
+      update reply
+      set reply_status = 'N'
+      where reply_id = #{rId}
+   </update>
+   
+   <update id="updateReply">
+      update reply
+      set reply_content = #{replyContent}
+      where reply_id = #{replyId}
+   </update>
+   
+   
+   <!--  첨부파일 게시판 -->
+   <!-- 썸네일만 표시할기에 다 가져올 필요가 없음 -->
+   <select id="selectAttmBoardList" resultType="Attachment"> <!--  mybatis-confing에서 Attachment에 대한 typeAlias를 추가함으로써 주소를 안쒀줘도 됨. -->
+      select *
+      from attachment
+      where attm_status = 'Y' <!-- attm_level이 0이면 섬네일, 아니면 내용 -->
+      <if test="bId == null">
+         and attm_level = 0
+      </if>
+      <if test="bId != null">
+         and ref_board_id =${bId}
+      </if>
+      order by attm_id
+   </select>
+   
+   <insert id="insertAttm">
+      insert all <!-- inset all 할때는 seq를 nextval할떄 한번만 오르고 다음은 고정되기 때문에 오류! primary key제약조건에 걸리기 때문에 눈속임 할것임-->
+      <foreach collection="list" item="item" separator=" ">
+         into attachment values(new_aid, #{item.refBoardId}, #{item.originalName}, <!-- function을 호출함으로써 seq를 증가시킴 -->
+                            #{item.renameName}, #{item.attmPath}, #{item.attmLevel}, default)
+      </foreach>
+      select * from dual
+   </insert>
+   
+   <delete id="deleteAttm">
+      delete from attachment 
+      where rename_name in 
+      <foreach collection="list" item="item" open="(" close=")" separator="," >
+         #{item}
+      </foreach>
+   </delete>
+   
+   <update id="updateAttmLevel">
+      update attachment
+      set attm_level = 0
+      where attm_id = (select min(attm_id)
+                   from attachment
+                   where ref_board_id = #{ boardId })      
+   </update>
+   
+   <update id="statusNAttm">
+      update attachment
+      set attm_status = 'N'
+      where ref_board_id = ${bId}
+   </update>
+   
+   <select id="topList" resultType="Board">
+      select * 
+      from (select *
+            from board
+               join member on(id = board_Writer)
+            where board_status = 'Y'
+            order by board_count desc)
+      where rownum <![CDATA[<]]>= 5
+      
+   </select>
+
+</mapper>

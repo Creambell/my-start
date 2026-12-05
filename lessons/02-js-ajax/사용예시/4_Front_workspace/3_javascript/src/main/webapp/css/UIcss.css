@@ -1,0 +1,15 @@
+@charset "UTF-8";
+body{
+	background-color: white;
+}
+#main{background-color: red;}
+#box{
+		width:200px;
+		height:400px;
+		size:20;
+		color:yellow;
+	}
+
+
+
+

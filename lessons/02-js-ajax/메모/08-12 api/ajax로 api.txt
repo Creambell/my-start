@@ -1,0 +1,72 @@
+ajax로 바로 api의 url을 이동시켜 굳이 파일을 제작하지않고 진행
+
+// 공기 오염도 공공 api
+				// 요청 url 
+				// 서비스 키 cJYGlq4Bo70c2XMXbXPDMvbLabRS0d4ld6TXhp6v%2FTDrnu%2BqD6o9GWnFk035TE%2FEKubnqTvV8umcCIp3Pj5R0w%3D%3D
+				// success에서 전달받은 data를 콘솔에 찍어보기
+				const url = 'http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty'; /*URL*/
+				let queryParams = '?' + encodeURIComponent('serviceKey') + '='+'cJYGlq4Bo70c2XMXbXPDMvbLabRS0d4ld6TXhp6v%2FTDrnu%2BqD6o9GWnFk035TE%2FEKubnqTvV8umcCIp3Pj5R0w%3D%3D'; /*Service Key*/
+				queryParams += '&' + encodeURIComponent('returnType') + '=' + encodeURIComponent('json'); /**/
+				queryParams += '&' + encodeURIComponent('numOfRows') + '=' + encodeURIComponent('100'); /**/
+				queryParams += '&' + encodeURIComponent('pageNo') + '=' + encodeURIComponent('1'); /**/
+				queryParams += '&' + encodeURIComponent('sidoName') + '=' + encodeURIComponent('서울'); /**/
+				queryParams += '&' + encodeURIComponent('ver') + '=' + encodeURIComponent('1.0'); /**/
+					
+				
+				$.ajax({
+					url: url+queryParams,
+					success: data =>{
+						const objArr = data.response.body.items;
+						console.log(objArr);
+						for(const obj of objArr){
+							if(obj.stationName == '중구'){
+								myObj = obj;
+								break;
+							}
+						}
+						
+						let pm10 = '<svg xmlns = "http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi vbi-circle-fill" viewBox="0 0 16 16"><circle cx="8"cy="8"r="8"/></svg>';
+						let pm25 = '<svg xmlns = "http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi vbi-circle-fill" viewBox="0 0 16 16"><circle cx="8"cy="8"r="8"/></svg>';
+						
+						let state10, stat25;
+						switch(myObj.pm10Grade){
+						case "1":
+							pm10 = pm10.replace('currentColor','green');
+							state10 = '좋음';
+							break;
+						case "2":
+							pm10 = pm10.replace('currentColor','yellow');
+							state10 = '보통';
+							break;
+						case "3":
+							pm10 = pm10.replace('currentColor','red');
+							state10 = '나쁨';
+							break;
+						case "4":
+							pm10 = pm10.replace('currentColor','brown');
+							state10 = '매우나쁨';
+							break;
+						}
+						switch(myObj.pm25Grade){
+						case "1":
+							pm25 = pm25.replace('currentColor','green');
+							state25 = '좋음';
+							break;
+						case "2":
+							pm25 = pm25.replace('currentColor','yellow');
+							state25 = '보통';
+							break;
+						case "3":
+							pm25 = pm25.replace('currentColor','red');
+							state25 = '나쁨';
+							break;
+						case "4":
+							pm25 = pm25.replace('currentColor','brown');
+							state25 = '매우나쁨';
+							break;
+						}
+						
+						resultSpan.innerHTML += ' || 미세먼지 ' + state10 + " " + pm10 + "| 초미세먼지 " + state25 + " " + pm25;
+					},
+					error: data =>console.log(data)
+				});

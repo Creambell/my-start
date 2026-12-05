@@ -1,0 +1,38 @@
+컬럼 MEMBER_ID 프리마리 varchar
+MEMBER_PW 낫눌 varchar
+PHONE 낫눌 char11
+GENDER 체크 char1
+
+21행에 String sql="SELECT * ...은 String뒤에 sql을 써주면 SQLEXCEPTION오류와 
+문법이 맞지 않아 부적합한 열판정으로 오류가 납니다.
+
+22행이후에 ResultSet의 컬럼을 커넥션에서 가져오는 구문이 없습니다. 이는 컬럼을 가져오지못해서 결국 출력이 안됩니다.
+
+27행과 28행은 String 형식인데 DB의 데이터타입은 char이기때문에 가져왔을때 타입이 달라 오류가 납니다.
+
+28행은 rs.getString안에는 컬럼명을 써줘야하는데 테이블의 설명이름을 써줘서 받아오지 못합니다.
+
+35행에 catch이후에 finally와 close를 써주지않아 리소스 누수가 발생합니다.
+
+---------------------------------
+
+21행 String query = "SELECT * FROM...  = ? ";
+
+23행 rs = pstmt.executeQuery(); 추가
+
+27행 String phone = rs.getString("PHONE" +""); 
+
+28행 String gender = rs.getString("GENDER" +""); 
+
+35행 finally{ close(rs); close(pstmt); } 추가 
+
+
+
+
+
+
+
+
+
+
+

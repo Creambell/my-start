@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link href= "css/bozo.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<h2>JDBCTemplate는 왜 따로 떨어져있지?</h2>
+	<fieldset>
+	<legend>JDBCTemplate를 쓰는 이유를 알아봅시다.</legend>
+		<form>
+			<ol>
+				<li>
+					<label>DAO의 Oracle문, Statement,ResultSet,PreparedStatement,finally이후 cloe(???)</label><br/>
+				</li>
+				<li>
+					<label>커넥션을 이어줄때 필수문을 써줘야하는 사실을 아시나요?</label><br/>
+				</li>
+				<li>
+					<label>형식:Class.forName("oracle.jdbc.driver.OracleDriver");<br/>
+[REDACTED: local credential or account setting]
+				conn.setAutoCommit(false); </label><br/>
+				</li>
+				<li>
+					<label>이 작업들을 번거롭게 여러번 쓰지않기 위해서 템플릿에 담아 쓴답니다.</label>
+				</li>
+			</ol>
+		</form>
+	</fieldset>
+
+
+<p id= "incoding">
+public class JDBCTemplate {
+	private static Connection conn = null;
+	
+	private JDBCTemplate() {}
+	
+	public static Connection getConnection() {
+		if( conn == null) {
+			try {
+				Class.forName("oracle.jdbc.driver.OracleDriver");
+[REDACTED: local credential or account setting]
+				conn.setAutoCommit(false);
+			} catch (ClassNotFoundException e) {
+				e.printStackTrace();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		}return conn;
+	}
+	public static void commit(Connection conn) {
+		try {
+			if(conn != null && !conn.isClosed()) {
+				conn.commit();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	public static void rollback(Connection conn) {
+		try {
+			if( conn != null && !conn.isClosed()) {
+				conn.rollback();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	public static void close(Connection conn) {
+		try {
+			if( conn != null && !conn.isClosed()) {
+				conn.close();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	public static void close(Statement stmt) {
+		try {
+			if(stmt != null && !stmt.isClosed()) {
+				stmt.close();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	public static void close(ResultSet rset) {
+		try {
+			if(rset != null && !rset.isClosed()) {
+				rset.close();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+	
+	
+}
+
+</p>
+</body>
+</html>

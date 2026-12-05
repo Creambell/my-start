@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link href= "css/bozo.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<h2>DAO는 무엇일까?</h2>
+	<fieldset>
+	<legend>DAO는 말이죠...</legend>
+		<form>
+			<label>Service와 DB(데이터베이스)를 연결하는 역할을 합니다.
+					연결만 할까요?</label><br/>
+			<label>DB와 연결한다면 DB에 맞는 구문을 써주기도 해야겠죠?</label><br/>
+			<label>한번 살펴보세요! String query="SELECT * FROM..."</label><br/>
+			<label>지금 쓰는 DB는 oracle인데요, 셀렉문의 ResultSet과 DML을 공부하는쪽이 도움되요!.</label><br/>
+			<label>혹여 셀렉문에 익숙하다면 DML문도 공부해보세요! DML문은 Service에 다른 조치를 해줘야한답니다.</label><br/>
+			<label>
+			Statement와 
+			PreparedStatement의 차이를 아셔야해요.</label><br/>
+			<label>rset.setXXX와 rset.getXXX의 차이점 또한 아셔야해요.</label><br/>
+			<label>close(???);는 왜 쓸까요?? try~catch~finally는 왜 항상 들어갈까요??</label><br/>
+			<label>클래스마다 반환값이 다른이유는 뭘까요??</label><br/>
+			<label>그것에 대해 좀 더 알아볼까요?<a href="DAO.html">이후 추가예정</a></label><br/>
+			<a href="Service.html.">DML에 따른 Service의 다른 조치 보러가기!</a>
+		</form>
+	</fieldset>
+
+
+<p id= "incoding">
+public class BoardDAO {
+
+	public ArrayList&lt;Board&gt; selectAll(Connection conn) {
+		String query="select * from board where delete_yn = 'N'";
+		ArrayList&lt;Board&gt; list = new ArrayList&lt;Board&gt;();
+		Statement stmt = null;
+		ResultSet rset = null;
+		try {
+			stmt = conn.createStatement();
+			rset = stmt.executeQuery(query);
+			while(rset.next()) { // 한번 더 확인
+				Board b = new Board(rset.getInt("bNo"),
+									rset.getString("title"),
+									rset.getString("content"),
+									rset.getDate("create_date"),
+									rset.getString("writer"));
+				list.add(b);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			close(rset);
+			close(stmt);
+		}
+		return list;
+	}
+
+	public int insertBoard(Connection conn, Board b) {
+		String query ="insert into board values(seq_board.nextval,?,?,sysdate,?,'N')";
+		PreparedStatement pstmt = null;
+		int result = 0;
+		
+		try {
+			pstmt = conn.prepareStatement(query);
+			pstmt.setString(1, b.getTitle());
+			pstmt.setString(2, b.getContent());
+			pstmt.setString(3, b.getWriter());
+			result = pstmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			close(pstmt);
+		}
+		return result;
+	}
+
+	public Board selectOne(Connection conn, int bNo) {
+		// 05-10 JDBC3
+		String query = "select * from board where bNo = ? and delete_yn = 'N'";
+		PreparedStatement pstmt = null;
+		ResultSet rset = null;
+		Board b = null;
+		
+		try {
+			pstmt = conn.prepareStatement(query);
+			pstmt.setInt(1, bNo);
+			rset = pstmt.executeQuery();
+			if(rset.next()) {
+				b = new Board(
+			rset.getInt("bNo"),
+			rset.getString("title"),
+			rset.getString("content"),
+			rset.getDate("create_date"),
+			rset.getString("writer"));
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			close(rset);
+			close(pstmt);
+		}
+		return b;
+	}
+
+	public int updateBoard(Connection conn, int bNo, String column, String update) {
+		String query = "update board set "+ column + "=? where bNo = ?";
+		PreparedStatement pstmt = null;
+		int result = 0;
+		try {
+			pstmt = conn.prepareStatement(query);
+			pstmt.setString(1, update);
+			pstmt.setInt(2, bNo);
+			result = pstmt.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			close(pstmt);
+		}
+		return result;
+	}
+
+	public int deleteBoard(Connection conn, int bNo) {
+		String query = "update board set delete_yn = 'Y' where bNo = " + bNo;
+		Statement stmt = null;
+		int result = 0;
+		
+		try {
+			stmt = conn.createStatement();
+			result = stmt.executeUpdate(query);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			close(stmt);
+		}
+		return result;
+	}
+}
+=====================멤버 DAO==============================
+public class MemberDAO {
+
+	public Member login(Connection conn, Member mem) {
+		PreparedStatement pstmt = null;
+		ResultSet rset = null;
+		Member m = null;
+		
+		
+		String query = "select * from Member where member_id =? and member_PWD = ?";
+		try {
+			pstmt = conn.prepareStatement(query);
+			pstmt.setString(1, mem.getMemberId());
+			pstmt.setString(2, mem.getMemberPwd());
+			rset = pstmt.executeQuery();
+			if(rset.next()) {
+				m = new Member(rset.getString("member_id"),
+							   rset.getString("member_pwd"),
+							   rset.getString("member_name"),
+							   rset.getString("gender").charAt(0),
+							   rset.getString("email"),
+							   rset.getString("phone"),
+							   rset.getInt("age"),
+							   rset.getString("address"),
+							   rset.getDate("enroll_date"));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			close(rset);
+			close(pstmt);
+		}
+		return m;
+	}
+}
+
+
+
+</p>
+</body>
+</html>

@@ -1,0 +1,120 @@
+컨트롤러에서 PostMapping으로 selectUser를 이어줬는데
+정작 index.html에서는 Post로 보내는 방식이 없어서 틀립니다.
+
+
+
+서비스Impl에 @Autowired가 빠져있어서 받아오지못합니다.​
+
+답안첨삭	컨트롤러에서 PostMapping으로 selectUser를 이어줬는데
+정작 index.html에서는 Post로 보내는 방식이 없어서 틀립니다.
+
+
+
+서비스Impl에 @Autowired가 빠져있어서 받아오지못합니다.
+
+
+
+​- application.properties에서 별칭 설정할 때 패키지까지만 써야하는데 클래스명까지 경로를 설정해주었음
+
+- select쿼리문을 User객체로 받아주는데 resultSet컬럼명과 User의 setter명이 달라 매핑되지 않음
+
+모범답안	
+1. application.properties에서 mybatis 별칭 지정 시 패키지까지 하지 않고 클래스까지 경로 지정
+
+2. UserController에서 index에서 보낸 방식과는 다르게 Post방식으로 요청을 받음
+
+3. UserServiceImpl에서 UserMapper에 대한 의존성 주입 누락
+
+4. user-mapper에서 result set의 컬럼명과 User클래스의 setter가 일치하지 않는데 <select>태그에서 resultType으로 받아옴
+
+수강생 답
+(조치내용)	컨트롤러에 PostMapping->GetMapping 변경
+
+
+서비스Impl에 private UserMapper mapper;위에 @Autowired 추가
+
+답안첨삭	컨트롤러에 PostMapping->GetMapping 변경
+
+
+서비스Impl에 private UserMapper mapper;위에 @Autowired 추가
+
+
+
+- application.properties에서 별칭 설정 경로를 패키지까지만으로 변경
+
+mybatis.type-aliases-package=com.kh.test.user.model.vo
+
+- resultSet이 User에 매핑되도록 설정
+
+1) user-mapper.xml에 resultMap 추가 및 select태그에 resultType대신 resultMap으로 변경
+
+<resultMap id=”userResultSet” type=”User”>
+
+     <id property=”userNo” column=”user_no”/>
+
+     <result property=”userId” column=”user_id”/>
+
+     <result property=”userName" column=”user_name”/>
+
+     <result property=”userAge” column=”user_age”/>
+
+</resultMap>
+
+<select id=”selectUser” resultMap=”userResultSet”>
+
+     Select * from tb_user where user_id = #{userId}
+
+</select>
+
+2) application.properties에 설정 추가
+
+mybatis.configuration.map-underscore-to-camel-case=true
+
+모범답안	
+1. application.properties에서 mybatis 별칭 지정에 경로를 패키지까지만 지정
+
+mybatis.type-aliases-package=com.kh.test.user.model.vo
+
+2. 요청 방식 변경
+
+2-1. UserController의 selectUser메소드에서 요청방식 변경
+
+@GetMapping("selectUser")
+
+2-2. index에서 form태그에 post 추가
+
+<form action="selectUser" method="post">
+
+3. UserServiceImple에서 필드 mapper에 의존성 주입을 위한 어노테이션 추가
+
+@Autowired
+
+private UserMapper mapper;
+
+4. 조회된 result set의 컬럼과 User클래스의 setter와 일치시켜줌
+
+4-1. application.properties에서 설정 추가
+
+mybatis.configuration.map-underscore-to-camel-case=true
+
+4-2. user-mapper.xml에서 <select>에 resultType 대신 resultMap으로 쓰고 <resultMap> 추가
+
+<resultMap type="User" id="user_rm">
+
+<id property="userNo" column="USER_NO"/>
+
+<result property="userId" column="USER_ID"/>
+
+<result property="userName" column="USER_NAME"/>
+
+<result property="userAge" column="USER_AGE"/>
+
+</resultMap>
+
+<select id="selectUser" resultMap="user_rm">
+
+SELECT * FROM TB_USER
+
+WHERE USER_ID = #{userId}
+
+</select>

@@ -1,0 +1,48 @@
+web.xml에 서블릿매핑등 먼저 체크해준다. *.bo한쪽 게시판관련 확인
+
+board-context.xml제작
+
+인터페이스간의 상속이 이루어질때는 인터페이스에서 extends사용가능 
+인터페이스는 추상메소드밖에없기때문에 ->다형성 ppt
+인터페이스나 추상메소드는 직접적인 객체생성을 할 수가 없어서
+@Service는 객체를 만들어주는 애이기때문에 구별해야합니다.
+BoardService는 BoardServiceImpl에 했습니다. 스프링확인
+implements로 가져와서 참조타입으로 사용이 가능합니다.
+
+@RequestParam(value="page", required=false
+인데 page가 무엇인지모르거나 들어왔을때 확인하기위해서
+required=false로 무조건 필요한것이 아니라 명칭해준다.
+그럼 들어왔을때 없을수도 있기때문에
+value="page"로 위치를 지정해준다.
+-> 이걸 짧게한거 @RequestParam(value="page", defaultValue="1"
+
+bean -> @Compotant
+service -> @Service
+DAO - > @Repository
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link href= "css/bozo.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+<h2>Controller? 중요한건가?</h2>
+	<fieldset>
+	<legend>컨트롤러에 대해서</legend>
+		<form>
+			<ul>
+				<li>
+					<label>컨트롤러는 View와 Service를 이어주는 역할을 해요!!</label><br/>
+				</li>
+				<li>
+					<label>View와 Service에서 받아온 변수들을 하나로 합쳐서 출력
+					하는 역할을 해준답니다.</label><br/>
+				</li>
+				<li>
+					<label>예시로 insertBoard의 컨트롤러는 view와 service에서 받아온 값을
+					result에 넣고 result를 사용해 작동될지 안될지를 판별해줄수있지요.</label>
+				</li>
+			</ul>
+		</form>
+	</fieldset>
+
+
+
+<p id= "incoding">
+public class BoardController {
+	private View view = new View();
+	private BoardService bService = new BoardService();
+	
+	public void selectAll() {
+		ArrayList&lt;Board&gt; list = bService.selectAll();
+		
+		if(!list.isEmpty()) {
+			view.selectAll(list);
+		} else {
+			view.displayError("조회 결과가 없습니다.");
+		}
+		
+	}
+
+	public void insertBoard() {
+		Board b = view.insertBoard();
+		int result = bService.insertBoard(b);
+		
+		if(result > 0) {
+			view.displaySuccess(result + "개의 게시글이 등록되었습니다.");
+		}else {
+			view.displayError("게시글 등록 과정 중 오류 발생");
+		}
+		
+	}
+
+	public void selectOne() {
+		int bNo = view.inputBNo();
+		
+		Board b = bService.selectOne(bNo);
+		if( b != null) {
+			view.selectOne(b);
+		}else {
+			view.displayError("해당 글이 존재하지않습니다.");
+		}
+	}
+
+	public void updateBoard() {
+		int bNo = view.inputBNo();
+		
+		Board b = bService.selectOne(bNo);
+		if(b == null) {
+			View.displayError("해당 번호의 글이 존재하지 않습니다.");
+		}else {
+			String memberId = view.getMemberId();
+			if(memberId.equals(b.getWriter())) {
+				int sel = view.updateMenu();
+				
+				String column = null;
+				String update = null;
+				switch(sel) {
+				case 1: 
+					column = "title";
+					update = view.updateTitle();
+					break;
+				case 2:
+					column = "content";
+					update = view.updateContent();
+					break;
+				case 0: return;
+				}
+				
+				int result = bService.updateBoard(bNo,column,update);
+				if(result > 0) {
+					view.displaySuccess(result + "개의 게시글이 수정되었습니다.");
+				}else {
+					view.displayError("게시글 수정 과정 중 오류 발생");
+				}
+			}else {
+				view.displayError("해당 글을 수정할 권한이 없습니다.");
+			}
+		}
+	}
+
+	public void deleteBoard() {
+		int bNo = view.inputBNo();
+		
+		Board board = bService.selectOne(bNo);
+		if(board != null) {
+			String memberId = view.getMemberId();
+			if(board.getWriter().equals(memberId)) {
+				char yn =view.deleteBoard();
+				
+				if(yn == 'Y') {
+					int result = bService.deleteBoard(bNo);
+					if(result > 0) {
+						view.displaySuccess(result + " 개의 행이 삭제되었습니다.");
+					}else {
+						View.displayError("게시글 삭제 과정 중 오류 발생");
+					}
+				}else {
+					return;
+				}
+			}else {
+				View.displayError("해당 글을 삭제할 권한이 없습니다.");
+			}
+		}else {
+			View.displayError("해당 번호의 글이 존재하지않습니다.");
+		}
+	}
+	
+}
+========================멤버 컨트롤러=============================
+public class MemberController {
+	private View view = new View();
+	private MemberService mService = new MemberService();
+	
+	
+	public void login() {
+		Member mem = view.inputLogin();
+		Member m = mService.login(mem); // 로그인은 리턴이 *를 받아올수밖에없어요.
+		// DAO에서 준 m 초기값은 null이기때문에 로그인안되면 null값이 들어가요.
+		if(m !=null){
+			View.displayLoginSuccess(m);
+		} else {
+			View.displayError("로그인 정보를 확인해주세요.");
+		}
+	}
+
+	public void exitProgram() {
+		mService.exitProgram();
+		
+	}
+}
+
+
+
+</p>
+</body>
+</html>

@@ -1,0 +1,20 @@
+
+-인사말-
+기본 html로 구성 
+
+
+
+
+
+
+-프로그램안내 체험이미지-
+mouseenter로 바꾸기
+$('input:image').mouseenter(function(){
+$(this).attr('src','../images/canon1.png');
+});
+$('input:image').mouseout(function(){
+$(this).attr('src','../images/flower1.PNG');
+});
+
+-운영시간 안내 및 입장 시간-
+로고로 채우

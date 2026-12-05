@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>이미지 관련 태그</h1>
+	<p>src속성에 경로를 설정하여 이미지 파일을 불러옴</p>
+	<img src = "sample/image/river1.png"/> img태그는 인라인 요소
+	
+	<h2>자주 사용하는 속성들</h2>
+	<h3>alt속성</h3>
+	<p>
+		화면 낭독기는 이미지를 읽을 수 없기 때문에 대체되는 텍스트가 필요하며
+		혹시라도 사진의 경로가 잘못되거나 이미지를 제대로 표현할 수 없는 경우에도
+		대체 텍스트가 필요함
+	</p>
+	<!-- 사진이 정상출력안되면 alt입력을 통해 무슨사진인지 유추할수있게 도와줍니다. -->
+	<img src = "sample/image/flower1.png" alt = "꽃 사진"/>
+	
+	<h3>width와 height속성</h3>
+	<h4>고정 크기 단위 : 화면 사이즈가 바뀌어도 크기가 변하지 않음.</h4>
+	<img src="sample/image/flower1.png" width="200px" height="150px">
+	<img src="sample/image/flower2.png" width="200px" height="150px">
+	<img src="sample/image/flower3.png" width="200px" height="150px">
+	<img src="sample/image/flower4.png" width="200px" height="150px">
+	<img src="sample/image/flower5.png" width="200px" height="150px">
+	
+	<h4>가변 크기 단위 : 화면 사이즈 혹은 기준사이즈에 따라 크기가 변경됩니다.</h4>
+	<img src="sample/image/flower1.png" width="15%" height="150px">
+	<img src="sample/image/flower2.png" width="15%" height="150px">
+	<img src="sample/image/flower3.png" width="15%" height="150px">
+	<img src="sample/image/flower4.png" width="15%" height="150px">
+	<img src="sample/image/flower5.png" width="15%" height="150px">
+	
+	<h4>이미지 구역을 나눠 각각 링크 설정</h4>
+	<!-- img와 map을 연결해줘야해요. -->
+	<img src="sample/image/river1.png" usemap="#imageMap">
+	<map name = "imageMap">
+		<area shape ="rect" coords ="0, 0, 300, 500" href="https://www.naver.com"/>
+		<area shape = "rect" coords = "300,0,600,500" href="https://www.google.com"/>
+	</map>
+	
+	<h1>미디어 관련 태그</h1>
+	<h3>오디오 관련 태그</h3>
+	<audio src ="sample/audio/song.mp3"></audio>
+	<audio src ="sample/audio/song.mp3" controls></audio>
+	<audio src ="sample/audio/song.mp3" controls autoplay></audio>
+	<audio src ="sample/audio/song.mp3" controls autoplay loop></audio>
+	
+	<h3>비디오 관련 태그</h3>
+	<video src ="sample/video/bear.mp4"></video>
+	<video src ="sample/video/bear.mp4" controls></video>
+	<video src ="sample/video/bear.mp4" controls autoplay></video>
+	<video src ="sample/video/bear.mp4" controls autoplay loop></video>
+	<video src ="sample/video/bear.mp4" controls autoplay loop preload="metadate"></video>
+	<video src ="sample/video/bear.mp4" controls autoplay loop preload="auto"></video>
+	
+	<!-- 메타데이터는 기본데이터만 auto는 모든것을 다 가져옵니다. 논은 없네요~ -->
+	<h5>preload 차이점</h5>
+	<video src ="sample/video/bear.mp4" controls autoplay loop preload="none"></video>
+	<video src ="sample/video/bear.mp4" controls autoplay loop preload="metadate"></video>
+	<video src ="sample/video/bear.mp4" controls autoplay loop preload="auto"></video>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+</body>
+</html>

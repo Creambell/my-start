@@ -1,0 +1,161 @@
+1. SQL분류 DQL,DDL,DML,TCL 역할과 명령어
+	DQL : 데이터 질의 언어 ,Data Query Language
+	SELECT : 데이터 검색
+
+	DML : 데이터 조작 언어, Data Manipulation Language
+	추가/수정/삭제
+	INSERT : 데이터 추가
+	UPDATE : 데이터 수정
+	DELETE : 데이터 삭제
+
+	DDL : 데이터 정의 언어,Data Definition Language
+	생성/수정/삭제
+	CREATE : 생성
+	ALTER : 수정
+	DROP : 삭제 / RENAME : 이름변경 / CASCADE CONSTRAINTS : 제약조건 삭제
+
+	TCL : 트랜잭션 언어,  Transaction Control Language
+	INSERT,UPDATE,DELETE에서만 사용합니다.
+	COMMIT : 저장 / ROLLBACK : 취소
+	마지막 커밋부분으로 롤백합니다.
+
+2***. 집합 연산자 중 합집합을 의미하는 연산자는 [ UNION ] 이고 논리 연산자는 AND이다.
+		교집합을 의미하는 연산자는 [ INTERSECT ] 이고 논리는 OR이다.
+
+3. select문의 전체 구문과 각 절이 어떤 역할을 하는지와 실행 순서를 쓰시오.
+
+5 SELECT 컬럼명 AS 별칭,계산식,함수식
+1 FROM 주소 참조할 테이블명
+2 WHERE 조건식
+3 GROUP 그룹화 컬럼묶기가능
+4 HAVING 그룹의 조건식
+6 ORDER BY 정렬식
+
+5. 사용자 명이 TEST이고 비밀번호가 1234인 계정을 생성하는 구문을 작성하시오.
+사용자 명에 C##이 붙지않는 설정은 이미 하였습니다.
+CREATE USER TEST IDENTFITED BY 1234;
+
+6*** .위에서 작성한 TEST에 접속,자원 저장,뷰 생성 권한을 부여하는 구문을 작성하시오.
+GRANT CONNECT, RESOURCE TO TEST // 접속
+GRANT CREATE VIEW TO TEST; // 뷰 생성 권한
+ALTER USER TEST DEFAULT TABLESPACE SYSTEM QUOTA UNLIMITED SYSTEM; //아마 자원 저장
+
+7. TABLE 제약조건의 모든 종류와 역할을 설명하시오.
+기본키 PRIMARY KEY : 해당 키를 가진 컬럼은 데이터 중복이 불가함 유일해짐.
+고유키 UNIQUE KEY : 중복값을 금지하고 해당 컬럼은 유일한 값을 가집니다.
+NOT NULL : NULL 값 금지 / 한 테이블 당 한개만 설정가능
+CHECK :  컬럼의 기록되는 값의 범위, 조건 설정
+외부 참조키 FOREGIN KEY : 다른 테이블의 기본키또는 고유키를 참조하는 제약
+			NULL까지는 사용가능 JOIN불가능
+8. TO_DATE() 함수에서 문자 데이터를 날짜 데이터로 바꿀 때 년도를 'YY' 또는 'RR'로 사용한다.
+이 둘의 차이점을 적으시오.
+YY는 입력 년도를 현재 날짜와 같이 계산 EX ) 19입력시 2019
+RR은 00~49는 현재 50~99는 전 세기로 계산합니다. EX) 81입력시 1981 49입력시 2049
+
+9. 순차적으로 일정 간격의 숫자(번호)를 발생시키는 객체는 무엇인지 적으시오.
+SEQUENCE
+
+10. 상위 3명만 조회하고자 하는 쿼리문으로 수정
+SELECT ROWNUM, EMPNO,ENAME,SAL
+FROM EMP
+WHERE ROWNUM <= 3
+ORDER BY SAL DESC;
+
+SELECT ROWNUM, EMPNO, ENAME,SAL
+FROM (SELECT EMPNO,ENAME,SAL FROM EMP ORDER BY SAL DESC)
+WHERE ROWNUM <= 3;
+
+11.
+1- LENGTH(ENAME) : ENAME의 바이트길이 애는 5
+2- NVL(COMM,0) : COMM안의 NULL을 0으로 변경
+3- ADD_MONTH(SYSDATE,2) : 현재 달부터 2번지난 달가져와서 출력 24/07/09
+4-LPAD(EMAIL,20,'#') : EMAIL왼쪽부터 20공간만들고 비워져있는공간에는 #출력
+
+12. 사번 사원명 부서명 직급명 급여 근무지역 조회쿼리문을 ANSI구문으로 작성하시오.
+ANSI 구문은 WHERE이 필요가 없습니다. 그래서 일치하지않으면 가져오지않아요.
+SELECT EMPNO, ENAME,DNAME,JOB, LOC
+FROM EMP
+	JOIN DEPT USING(DEPTNO)
+13.위 쿼리문을 오라클 구문으로 작성하시오.
+SELECT EMPNO,~~~
+FROM EMP,DEPT
+WHERE DEPTNO;
+
+14. SEQUENCE에 사용되는 옵션을 모두 적으시오.
+시퀀스명.CURRVAL : 현재 생성된 시퀀스의 값
+시퀀스명.NEXTVAL : 시퀀스를 최초로 실행시키고 증가시킵니다.
+
+START WITH 숫자 : 처음 발생시킬 시작 값 //기본값 1
+INCREMENT BY 숫자 : 다음값에 대한 증가치 //기본값 1
+MAXVALUE 숫자 : 발생시킬 최대값
+MINVALUE 숫자 : 발생시킬 최소값
+CYCLE / NOCYCLE : 시퀀스가 최대값까지 증가 완료시 MINVALUE설정 값으로 돌아갑니다.
+		NOCYCLE은 에러 발생합니다.
+CACHE : CACHE는 메모리 상에서 시퀀스 값 관리 // 기본값20
+
+15. 
+1 - COUNT(*)를 조회하면 NULL을 제외한 행의 개수는 조회되지않습니다.
+SELECT COUNT(BONUS) // 총 26개중 NULL을 제외한 11이 나왔습니다.
+FROM EMPLOYEE;
+
+2- RESULT SET은 항상 0개 이상의 행을 반환한다.
+0개 이상의 행이 포함될수있고 행이없어도 테이블의 특정 컬럼등을 조회가능합니다.
+
+3- JOIN은 FOREIGN KEY 제약조건이 걸려있으면 가능하지않은 구문입니다.
+
+4- 뷰에는 실질적인 데이터가 저장되지는 않으나 테이블을 사용하는것과 동일하게 사용가능합니다.
+
+5- ALTER명령어는 데이터를 수정하는 명령어입니다.
+CREATE / ALTER / DROP 으로 DDL 구문입니다.
+
+16. 뷰에 사용되는 옵션을 모두 적으시오.
+1- ON REPLACE : 기존에 동일한 뷰이름이 존재하는경우 덮어쓰거나 새로 생성해 기본값을 넣습니다.
+2- FORCE : 서브쿼리에 사용된 테이블이 존재하지않아도 뷰를 생성해줍니다.
+3- WITH CHECK OPTION
+	: 조건식이 달려있는 쿼리문의 조건과 맞지않을경우 전부 오류가 납니다.
+4- WITH READ ONLY : 읽기,셀렉만 가능한 옵션입니다.
+
+17. FORELGN KEY제약조건의 삭제 옵션을 모두 쓰고 설명하시오.
+DELETE FROM 테이블명 WHERE 컬럼명 = 삭제할조건
+ON DELETE SET NULL : 부모키 삭제시 자식키를 NULL로 변경하는 옵션
+ON DELETE CASCADE : 부모가 삭제시 자식키도 함께 삭제 / 지니고있던 행을 삭제합니다.
+
+18. [서브쿼리]란 다른 SQL의 내부에 작성하는 SQL문을 지칭하는 용어이고
+	[JOIN]란 하나 이상의 테이블에서 데이터를 조회하기 위해 사용하는 구문이다.
+
+19. INSERT INTO 테이블명 VALUES(입력 값) & INSERT INTO 테이블명(컬럼명) VALUES(입력 값)
+두 구문의 차이점을 쓰시오.
+첫번째는 테이블에 있는 컬럼의 타입을 맞춰써야하고,
+두번째는 테이블명( 컬럼명) 에서 써준 컬럼의 순서대로 밸류값안을 써줘야합니다.
+
+20.테이블 구조를 참고하여 요구사항에 맞는 쿼리문을 작성하시오. *** 집오라클로 테이블작성
+
+
+사례1.
+- 사용자 계정 생성을 위해 관리자 계정으로 접속
+ALTER SESSION SET "_ORACLE_SCRIPT" = TRUE;
+CREATE USER SAMPLE IDENFITED BY 1234;
+ALTER USER ​SAMPLE DEFAULT TABLESPACE ​SYSTEM ​QUOTA UNLIMITED ON ​SYSTEM ;
+GRANT CONNECT, RESOURCE TO SAMPLE;
+
+사례 2.
+
+1. SALARY >= 3000000
+2. WHERE (DEPT_CODE = 'D9' OR DEPT_CODE = 'D6') AND SALARY..
+3. SALARY >= 3000000 AND SUBSTR(EMP_NO,8,1)='1'
+4.BONUS IS NOT NULL;
+5. EMAIL LIKE '___ _%' ​ESCAPE ' '
+
+
+
+
+
+
+
+
+
+
+
+
+
+
